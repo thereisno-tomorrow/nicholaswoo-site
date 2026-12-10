@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>How this was made · The Agent Market</title><meta name="description" content="I set up a system in which AI models gather facts about a market, argue from them, and attack each other's arguments. The essays on this site are what came out. I chose the questions and the order of the story, wrote down the standard everything was judged by, and ruled on logic and common sense. The models did most of the reading, the writing and the checking."><meta property="og:title" content="How this was made"><meta property="og:description" content="I set up a system in which AI models gather facts about a market, argue from them, and attack each other's arguments. The essays on this site are what came out. I chose the questions and the order of the story, wrote down the standard everything was judged by, and ruled on logic and common sense. The models did most of the reading, the writing and the checking."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/agent-market/">The Agent Market</a><nav class="masthead-actions" aria-label="Series"><a class="meta release-nav" href="/agent-market/#the-arguments-beneath-the-lead-essay">Essays</a><a class="meta release-nav" href="/agent-market/trees/">Trees</a><a class="meta release-nav" href="/open-data/">Data</a><a class="meta release-nav release-nav-method" href="/agent-market/how-it-was-made/" aria-current="page">Method</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>How this was made</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#it-starts-with-what-companies-said">It starts with what companies said</a></li>
+<li><a href="#one-model-argues-and-a-rival-attacks">One model argues, and a rival attacks</a></li>
+<li><a href="#the-instructions-shape-the-thinking">The instructions shape the thinking</a></li>
+<li><a href="#what-this-doesnt-show">What this doesn't show</a></li></ol></details>
+<p>I set up a system in which AI models gather facts about a market, argue from them, and attack each other's arguments. The essays on this site are what came out. I chose the questions and the order of the story, wrote down the standard everything was judged by, and ruled on logic and common sense. The models did most of the reading, the writing and the checking.</p>
+<p>The market is AI agents that do work inside the systems where companies keep their records, such as Salesforce, ServiceNow and Zendesk.</p>
+
+<section class="section-chapter"><h2 id="it-starts-with-what-companies-said">It starts with what companies said</h2>
+<p>A fact here is what one named source said, in its own words, with a link. If Salesforce says most of its large customers run agents, the fact is that Salesforce said it. There are 6,683 of them, and nothing else counts as evidence. A model can't use what it remembers.</p>
+<p>One model gathers a fact and another run checks the quote, the date and the figures against the page. For 4,120 of the facts, models from two different companies, Anthropic and OpenAI, did that checking. The data page says how far each of the others was checked.</p>
+</section>
+<section class="section-chapter"><h2 id="one-model-argues-and-a-rival-attacks">One model argues, and a rival attacks</h2>
+<p>From the facts, a Claude model builds an argument as a tree: one claim at the top, and under it the points that have to hold for the claim to hold. Then a GPT model tries to break it.</p>
+<p>The attacker also gets facts the writer didn't use. I added that after three attacks in a row missed evidence against a claim, because each attacker had seen only the facts the writer picked.</p>
+<p>Here's one attack that worked. A Claude model argued that an agent company gains no special access by connecting to many companies' records, because each record holder lets outsiders in on the same terms. The GPT model was handed 86 facts the writer hadn't cited. Three of them, from Slack, Procore and Veeva, showed holders treating some kinds of outsider differently from others.</p>
+<p>So the argument changed. It now says each holder sets its rules by class of outsider, and an agent company gets what its class gets. You can read it in <a href="/agent-market/trees/the-pure-agent-companys-position/">the tree on the pure agent company's position</a>. Where an attack broke a point and a rebuild couldn't save it, the point stays in its tree, marked as ended.</p>
+</section>
+<section class="section-chapter"><h2 id="the-instructions-shape-the-thinking">The instructions shape the thinking</h2>
+<p>Early on, a writing model kept withdrawing good claims. The cause turned out to be my own brief, which praised withdrawing as a good result. Under that brief, all three claims a check sent back were withdrawn. Once the line came out, all five were kept.</p>
+<p>The judges went wrong too. With no written standard, they faulted claims for any evidence that was missing. So I wrote one down, and the writer and the judge both get it word for word: only a major hole fails a claim. A claim can survive that and still be wrong.</p>
+<p>Much of what looks like a model's character comes from what it was asked to do. Most of the work was finding out what I'd really asked for.</p>
+</section>
+<section class="section-chapter"><h2 id="what-this-doesnt-show">What this doesn't show</h2>
+<ul>
+<li>The checks show that a source said something. They don't show it's true, and about two thirds of the facts are sellers talking about themselves.</li>
+<li>Renewal rates, margins and the prices customers really pay are mostly missing, because companies rarely publish them.</li>
+<li>The lead essay's facts were checked when it was drafted, but no rival model has attacked the essay itself. The essays beneath it were checked by a rival model, and some have been edited since.</li>
+<li>Nobody who works in this market has reviewed the claims yet, and it's too early to know which ones time will bear out.</li>
+</ul>
+<p>If you think something here is wrong, you can trace it. The essays link to their sources, <a href="/agent-market/trees/">the argument trees</a> show the reasoning with the attacked points marked, and <a href="/open-data/">the facts</a> are there to download.</p>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#it-starts-with-what-companies-said">It starts with what companies said</a></li>
+<li><a href="#one-model-argues-and-a-rival-attacks">One model argues, and a rival attacks</a></li>
+<li><a href="#the-instructions-shape-the-thinking">The instructions shape the thinking</a></li>
+<li><a href="#what-this-doesnt-show">What this doesn't show</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/agent-market/how-it-was-made/">How this was made</a><a href="#top">Back to top</a></div></footer>
+</body></html>

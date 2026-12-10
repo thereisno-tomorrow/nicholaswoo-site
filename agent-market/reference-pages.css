@@ -1,0 +1,48 @@
+/* 10 December: the tree and open-data pages in the light reader's design.
+   reader-layout.css and reader-theme.css give the colours, the centred title and the serif column; these pages have no
+   essay bar, so their contents list stays as a closed "Contents" toggle at the head of the page instead of a sidebar. */
+
+.plain-grid.reference-page .article > .prose > .contents-mobile {
+  display: block;
+  margin-block: 0 clamp(2rem, 4vw, 3rem);
+  border-block: 1px solid var(--rule);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.reference-page .contents-mobile summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--paper);
+  list-style: none;
+}
+
+.reference-page .contents-mobile summary::-webkit-details-marker { display: none; }
+
+.reference-page .contents-mobile summary::after {
+  content: '';
+  inline-size: .36rem;
+  block-size: .36rem;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+
+.reference-page .contents-mobile[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.reference-page .contents-mobile summary:hover { color: var(--ice); text-decoration: underline; text-underline-offset: .3em; }
+.reference-page .contents-mobile a { font: 400 .95rem/1.45 var(--text); }
+
+.reference-page .article-head { border-block-end: 0; }
+.reference-page .prose { padding-block-start: clamp(1.5rem, 3vw, 2.25rem); }
+.reference-page .prose :is(ul, ol) { padding-inline-start: 1.25em; }
+.reference-page .prose li + li { margin-block-start: .4rem; }
+
+.reference-page .dataset-downloads a { color: var(--paper); border-radius: .25rem; }
+.reference-page .dataset-downloads a:hover { background: var(--reading-highlight); border-color: var(--rule); }
+
+/* The essay pages' phone masthead (essay-nav.css), so the dark switch fits beside the links. */
+@media (max-width: 25rem) {
+  .masthead-inner, .masthead .masthead-actions { gap: .5rem; }
+  .masthead-actions a { white-space: nowrap; letter-spacing: .03em; }
+}

@@ -1,0 +1,172 @@
+/* 10 December: the series index in the light reader's design.
+   Colours come from reader-layout.css (dark) and reader-theme.css (light, the default); this file sets only layout and type,
+   on the reader's measures: a centred display title, a 40.5625rem serif column, display section headings. */
+
+.layout.story-index {
+  max-inline-size: calc(40.5625rem + 2 * var(--edge));
+  font-family: var(--text);
+}
+
+.story-index .story-hero {
+  display: block;
+  padding-block: clamp(2.25rem, 4.5vw, 4rem) 0;
+  border-block-end: 0;
+}
+
+.story-index .story-title {
+  max-inline-size: none;
+  margin: 0 auto;
+  color: var(--ice);
+  font: 700 clamp(2.5rem, 5.3vw, 4.5rem)/1.04 var(--display);
+  letter-spacing: -.016em;
+  text-align: center;
+}
+
+.story-index .story-title span { display: inline; }
+
+.story-index .story-opening {
+  max-inline-size: none;
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: 1.3125rem;
+  line-height: 1.476;
+}
+
+.story-index .story-opening h2 {
+  margin-block: 0 clamp(2rem, 4vw, 3.25rem);
+  color: var(--muted);
+  font: 400 .875rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0;
+  word-spacing: .02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.story-index .story-opening p { margin-block: 0 2.1875rem; color: var(--prose); }
+.story-index .story-opening p:first-of-type { font-size: inherit; line-height: inherit; }
+
+.story-index .story-opening .story-start {
+  margin-block: 0;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.story-index .story-opening .story-start a { color: var(--ice); font-weight: 400; text-underline-offset: .16em; }
+.story-index .story-opening .story-start strong { color: var(--paper); font-weight: 400; }
+
+.story-index .story-sections { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem); }
+.story-index .story-sections > section { max-inline-size: none; font-size: 1.3125rem; line-height: 1.476; }
+
+.story-index .story-sections h2 {
+  margin-block: 0 1rem;
+  color: var(--ice);
+  font: 600 clamp(1.625rem, 2.1vw, 1.875rem)/1.2 var(--display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+.story-index .story-sections h2 + p { margin-block: 0; color: var(--prose); }
+
+.story-index .story-sections h3 {
+  margin-block: clamp(2.5rem, 5vw, 3.5rem) 1rem;
+  color: var(--ice);
+  font: 600 clamp(1.375rem, 1.8vw, 1.5rem)/1.25 var(--display);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.story-index .story-sections h3 a { color: inherit; text-decoration: none; }
+.story-index .story-sections h3 a:hover { text-decoration: underline; text-underline-offset: .16em; }
+
+/* A part: its label, then its part essay on the same number grid as the essays beneath it. */
+.story-index .story-sections h3.index-part { display: grid; gap: .5rem; }
+.story-index .index-part-label { color: var(--muted); font-size: .75rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
+.story-index .index-part-entry { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 .75rem; align-items: baseline; }
+
+/* A sub-heading of the part, grouping the essays that argue it. */
+.story-index .index-subheading {
+  margin-block: 0;
+  padding-block: 1.5rem .25rem;
+  border-block-start: 1px solid var(--rule);
+  padding-inline-start: 3.5rem;
+  color: var(--muted);
+  font: italic 400 1rem/1.5 var(--text);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+/* Open and close: parts and sub-headings are <details>; the chevron turns when open. */
+.story-index details > summary { list-style: none; cursor: pointer; }
+.story-index details > summary::-webkit-details-marker { display: none; }
+.story-index .index-chevron {
+  flex-shrink: 0;
+  inline-size: .875rem;
+  block-size: .875rem;
+  color: var(--muted);
+  transition: transform .15s ease;
+}
+.story-index details[open] > summary .index-chevron { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .story-index .index-chevron { transition: none; } }
+.story-index details > summary:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+
+.story-index .index-part-toggle { margin-block-start: clamp(2rem, 4vw, 2.75rem); }
+.story-index .index-part-toggle > summary h3.index-part { margin-block: 0; }
+.story-index .index-part-label { display: inline-flex; align-items: center; gap: .4rem; margin-inline-start: -1.275rem; }
+.story-index .index-part-toggle > summary:hover .index-part-label,
+.story-index .index-group > summary:hover .index-subheading { color: var(--ice); }
+.story-index .index-part-body { padding-block-start: .9rem; }
+
+.story-index .index-subheading { display: flex; gap: .4rem; align-items: baseline; }
+.story-index .index-subheading .index-chevron { align-self: flex-start; margin-block-start: .3rem; margin-inline-start: -1.275rem; }
+.story-index .index-group:not([open]) > summary .index-subheading { padding-block-end: 1rem; }
+.story-index .index-group-plain .essay-list > li:first-child { border-block-start: 1px solid var(--rule); }
+
+.story-index .index-toggle-all { margin-block: 1.25rem 0; }
+.story-index .index-toggle-all button {
+  min-block-size: 2.75rem;
+  padding: 0 .9rem;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+.story-index .index-toggle-all button:hover { background: var(--reading-highlight); }
+
+.story-index .story-sections .essay-list { margin-block: 0; }
+.story-index .essay-list > li:last-child { border-block-end: 0; }
+.story-index .index-subheading + .essay-list > li:first-child { border-block-start: 0; padding-block-start: .5rem; }
+
+.story-index .story-sections .essay-list > li {
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  padding-block: .9rem;
+}
+
+.story-index .index-number { color: var(--muted); font-size: .75rem; font-weight: 400; }
+
+.story-index .essay-list-entry > .essay-list-title {
+  color: var(--prose);
+  font: 400 1.125rem/1.5 var(--text);
+  text-decoration: none;
+}
+
+.story-index .essay-list-title:hover { color: var(--ice); text-decoration: underline; text-underline-offset: .16em; }
+
+/* The essay pages' phone masthead (essay-nav.css), so the dark switch fits beside the links. */
+@media (max-width: 25rem) {
+  .masthead-inner, .masthead .masthead-actions { gap: .5rem; }
+  .masthead-actions a { white-space: nowrap; letter-spacing: .03em; }
+}
+
+@media (max-width: 48rem) {
+  .story-index .story-opening,
+  .story-index .story-sections > section { font-size: 1.125rem; line-height: 1.4; }
+  .story-index .story-opening .story-start { font-size: 1rem; }
+  .story-index .essay-list-entry > .essay-list-title { font-size: 1.0625rem; }
+  .story-index .story-sections .essay-list > li,
+  .story-index .index-part-entry { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 .5rem; }
+  .story-index .index-subheading { padding-inline-start: 1.25rem; font-size: .9375rem; }
+  .story-index .index-part-label { margin-inline-start: 0; }
+}
