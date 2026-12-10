@@ -1,0 +1,16 @@
+group,name,parties
+1,Buying organisations,PA01
+2,People and teams inside buying organisations,PA02;PA03;PA04;PA05;PA06;PA07;PA33;PA34;PA49;PA55
+3,Agent companies,PA20
+4,Record holders and their ecosystems,PA08;PA09;PA21;PA22;PA46;PA52
+5,"AI labs, model publishers and compute",PA10;PA11;PA23;PA53
+6,Workplace suites and clouds,PA24;PA25
+7,"Agent platforms, tooling and integration",PA12;PA13;PA26;PA27;PA29;PA30;PA45
+8,Service firms,PA31;PA32
+9,Market watchers and intermediaries,PA16;PA17;PA18;PA19;PA43;PA44;PA47;PA48;PA54
+10,Security and assurance,PA14;PA15;PA38;PA39;PA50;PA51;PA58
+11,Rule-setters and employee bodies,PA28;PA35;PA36;PA37
+12,Capital,PA40;PA41
+13,End customers and counterparties,PA42
+14,The market as a whole,MARKET
+15,Earlier and comparable markets,EARLIER

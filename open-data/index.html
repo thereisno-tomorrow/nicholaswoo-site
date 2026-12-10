@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Agent-market fact pool (open copy) · The Agent Market</title><meta name="description" content="6,683 source-quoted facts about the market for AI agents that do operational work inside companies' record systems (Salesforce, ServiceNow, Workday and similar), a register of 344 searches that found nothing or little, and the frame the facts are sorted by: for each fact, the party it concerns, the question group it answers, and which main questions two models (GPT and Claude) each marked it for."><meta property="og:title" content="Agent-market fact pool (open copy)"><meta property="og:description" content="6,683 source-quoted facts about the market for AI agents that do operational work inside companies' record systems (Salesforce, ServiceNow, Workday and similar), a register of 344 searches that found nothing or little, and the frame the facts are sorted by: for each fact, the party it concerns, the question group it answers, and which main questions two models (GPT and Claude) each marked it for."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/agent-market/">The Agent Market</a><nav class="masthead-actions" aria-label="Series"><a class="meta release-nav" href="/agent-market/#the-arguments-beneath-the-lead-essay">Essays</a><a class="meta release-nav" href="/agent-market/trees/">Trees</a><a class="meta release-nav" href="/open-data/" aria-current="page">Data</a><a class="meta release-nav release-nav-method" href="/agent-market/how-it-was-made/">Method</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Agent-market fact pool (open copy)</h1></header><div class="prose"><nav class="dataset-downloads meta" aria-label="Dataset downloads"><a href="/open-data/facts.csv" download>Facts CSV</a><a href="/open-data/facts.jsonl" download>Facts JSONL</a><a href="/open-data/searched-not-found.csv" download>Search register CSV</a></nav><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#what-a-row-is">What a row is</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#how-far-each-row-is-checked">How far each row is checked</a></li>
+<li><a href="#things-to-know-before-using-it">Things to know before using it</a></li>
+<li><a href="#provenance">Provenance</a></li>
+<li><a href="#licence">Licence</a></li>
+<li><a href="#availability">Availability</a></li>
+<li><a href="#audit-documents">Audit documents</a></li>
+<li><a href="#rebuild">Rebuild</a></li></ol></details>
+<p>6,683 source-quoted facts about the market for AI agents that do operational work inside companies' record systems (Salesforce, ServiceNow, Workday and similar), a register of 344 searches that found nothing or little, and the frame the facts are sorted by: for each fact, the party it concerns, the question group it answers, and which main questions two models (GPT and Claude) each marked it for.</p>
+<p>Gathered from public sources between 2026-11-07 and 2026-12-10. Copy of pool version 10.21.</p>
+
+<section class="section-chapter"><h2 id="what-a-row-is">What a row is</h2>
+<p>One row is <strong>what one named source said, in its own words, with a link, checked against that source.</strong> The check shows the source said it. It does not show the statement is true. "Salesforce says most large customers run agents" is a fact about what Salesforce said. Nearly two in three rows are a seller describing itself, so read <code>source_type</code> and <code>speaker_side</code> before you count anything.</p>
+<p>Opinions and forecasts are not in this file. Rows from the project's own counts and withdrawn rows are left out.</p>
+</section>
+<section class="section-chapter"><h2 id="files">Files</h2>
+<div class="table-scroll data-table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/open-data/facts.csv" download><code>facts.csv</code></a> / <a href="/open-data/facts.jsonl" download><code>facts.jsonl</code></a></td>
+<td>The facts, same content in two formats. 93 columns: the 34 of the first release plus 59 on dates, filings, procurement records, page changes, regulation and surveys (see the data dictionary)</td>
+</tr>
+<tr>
+<td><a href="/open-data/searched-not-found.csv" download><code>searched-not-found.csv</code></a></td>
+<td>344 dated searches and what each found. A claim that "nobody publishes X" needs a row here; without one the pool is silent, not empty</td>
+</tr>
+<tr>
+<td><a href="/open-data/frame/placements.csv" download><code>frame/placements.csv</code></a></td>
+<td>For each fact, the party or parties it concerns and its question group, with a one-line reason</td>
+</tr>
+<tr>
+<td><a href="/open-data/frame/question-tags.csv" download><code>frame/question-tags.csv</code></a></td>
+<td>For each fact, which of 37 main questions it bears on, from GPT and from Claude separately, so you can see where they differ</td>
+</tr>
+<tr>
+<td><a href="/open-data/frame/party-groups.csv" download><code>frame/party-groups.csv</code></a>, <a href="/open-data/frame/parties.csv" download><code>frame/parties.csv</code></a>, <a href="/open-data/frame/question-groups.csv" download><code>frame/question-groups.csv</code></a>, <a href="/open-data/frame/question-codes.csv" download><code>frame/question-codes.csv</code></a></td>
+<td>The 15 party groups, the 56 parties, the 8 question groups and the 37 main questions, so the codes above can be read</td>
+</tr>
+<tr>
+<td><a href="/open-data/frame/how-these-were-made/"><code>frame/HOW-THESE-WERE-MADE.md</code></a></td>
+<td>How the frame, the placements and the tags were made and how far they were checked</td>
+</tr>
+<tr>
+<td><a href="/open-data/summary.json" download><code>summary.json</code></a></td>
+<td>Counts by check status and source type</td>
+</tr>
+<tr>
+<td><a href="/open-data/data-dictionary/"><code>DATA-DICTIONARY.md</code></a></td>
+<td>Every column</td>
+</tr>
+</tbody>
+</table></div>
+<p>Placements and tags are <strong>pointers for finding facts, never evidence.</strong> A Claude sample of 97 placements differed from GPT's on 30. GPT marks more than twice as many questions per fact as Claude does.</p>
+</section>
+<section class="section-chapter"><h2 id="how-far-each-row-is-checked">How far each row is checked</h2>
+<p>Read <code>check_level</code> and <code>check_mark</code>.</p>
+<ul>
+<li><code>two-family</code> (4,120 rows): one model family gathered it and a second run and a Claude model each checked quote, date and figures against the page.</li>
+<li><code>one-family (GPT) plus Claude sample</code> (1,156): checked by GPT, with a sample re-checked by Claude. Correction rate in the samples was about 5%.</li>
+<li><code>one-family (GPT); Claude check owed</code> (397): GPT-checked only. Pages that refuse automated access, JavaScript-only pages and archive copies are over-represented here.</li>
+<li><code>unrecorded</code> (1,009): checked before 2026-11-17 by methods not logged as two-family. No check level was recorded for these; treat them with care.</li>
+<li><code>check_mark</code>: <code>verified</code> (4,707), <code>corrected</code> (1,958, the claim was fixed to match the source), <code>unverified</code> (18, kept and marked, page not opened or unreachable).</li>
+</ul>
+</section>
+<section class="section-chapter"><h2 id="things-to-know-before-using-it">Things to know before using it</h2>
+<ul>
+<li><strong>Seller-heavy.</strong> <code>seller-said</code> is 4,373 of 6,683 rows (<code>speaker_side</code> "seller about itself": 3,956). Customer, public-body and third-party rows are the counterweight.</li>
+<li><strong>Archive copies.</strong> 925 rows are checked against a web.archive.org copy, flagged <code>archive_copy</code>. The archive shows the page was live by the capture date, never the date of a change.</li>
+<li><strong>Quotes are shortened or blanked.</strong> Quotes over 500 characters are cut (<code>quote_truncated</code>), except records from public bodies. This also applies to <code>quote_before</code>, <code>quote_after</code> and <code>question_wording</code>. Quotes from social posts (148 rows) are blank (<code>social_source</code>) because of handles and platform terms; the claim and link remain. Posters' handles elsewhere in a row read <code>[handle removed]</code>. The full text is at the link.</li>
+<li><strong>Figures compare only like with like.</strong> <code>unit</code>, <code>metric</code>, <code>period</code> and <code>population</code> are there so you can match them. <code>figure_basis</code> says whether a figure was announced, measured or estimated. A published price is not a price paid.</li>
+<li><strong>Same event, several rows.</strong> <code>event_key</code> names the event or record several rows describe (filled for 3,482 rows). Do not count them separately.</li>
+<li><strong>Coverage is uneven.</strong> US enterprise software and procurement filings are dense. Renewal, expansion, margins, private contract terms and prices paid after discount are close to empty, and the register says so.</li>
+<li><strong>The frame is oldest-third-shaped.</strong> The party and question frame was built after the first 1,800 or so facts were gathered, and later gathering was steered by it. The oldest third of the pool leans toward the questions the frame was built around.</li>
+<li><strong>Not a census.</strong> Each search is one dated, tool-limited look. Pages that blocked the fetch were not read.</li>
+</ul>
+</section>
+<section class="section-chapter"><h2 id="provenance">Provenance</h2>
+<p>Gathered by GPT models with web access, checked against the source by a second GPT run and by Claude Sonnet, then entered by script. The checks catch misquotes and wrong figures; they do not judge whether the source is right. Nothing in this file comes from a model's memory. Placements and tags are model output, described in <a href="/open-data/frame/how-these-were-made/"><code>frame/HOW-THESE-WERE-MADE.md</code></a>.</p>
+</section>
+<section class="section-chapter"><h2 id="licence">Licence</h2>
+<p>CC BY 4.0 for the data, the tags and frame and all text (<a href="/open-data/licence/"><code>LICENSE.md</code></a>); MIT for scripts (<a href="/open-data/LICENSE-MIT.txt" download><code>LICENSE-MIT.txt</code></a>). The quoted text remains the property of its sources; follow each <code>url</code>'s terms before reusing a quote beyond short citation.</p>
+</section>
+<section class="section-chapter"><h2 id="availability">Availability</h2>
+<p>This pool is available to download with the Agent Market series.</p>
+</section>
+<section class="section-chapter"><h2 id="audit-documents">Audit documents</h2>
+<p>The audit documents of the pool (the blind-spot runs, the tagging and the rest) follow after the essays are out. Link: to be added here.</p>
+</section>
+<section class="section-chapter"><h2 id="rebuild">Rebuild</h2>
+<p><code>tools/export_open_pool.py</code> in the source vault builds this folder from the full pool.</p>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#what-a-row-is">What a row is</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#how-far-each-row-is-checked">How far each row is checked</a></li>
+<li><a href="#things-to-know-before-using-it">Things to know before using it</a></li>
+<li><a href="#provenance">Provenance</a></li>
+<li><a href="#licence">Licence</a></li>
+<li><a href="#availability">Availability</a></li>
+<li><a href="#audit-documents">Audit documents</a></li>
+<li><a href="#rebuild">Rebuild</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/agent-market/how-it-was-made/">How this was made</a><a href="#top">Back to top</a></div></footer>
+</body></html>
