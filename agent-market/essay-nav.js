@@ -44,18 +44,14 @@ if (appendix) {
 }
 
 
-// 9 December: the series picker, grouped by part and numbered (1.1, 1.3.2...), each heading clipped to two lines.
+// 11 December: the series picker, grouped by the parts of the index, each title clipped to two lines.
 const list = picker.querySelector('.essay-nav-list');
 if (list) {
   let group = null;
   for (const item of [...list.children]) {
     const link = item.querySelector('a');
     if (!link) continue;
-    const path = new URL(link.href, location.href).pathname;
-    const part = path.match(/\/series\/part-(\d+)-/);
-    const essay = path.match(/\/series\/(\d+)-(\d+)(?:-(\d+))?-/);
-    const name = part ? 'Part ' + part[1] : essay ? 'Part ' + essay[1] : 'Lead essay';
-    const number = part ? part[1] + '.0' : essay ? [essay[1], essay[2], essay[3]].filter(Boolean).join('.') : '';
+    const name = item.dataset.part;
     if (name !== group) {
       group = name;
       const heading = document.createElement('li');
@@ -67,12 +63,6 @@ if (list) {
     const title = link.textContent;
     link.title = title;
     link.textContent = '';
-    if (number) {
-      const label = document.createElement('span');
-      label.className = 'essay-nav-number meta';
-      label.textContent = number;
-      link.append(label);
-    }
     const text = document.createElement('span');
     text.className = 'essay-nav-title';
     text.textContent = title;

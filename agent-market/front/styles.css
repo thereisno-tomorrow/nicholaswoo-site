@@ -12,10 +12,25 @@
   --ink: #e7e7e5;
   --muted: #bcbcb7;
   --rule: #424240;
+  --halo: #aaa;
   --display: "Market Display", "Arial Narrow", sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --mono: "Courier New", monospace;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Light mode: the essay pages' colours and paper texture. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #0d0d0d;
+  --muted: #606060;
+  --rule: #cbcbcb;
+  --halo: #8c8c8c;
+}
+
+:root[data-theme="light"] body {
+  background-image: url("assets/paper-grain.svg");
 }
 
 * {
@@ -111,6 +126,47 @@ nav a:hover {
   text-decoration: underline;
 }
 
+.theme-toggle {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: -.5rem -.8rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.theme-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.theme-toggle__sun,
+[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+
 .page {
   width: min(100% - 2 * var(--gutter), 68.75rem);
   margin-inline: auto;
@@ -196,7 +252,7 @@ p {
 }
 
 .courier-halo-glyphs {
-  fill: #aaa;
+  fill: var(--halo);
   font: 400 15px "Courier New", monospace;
   letter-spacing: .55px;
 }
@@ -256,7 +312,7 @@ p {
    Labels sit in the left column, words in the right. */
 .story,
 .series-head,
-.index-part {
+.index-part-toggle > summary {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   column-gap: 1.5rem;
@@ -353,10 +409,49 @@ details[open] > summary .index-chevron {
   border-top: 1px solid var(--rule);
 }
 
+.index-part-toggle > summary {
+  padding-block: 1.75rem;
+}
+
 .index-part {
-  padding-block: 1.6rem;
-  line-height: 1.16;
-  letter-spacing: -.005em;
+  line-height: 1.12;
+}
+
+.index-part-line {
+  display: block;
+  max-width: 64ch;
+  margin-top: .7rem;
+  font: 400 1.125rem/1.6 var(--serif);
+  text-decoration: none;
+}
+
+.words-title {
+  margin-top: 2rem;
+  color: var(--muted);
+  font: 400 .8125rem/1.5 var(--mono);
+  letter-spacing: 0;
+}
+
+.words {
+  max-width: 66ch;
+  margin: .5rem 0 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.words div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: .2rem 1rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.words dt {
+  font-weight: 700;
+}
+
+.words dd {
+  margin: 0;
 }
 
 .index-part-label {
@@ -367,22 +462,30 @@ details[open] > summary .index-chevron {
   padding-top: .3rem;
 }
 
-.index-part-entry,
-.essay-list > li {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  column-gap: .75rem;
-  align-items: baseline;
-}
-
-.index-part a,
 .essay-list a {
-  text-decoration: none;
+  font-weight: 700;
+  text-decoration-color: var(--muted);
 }
 
-.index-part a:hover,
 .essay-list a:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+.titles-hidden .essay-full-title {
+  display: none;
+}
+
+.toggle-all + .toggle-all {
+  margin-inline-start: .5rem;
+}
+
+.essay-full-title {
+  display: block;
+  max-width: 68ch;
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.5;
 }
 
 .index-part-toggle > summary:hover .index-part-label,
@@ -395,23 +498,22 @@ details[open] > summary .index-chevron {
   padding-bottom: 2rem;
 }
 
-.index-group,
-.index-group-plain {
+.index-group {
   border-top: 1px solid var(--rule);
 }
 
 .index-subheading {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  column-gap: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   margin: 0;
-  padding-block: 1rem;
+  padding-block: 1rem .6rem;
   color: var(--muted);
-  font: italic 400 1.0625rem/1.5 var(--serif);
+  font: italic 400 1.125rem/1.4 var(--serif);
 }
 
-.index-subheading .index-chevron {
-  margin-top: .35rem;
+.index-group:not([open]) .index-subheading {
+  padding-bottom: 1rem;
 }
 
 .essay-list {
@@ -428,12 +530,12 @@ details[open] > summary .index-chevron {
   padding-bottom: .8rem;
 }
 
-.index-group .essay-list > li:first-child {
+.essay-list > li:first-child {
   padding-top: .2rem;
 }
 
 #essays,
-.index-part {
+.index-part-toggle {
   scroll-margin-top: 1.5rem;
 }
 
@@ -459,6 +561,10 @@ details[open] > summary .index-chevron {
 }
 
 @media (max-width: 47rem) {
+  .theme-toggle {
+    margin-inline-start: 0;
+  }
+
   .masthead-inner {
     column-gap: .65rem;
   }
@@ -510,7 +616,7 @@ details[open] > summary .index-chevron {
 
   .story,
   .series-head,
-  .index-part {
+  .index-part-toggle > summary {
     grid-template-columns: minmax(0, 1fr);
     row-gap: .6rem;
   }
@@ -524,11 +630,8 @@ details[open] > summary .index-chevron {
     font-size: 1.4375rem;
   }
 
-  .index-part-entry,
-  .essay-list > li,
-  .index-subheading {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    column-gap: .5rem;
+  .words div {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .index-part-body {
@@ -537,6 +640,13 @@ details[open] > summary .index-chevron {
 
   .index-subheading {
     font-size: 1rem;
+  }
+}
+
+/* Four links and the switch don't fit a phone masthead; the footer carries this one. */
+@media (max-width: 30rem) {
+  .nav-method {
+    display: none;
   }
 }
 
@@ -558,5 +668,16 @@ details[open] > summary .index-chevron {
   nav {
     gap: .3rem;
     font-size: .6875rem;
+  }
+}
+
+/* Very narrow phones: the flower gives its room to the links and the switch. */
+@media (max-width: 22.4rem) {
+  .wordmark-icon {
+    display: none;
+  }
+
+  nav {
+    flex-wrap: nowrap;
   }
 }
