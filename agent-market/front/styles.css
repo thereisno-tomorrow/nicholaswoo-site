@@ -681,3 +681,15 @@ details[open] > summary .index-chevron {
     flex-wrap: nowrap;
   }
 }
+
+/* 15 December: the new series, five numbered essays with the smaller one under its parent. */
+.series-rows { margin: 0; padding: 0; list-style: none; }
+.series-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+.series-row .index-number { margin: 0; padding-top: .3rem; }
+.series-row .index-part { margin: 0; }
+.series-row .index-part a { text-decoration: none; }
+.series-row .index-part a:hover { text-decoration: underline; }
+.series-row .index-part-line { margin-bottom: 0; }
+.series-under { max-width: 64ch; margin: 1rem 0 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); font: 400 1.0625rem/1.6 var(--serif); }
+.series-under span { color: var(--muted); }
+@media (max-width: 640px) { .series-row { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: .75rem; } }
