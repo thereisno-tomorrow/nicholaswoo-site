@@ -700,4 +700,5 @@ details[open] > summary .index-chevron {
 .series-head .series-row:first-child { border-top: 0; padding-top: .5rem; }
 .series-head .series-row:last-child { padding-bottom: 0; }
 .series-under span { color: var(--muted); }
+.story #series-title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
 @media (max-width: 640px) { .series-row { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: .75rem; } }
