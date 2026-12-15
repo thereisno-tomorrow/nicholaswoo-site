@@ -1,25 +1,25 @@
 {
-  "source_pool_rows": 6799,
-  "rows_released": 6683,
+  "source_pool_rows": 6931,
+  "rows_released": 6814,
   "check_mark": {
-    "verified": 4707,
-    "corrected": 1958,
+    "verified": 4776,
+    "corrected": 2020,
     "unverified": 18
   },
   "check_level": {
     "unrecorded (checked before 2026-11-17 by a method not logged as two-family)": 1009,
-    "two-family": 4120,
+    "two-family": 4251,
     "one-family (GPT); Claude check owed": 397,
     "read by the project owner": 1,
     "one-family (GPT) plus Claude sample": 1156
   },
   "source_type": {
-    "seller-said": 4373,
-    "customer-said": 666,
+    "seller-said": 4393,
+    "customer-said": 754,
     "investor": 13,
     "consultant-or-vendor": 20,
-    "third-party": 469,
-    "not stated": 291,
+    "third-party": 486,
+    "not stated": 297,
     "third-party-measured": 57,
     "public-body-said": 556,
     "seller-said; third-party": 8,
@@ -28,7 +28,7 @@
     "rule-text": 218
   },
   "adjustments": {
-    "left out: withdrawn, own count, opinion or argument": 116,
+    "left out: withdrawn, own count, opinion or argument": 117,
     "social quote blanked": 162,
     "quote truncated": 140
   },
@@ -37,8 +37,8 @@
     "party-groups.csv": 15,
     "question-groups.csv": 8,
     "parties.csv": 56,
-    "placements.csv": 6683,
+    "placements.csv": 6814,
     "question-codes.csv": 37,
-    "question-tags.csv": 6683
+    "question-tags.csv": 6814
   }
 }

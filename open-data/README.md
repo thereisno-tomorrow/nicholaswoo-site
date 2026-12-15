@@ -1,8 +1,8 @@
 # Agent-market fact pool (open copy)
 
-6,683 source-quoted facts about the market for AI agents that do operational work inside companies' record systems (Salesforce, ServiceNow, Workday and similar), a register of 344 searches that found nothing or little, and the frame the facts are sorted by: for each fact, the party it concerns, the question group it answers, and which main questions two models (GPT and Claude) each marked it for.
+6,814 source-quoted facts about the market for AI agents that do operational work inside companies' record systems (Salesforce, ServiceNow, Workday and similar), a register of 344 searches that found nothing or little, and the frame the facts are sorted by: for each fact, the party it concerns, the question group it answers, and which main questions two models (GPT and Claude) each marked it for.
 
-Gathered from public sources between 2026-11-07 and 2026-12-10. Copy of pool version 10.21.
+Gathered from public sources between 2026-11-07 and 2026-12-15. Copy of pool version 10.25.
 
 ## What a row is
 
@@ -29,19 +29,19 @@ Placements and tags are **pointers for finding facts, never evidence.** A Claude
 
 Read `check_level` and `check_mark`.
 
-- `two-family` (4,120 rows): one model family gathered it and a second run and a Claude model each checked quote, date and figures against the page.
+- `two-family` (4,251 rows): one model family gathered it and a second run and a Claude model each checked quote, date and figures against the page.
 - `one-family (GPT) plus Claude sample` (1,156): checked by GPT, with a sample re-checked by Claude. Correction rate in the samples was about 5%.
 - `one-family (GPT); Claude check owed` (397): GPT-checked only. Pages that refuse automated access, JavaScript-only pages and archive copies are over-represented here.
 - `unrecorded` (1,009): checked before 2026-11-17 by methods not logged as two-family. No check level was recorded for these; treat them with care.
-- `check_mark`: `verified` (4,707), `corrected` (1,958, the claim was fixed to match the source), `unverified` (18, kept and marked, page not opened or unreachable).
+- `check_mark`: `verified` (4,776), `corrected` (2,020, the claim was fixed to match the source), `unverified` (18, kept and marked, page not opened or unreachable).
 
 ## Things to know before using it
 
-- **Seller-heavy.** `seller-said` is 4,373 of 6,683 rows (`speaker_side` "seller about itself": 3,956). Customer, public-body and third-party rows are the counterweight.
+- **Seller-heavy.** `seller-said` is 4,393 of 6,814 rows (`speaker_side` "seller about itself": 3,976). Customer, public-body and third-party rows are the counterweight.
 - **Archive copies.** 925 rows are checked against a web.archive.org copy, flagged `archive_copy`. The archive shows the page was live by the capture date, never the date of a change.
 - **Quotes are shortened or blanked.** Quotes over 500 characters are cut (`quote_truncated`), except records from public bodies. This also applies to `quote_before`, `quote_after` and `question_wording`. Quotes from social posts (148 rows) are blank (`social_source`) because of handles and platform terms; the claim and link remain. Posters' handles elsewhere in a row read `[handle removed]`. The full text is at the link.
 - **Figures compare only like with like.** `unit`, `metric`, `period` and `population` are there so you can match them. `figure_basis` says whether a figure was announced, measured or estimated. A published price is not a price paid.
-- **Same event, several rows.** `event_key` names the event or record several rows describe (filled for 3,482 rows). Do not count them separately.
+- **Same event, several rows.** `event_key` names the event or record several rows describe (filled for 3,612 rows). Do not count them separately.
 - **Coverage is uneven.** US enterprise software and procurement filings are dense. Renewal, expansion, margins, private contract terms and prices paid after discount are close to empty, and the register says so.
 - **The frame is oldest-third-shaped.** The party and question frame was built after the first 1,800 or so facts were gathered, and later gathering was steered by it. The oldest third of the pool leans toward the questions the frame was built around.
 - **Not a census.** Each search is one dated, tool-limited look. Pages that blocked the fetch were not read.

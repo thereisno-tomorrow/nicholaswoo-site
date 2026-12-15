@@ -57,7 +57,7 @@
 </tr>
 <tr>
 <td><code>topic</code></td>
-<td>Filled for 2,678 of 6,683 rows; blank for the rest. Closed list. Main value: AI agents in systems of record. Neighbours: coding agents, general AI assistants, automation software without AI, software and platform history before AI agents, outsourced labour, government procurement, systems outside software.</td>
+<td>Filled for 2,809 of 6,814 rows; blank for the rest. Closed list. Main value: AI agents in systems of record. Neighbours: coding agents, general AI assistants, automation software without AI, software and platform history before AI agents, outsourced labour, government procurement, systems outside software.</td>
 </tr>
 <tr>
 <td><code>country</code>, <code>currency</code>, <code>buyer</code>, <code>supplier</code></td>
@@ -181,15 +181,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>event_key</code> (3,482)</td>
+<td><code>event_key</code> (3,612)</td>
 <td>A name for the event or record the fact describes. Rows sharing it are the same event told more than once; count them once.</td>
 </tr>
 <tr>
-<td><code>figure_basis</code> (1,460)</td>
+<td><code>figure_basis</code> (1,540)</td>
 <td>Whether a figure was <code>announced</code>, <code>measured</code> or <code>estimated</code> by the source.</td>
 </tr>
 <tr>
-<td><code>measure</code> (1,417), <code>group_covered</code> (1,014)</td>
+<td><code>measure</code> (1,497), <code>group_covered</code> (1,133)</td>
 <td>What exactly is measured and which group it covers, where <code>metric</code> and <code>population</code> are too coarse.</td>
 </tr>
 <tr>
@@ -197,7 +197,7 @@
 <td>How the company size was established when the source did not say.</td>
 </tr>
 <tr>
-<td><code>market_scope</code> (6,683)</td>
+<td><code>market_scope</code> (6,814)</td>
 <td><code>core</code> (AI agents in systems of record) or <code>neighbouring: government procurement</code>.</td>
 </tr>
 <tr>
@@ -339,8 +339,8 @@
 </section>
 <section class="section-chapter"><h2 id="frame-files-folder-frame">Frame files (folder <code>frame/</code>)</h2>
 <p>See <code>frame/HOW-THESE-WERE-MADE.md</code> first.</p>
-<p><strong>placements.csv</strong> (6,683 rows): <code>fact_id</code>; <code>party_ids</code> (one or two, separated by <code>;</code>; PA codes from <code>parties.csv</code>, or MARKET for whole-market totals, EARLIER for earlier markets); <code>party_groups</code> (the matching group numbers, <code>party-groups.csv</code>); <code>question_group</code> (A to I, <code>question-groups.csv</code>); <code>model</code> (the model that placed it); <code>checked_by_claude</code> (<code>sampled, agree</code>, <code>sampled, differ</code> for 30 rows, otherwise empty); <code>note</code> (the model's one-line reason).</p>
-<p><strong>question-tags.csv</strong> (6,683 rows): <code>fact_id</code>; <code>gpt_codes</code>, <code>claude_codes</code> (the main questions each model marked, space-separated; codes in <code>question-codes.csv</code>; <code>not read</code> for 12 facts the Claude run returned no line for); <code>either_codes</code> (codes either gave); <code>both_codes</code> (codes both gave).</p>
+<p><strong>placements.csv</strong> (6,814 rows): <code>fact_id</code>; <code>party_ids</code> (one or two, separated by <code>;</code>; PA codes from <code>parties.csv</code>, or MARKET for whole-market totals, EARLIER for earlier markets); <code>party_groups</code> (the matching group numbers, <code>party-groups.csv</code>); <code>question_group</code> (A to I, <code>question-groups.csv</code>); <code>model</code> (the model that placed it); <code>checked_by_claude</code> (<code>sampled, agree</code>, <code>sampled, differ</code> for 30 rows, otherwise empty); <code>note</code> (the model's one-line reason).</p>
+<p><strong>question-tags.csv</strong> (6,814 rows): <code>fact_id</code>; <code>gpt_codes</code>, <code>claude_codes</code> (the main questions each model marked, space-separated; codes in <code>question-codes.csv</code>; <code>not read</code> for 12 facts the Claude run returned no line for); <code>either_codes</code> (codes either gave); <code>both_codes</code> (codes both gave).</p>
 <p><strong>party-groups.csv</strong> (15), <strong>parties.csv</strong> (56: <code>party_id</code>, <code>name</code>, <code>description</code>), <strong>question-groups.csv</strong> (8; <code>general_questions</code> lists the numbered general questions in each group, whose text is not released), <strong>question-codes.csv</strong> (37 main questions: <code>code</code>, <code>question</code>).</p>
 <h3 id="left-out-on-purpose">Left out on purpose</h3>
 <p>Check notes and the project's internal comments, run and file paths, the full extracted source text, version bookkeeping, names of individually quoted people. The 3 December rules stand: withdrawn rows, the project's own counts and opinion rows are left out; social-post quotes are blank; quotes over 500 characters are cut.</p>

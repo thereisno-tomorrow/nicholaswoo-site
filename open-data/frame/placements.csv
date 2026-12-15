@@ -6682,3 +6682,134 @@ BO-B01-22,PA21,4,H,gpt-6.2-sol,,Cash price and adjustment terms in Salesforce's 
 BO-B01-23,PA21,4,I,gpt-6.2-sol,,"Salesforce's forecast of when the Cresta acquisition will close, subject to approvals. Cresta Intelligence is absent from the fixed lookup."
 BO-B01-24,PA41,12,C,gpt-6.2-sol,,"CNBC's reported deal valuation. The topic rules out Meta's historical lookup entry, so Meta is placed by its role as acquirer in this fact. CNBC and Manus are absent from the fixed lookup."
 BO-B01-25,PA36,11,H,gpt-6.2-sol,,"The National Development and Reform Commission is the regulator directing the parties to withdraw the transaction. The commission, CNBC and Manus are absent from the fixed lookup. Meta's lookup entry applies to earlier-market facts."
+FG-G01-01,PA20,3,B,gpt-6.2-sol,,Fin advertised a conditional refund for new customers.
+FG-G01-02,PA20,3,B,gpt-6.2-sol,,Fin advertised a conditional payout tied to the resolution threshold.
+FG-G01-03,PA20,3,B,gpt-6.2-sol,,Fin stated the eligibility criteria for its guarantee offer.
+BP-W01-01,PA41,12,C,gpt-6.2-sol,,ServiceNow’s cash purchase price for Lightstep. Lightstep is absent from the fixed lookup.
+BP-W01-02,PA41,12,C,gpt-6.2-sol,,ServiceNow’s recorded goodwill on the Lightstep purchase. Lightstep is absent from the fixed lookup.
+BP-W01-03,PA41,12,C,gpt-6.2-sol,,"ServiceNow’s acquisition-date valuation of Lightstep’s developed technology, with its estimated useful life. Lightstep is absent from the fixed lookup."
+BP-W01-04,PA41,12,C,gpt-6.2-sol,,ServiceNow’s acquisition-date valuation of Lightstep’s customer and brand assets. Lightstep is absent from the fixed lookup.
+BP-W01-05,PA41,12,C,gpt-6.2-sol,,Salesforce’s reported fair value of consideration transferred for ClickSoftware. ClickSoftware is absent from the fixed lookup.
+BP-W01-06,PA41,12,C,gpt-6.2-sol,,Salesforce’s recorded goodwill on the ClickSoftware purchase. ClickSoftware is absent from the fixed lookup.
+BP-W01-07,PA41,12,C,gpt-6.2-sol,,"Salesforce’s acquisition-date valuation of ClickSoftware’s developed technology, with its estimated useful life. ClickSoftware is absent from the fixed lookup."
+BP-W01-08,PA41,12,C,gpt-6.2-sol,,"Salesforce’s acquisition-date valuation of ClickSoftware’s customer relationships, with their estimated useful life. ClickSoftware is absent from the fixed lookup."
+BP-W01-09,PA41,12,I,gpt-6.2-sol,,Salesforce’s explanation of what drove its ClickSoftware goodwill. The filing gives the acquirer’s attribution. ClickSoftware is absent from the fixed lookup.
+BP-W01-10,PA41,12,C,gpt-6.2-sol,,Salesforce’s accounting allocation of assumed ClickSoftware options to future compensation expense. ClickSoftware is absent from the fixed lookup.
+BP-W01-11,PA41,12,C,gpt-6.2-sol,,"Workday’s reported consideration for Zimit, including its prior equity interest. Zimit is absent from the fixed lookup."
+BP-W01-12,PA41,12,C,gpt-6.2-sol,,Workday’s recorded goodwill on the Zimit purchase. Zimit is absent from the fixed lookup.
+BP-W01-13,PA41,12,C,gpt-6.2-sol,,"Workday’s acquisition-date valuation of Zimit’s developed technology, with its estimated useful life. Zimit is absent from the fixed lookup."
+BP-W01-14,PA41,12,C,gpt-6.2-sol,,"Workday’s acquisition-date valuation of Zimit’s customer relationships, with their estimated useful life. Zimit is absent from the fixed lookup."
+BP-W01-15,PA41,12,I,gpt-6.2-sol,,Workday’s attribution of Zimit goodwill to expected integration gains. The filing gives the acquirer’s attribution. Zimit is absent from the fixed lookup.
+BP-W01-16,PA41,12,C,gpt-6.2-sol,,NiCE’s reported purchase consideration for inContact. NiCE and inContact are absent from the fixed lookup.
+BP-W01-17,PA41,12,C,gpt-6.2-sol,,NiCE’s recorded goodwill on the inContact purchase. NiCE and inContact are absent from the fixed lookup.
+BP-W01-18,PA41,12,C,gpt-6.2-sol,,"NiCE’s acquisition-date valuation of inContact’s trademarks, with their estimated useful lives. NiCE and inContact are absent from the fixed lookup."
+BP-W01-19,PA41,12,C,gpt-6.2-sol,,"NiCE’s acquisition-date valuation of inContact’s core technology, with its estimated useful life. NiCE and inContact are absent from the fixed lookup."
+BP-W01-20,PA41,12,C,gpt-6.2-sol,,"NiCE’s acquisition-date valuation of inContact’s customer relationships, with their estimated useful lives. NiCE and inContact are absent from the fixed lookup."
+BP-W01-21,PA41,12,I,gpt-6.2-sol,,NiCE’s attribution of inContact goodwill to gains from combining products and services. The filing gives the acquirer’s attribution. NiCE and inContact are absent from the fixed lookup.
+BP-W01-22,PA41,12,C,gpt-6.2-sol,,SAP’s reported cash consideration for LeanIX. LeanIX is absent from the fixed lookup.
+BP-W01-23,PA41,12,C,gpt-6.2-sol,,SAP’s reported goodwill on the LeanIX purchase. LeanIX is absent from the fixed lookup.
+BP-W01-24,PA41,12,C,gpt-6.2-sol,,SAP’s acquisition-date valuation of LeanIX’s intangible assets. LeanIX is absent from the fixed lookup.
+BP-W01-25,PA41,12,I,gpt-6.2-sol,,SAP’s attribution of LeanIX goodwill to expected gains from the acquisition. The filing gives the acquirer’s attribution. LeanIX is absent from the fixed lookup.
+BP-W02-01,PA41,12,C,gpt-6.2-sol,,NiCE’s reported acquisition-date purchase consideration for Cognigy. NiCE and Cognigy are absent from the fixed lookup.
+BP-W02-02,PA41,12,C,gpt-6.2-sol,,NiCE’s preliminary goodwill on the Cognigy purchase. NiCE and Cognigy are absent from the fixed lookup.
+BP-W02-03,PA41,12,C,gpt-6.2-sol,,"NiCE’s preliminary valuation of Cognigy’s technology, with its estimated useful life. NiCE and Cognigy are absent from the fixed lookup."
+BP-W02-04,PA41,12,C,gpt-6.2-sol,,"NiCE’s preliminary valuation of Cognigy’s customer relationships, with their estimated useful life. NiCE and Cognigy are absent from the fixed lookup."
+BP-W02-05,PA41,12,C,gpt-6.2-sol,,"NiCE’s preliminary valuation of Cognigy’s trademarks, with their estimated useful life. NiCE and Cognigy are absent from the fixed lookup."
+BP-W02-06,PA41,12,I,gpt-6.2-sol,,NiCE’s attribution of Cognigy goodwill to gains from combining products and services. The filing gives the acquirer’s attribution. NiCE and Cognigy are absent from the fixed lookup.
+BP-W02-07,PA41,12,H,gpt-6.2-sol,,NiCE’s agreement to a founder holdback conditional on two years of continued employment. NiCE and Cognigy are absent from the fixed lookup.
+BP-W02-08,PA41,12,C,gpt-6.2-sol,,"Workday’s preliminary purchase consideration for Sana, including its prior equity interest."
+BP-W02-09,PA41,12,C,gpt-6.2-sol,,Workday’s preliminary goodwill on the Sana purchase.
+BP-W02-10,PA41,12,C,gpt-6.2-sol,,"Workday’s preliminary valuation of Sana’s developed technology, with its weighted-average useful life."
+BP-W02-11,PA41,12,C,gpt-6.2-sol,,"Workday’s preliminary valuation of Sana’s customer relationships, with their weighted-average useful life."
+BP-W02-12,PA41,12,C,gpt-6.2-sol,,"Workday’s preliminary valuation of Sana’s trade name, with its weighted-average useful life."
+BP-W02-13,PA41,12,I,gpt-6.2-sol,,Workday’s attribution of Sana goodwill to its assembled workforce and expected integration gains. The filing gives the acquirer’s attribution.
+BP-W02-14,PA41,12,C,gpt-6.2-sol,,"SoundHound AI’s reported purchase consideration for Amelia, including the fair value of the contingent earnout. SoundHound AI and Amelia are absent from the fixed lookup."
+BP-W02-15,PA41,12,C,gpt-6.2-sol,,SoundHound AI’s recorded goodwill on the Amelia purchase. SoundHound AI and Amelia are absent from the fixed lookup.
+BP-W02-16,PA41,12,C,gpt-6.2-sol,,SoundHound AI and Amelia are absent from the fixed lookup. The filing gives the acquirer's purchase-accounting value for developed technology.
+BP-W02-17,PA41,12,C,gpt-6.2-sol,,SoundHound AI and Amelia are absent from the fixed lookup. The filing gives the acquirer's purchase-accounting value for customer relationships.
+BP-W02-18,PA41,12,C,gpt-6.2-sol,,SoundHound AI and Amelia are absent from the fixed lookup. The filing gives the acquirer's purchase-accounting value for trade names.
+BP-W02-19,PA41,12,H,gpt-6.2-sol,,SoundHound AI and Amelia are absent from the fixed lookup. The signed agreement binds SoundHound as acquirer to provide access to a retention equity pool.
+BP-W02-20,PA41,12,C,gpt-6.2-sol,,SoundHound AI and SYNQ3 are absent from the fixed lookup. The filing quantifies restricted shares the acquirer issued as compensation subject to vesting.
+BP-W02-21,PA41,12,C,gpt-6.2-sol,,"SoundHound AI and Interactions are absent from the fixed lookup. The figure is acquisition-date consideration as booked, including deferred and contingent components."
+BP-W02-22,PA41,12,C,gpt-6.2-sol,,SoundHound AI and LivePerson are absent from the fixed lookup. The filing describes the acquirer's accounting treatment for post-combination compensation.
+BP-W02-23,PA20,3,H,gpt-6.2-sol,,The merger covenant requires Moveworks to grant the retention incentives if ServiceNow requests them.
+BP-W02-24,PA21,4,C,gpt-6.2-sol,,Salesforce's filing quantifies the shares registered for possible issuance under the assumed Intercom equity awards.
+BP-W02-25,PA21,4,C,gpt-6.2-sol,,Salesforce's filing quantifies the shares registered for possible issuance under the assumed Qualified equity awards.
+BP-W03-01,PA20,3,C,gpt-6.2-sol,,ServiceNow's filing reports Moveworks' own post-money financing valuation.
+BP-W03-02,PA20,3,C,gpt-6.2-sol,,Index Ventures is absent from the fixed lookup. The financing valuation is for Intercom.
+BP-W03-07,PA21,4,C,gpt-6.2-sol,,"DLA Piper and New Enterprise Associates are absent from the fixed lookup. The valuation is for Sana, which has a fixed lookup entry."
+BP-W03-08,PA41,12,D,gpt-6.2-sol,,Party A is unnamed and Qatalyst is absent from the fixed lookup. The filing records the prospective acquirer's response to deal outreach.
+BP-W03-09,PA20,3,H,gpt-6.2-sol,,The prospectus describes the merger covenant obligating Moveworks to grant the retention incentives on ServiceNow's written request.
+BP-W03-10,PA21,4,B,gpt-6.2-sol,,ServiceNow's release confirms standalone availability of Moveworks in its product portfolio.
+BP-W03-11,PA20,3,E,gpt-6.2-sol,,The Moveworks documentation describes the ticketing actions and updates its assistant supports through Jira.
+BP-W03-12,PA20,3,E,gpt-6.2-sol,,The ready-made integrations are documented capabilities of Moveworks.
+BP-W03-15,PA21,4,B,gpt-6.2-sol,,Salesforce specifies the purchasing channel for its existing customers to inquire about Fin.
+BP-W03-16,PA20,3,E,gpt-6.2-sol,,The description is about Fin's Salesforce connectivity and support capabilities.
+BP-W03-17,PA21,4,F,gpt-6.2-sol,,Salesforce reports a measured rollout time for its acquired agent on its own help site.
+BP-W03-18,PA20,3,B,gpt-6.2-sol,,Fin offers free trials on the listed helpdesk platforms.
+BP-W03-19,PA20,3,B,gpt-6.2-sol,,"Fin publishes its base plan, included resolutions and additional outcome price."
+BP-W03-20,PA20,3,B,gpt-6.2-sol,,Intercom advertises the Fin for Platforms package and its additional resolution price.
+BR-S01-01,PA49,2,I,gpt-6.2-sol,,ServiceNow board working group expected wider reach. The view belongs to the committee.
+BR-S01-02,PA21,4,I,gpt-6.2-sol,,ServiceNow management expected to gain from Moveworks personnel.
+BR-S01-03,PA21,4,I,gpt-6.2-sol,,ServiceNow stated its aim for the acquisition in its filing.
+BR-S01-04,PA20,3,C,gpt-6.2-sol,,Moveworks reported past customer nonrenewals in its risk disclosure.
+BR-S01-05,PA20,3,I,gpt-6.2-sol,,Moveworks CEO forecast a faster rollout after combining with ServiceNow.
+BR-S01-06,PA20,3,I,gpt-6.2-sol,,Moveworks CEO gave a forward-looking assurance of continued standalone access.
+BR-S01-08,PA21,4,C,gpt-6.2-sol,,ServiceNow explained the goodwill it recorded for Moveworks in its acquisition accounts.
+BR-S01-09,PA20;PA21,3;4,H,gpt-6.2-sol,,The signed agreement makes Moveworks responsible for the grants if ServiceNow requests them in writing.
+BR-S01-10,PA21,4,I,gpt-6.2-sol,,Salesforce CEO expected Fin to complement Agentforce.
+BR-S01-11,PA21,4,I,gpt-6.2-sol,,Salesforce described options it planned to offer after closing and the customers they would serve.
+BR-S01-12,PA20,3,I,gpt-6.2-sol,,Fin CEO expected Salesforce to help it reach more consumers.
+BR-S01-13,PA20,3,I,gpt-6.2-sol,,Fin CEO stated his plans for leadership continuity.
+BR-S01-14,PA21,4,I,gpt-6.2-sol,,Salesforce CEO recounted his longstanding desire to bring Fin founders into Salesforce.
+BR-S01-15,PA21,4,C,gpt-6.2-sol,,Salesforce explained the goodwill it recorded for Fin in its acquisition accounts.
+BR-S01-16,PA20,3,A,gpt-6.2-sol,,The lower bound describes the size of Fin's established customer base at signing.
+BR-S01-17,PA21,4,I,gpt-6.2-sol,,Workday described the interface it planned to create with Sana.
+BR-S01-18,PA21,4,I,gpt-6.2-sol,,Sana CEO expressed his expectations for joining Workday. Sana has its own entry in the fixed lookup.
+BR-S01-19,PA21,4,I,gpt-6.2-sol,,Workday stated its plans for continued development of Sana products.
+BR-S01-21,PA21,4,I,gpt-6.2-sol,,The quoted passage states Workday CEO's product vision.
+BR-S01-23,PA21,4,C,gpt-6.2-sol,,Workday explained the goodwill it recorded for Sana in its acquisition accounts.
+BR-S01-25,PA21,4,I,gpt-6.2-sol,,Fortune paraphrased Workday CFO's assessment of how Sana fits Workday.
+OP-O01-01,PA21,4,D,gpt-6.2-sol,,ServiceNow's CEO initiated the introduction through a Moveworks shareholder. Alkeon is absent from the fixed lookup.
+OP-O01-02,PA21;PA20,4;3,D,gpt-6.2-sol,,The two CEOs discussed product fit and a potential acquisition.
+OP-O01-03,PA21,4,B,gpt-6.2-sol,,ServiceNow's nonbinding bid records the terms the prospective buyer proposed.
+OP-O01-04,PA20,3,B,gpt-6.2-sol,,Moveworks proposed a seller counteroffer covering consideration and retention.
+OP-O01-05,PA20,3,D,gpt-6.2-sol,,Moveworks' CEO directed the search for competing bidders. Qatalyst is absent from the fixed lookup.
+OP-O01-06,PA41,12,D,gpt-6.2-sol,,Party A is an unidentified prospective acquirer. The observed outreach shows how exclusivity affected the bidding process. Qatalyst is absent from the fixed lookup.
+OP-O01-07,PA21;PA20,4;3,B,gpt-6.2-sol,,Both parties reached a nonbinding understanding on the proposed price and retention package.
+OP-O01-08,PA21;PA20,4;3,H,gpt-6.2-sol,,The exclusivity term and its extension bound both signatories.
+OP-O01-09,PA21;PA20,4;3,F,gpt-6.2-sol,,Both companies executed the agent-company merger agreement. The fact records the signing.
+OP-O01-10,PA49,2,D,gpt-6.2-sol,,The ServiceNow board working group gave this reason for its recorded approval. The working group has no separate fixed entry.
+OP-O01-11,PA20,3,C,gpt-6.2-sol,,Reported recurring revenue for Moveworks.
+OP-O01-12,PA20,3,A,gpt-6.2-sol,,Reported customer count for Moveworks.
+OP-O01-13,PA20,3,A,gpt-6.2-sol,,Reported employee count for Moveworks.
+OP-O01-15,PA21,4,I,gpt-6.2-sol,,ServiceNow's CFO gave her explanation of the price and stated the company's approach to future deals. CFO Dive is absent from the fixed lookup.
+OP-O01-16,PA21,4,A,gpt-6.2-sol,,The release identifies Shah's post-close role within ServiceNow.
+OP-O01-17,PA20,3,C,gpt-6.2-sol,,The reported ARR covers Intercom as a company. SiliconANGLE is absent from the fixed lookup.
+OP-O01-18,PA20,3,C,gpt-6.2-sol,,The reported ARR covers Intercom's Fin product. SiliconANGLE is absent from the fixed lookup.
+OP-O01-19,PA21,4,I,gpt-6.2-sol,,Salesforce's CEO described his company's long-standing interest in bringing in the founders.
+OP-O01-22,PA21,4,I,gpt-6.2-sol,,Workday's CEO gave his own assessments of the deal and his preferences for future acquisitions.
+OP-O01-23,PA21,4,I,gpt-6.2-sol,,Workday's CFO stated the company's acquisition criteria. Paradox and Flowise are absent from the fixed lookup.
+OP-O01-24,PA21,4,A,gpt-6.2-sol,,Workday identifies Hellermark's title and responsibility in its organization.
+OP-O01-25,PA20,3,C,gpt-6.2-sol,,The multiple compares announced consideration with Moveworks' 2024 revenue. Everest Group is absent from the fixed lookup.
+OP-O01-26,PA20,3,C,gpt-6.2-sol,,The estimated multiple uses Cognigy's trailing revenue. Cognigy and NiCE are absent from the fixed lookup. Cognigy is placed by its operational-agent vendor role for this fact.
+OP-O01-30,MARKET,14,C,gpt-6.2-sol,,The median covers disclosed software transactions across segments. Berkery Noyes is absent from the fixed lookup.
+OP-O02-01,PA21,4,C,gpt-6.2-sol,,The price movement is for ServiceNow shares. The Motley Fool is absent from the fixed lookup.
+OP-O02-05,PA21,4,C,gpt-6.2-sol,,The measured share price and return are for Salesforce. ChartExchange is absent from the fixed lookup.
+OP-O02-06,MARKET,14,C,gpt-6.2-sol,,The Nasdaq Composite return is a broad public-market benchmark. Portfolio Terminal is absent from the fixed lookup.
+OP-O02-07,PA16,9,I,gpt-6.2-sol,,The target price and rating are Wolfe Research's view. Wolfe Research and Investing.com are absent from the fixed lookup. The speaker is placed by its research role.
+OP-O02-08,PA20,3,C,gpt-6.2-sol,,"The multiple uses estimated ARR for the entire Fin business, formerly Intercom. Dealroom is absent from the fixed lookup."
+OP-O02-09,PA21,4,C,gpt-6.2-sol,,The measured share price and return are for Workday. ChartExchange is absent from the fixed lookup.
+OP-O02-10,MARKET,14,C,gpt-6.2-sol,,The Nasdaq Composite return is a broad public-market benchmark. The Philippine Stock Exchange is absent from the fixed lookup.
+OP-O02-12,MARKET,14,C,gpt-6.2-sol,,The average covers a sample of SaaS acquisitions. Software Equity Group is absent from the fixed lookup.
+OP-O02-13,PA21;PA24,4;6,H,gpt-6.2-sol,,The joint announcement gives agreed cash and stock terms per Slack share under the signed deal.
+OP-O02-14,PA24,6,C,gpt-6.2-sol,,The reported quarterly revenue is Slack's.
+OP-O02-15,PA24,6,C,gpt-6.2-sol,,The precedent multiple uses Slack's actual trailing revenue. Datto and Qatalyst Partners are absent from the fixed lookup.
+OP-O02-16,PA21,4,C,gpt-6.2-sol,,The measured after-hours movement is for Salesforce shares.
+OP-O02-17,PA23,5,H,gpt-6.2-sol,,Google announced the cash consideration and adjustment terms under its definitive agreement. Wiz is absent from the fixed lookup.
+OP-O02-21,PA41,12,H,gpt-6.2-sol,,The fact records terms under Adobe's definitive agreement. Adobe is absent from the fixed lookup and is placed by its acquirer role. Figma's historical entry is inapplicable to this fact's topic.
+OP-O02-25,PA41,12,H,gpt-6.2-sol,,The fact records agreed consideration and retention terms for Facebook's acquisition of WhatsApp. Facebook's historical entry is inapplicable to this fact's topic. WhatsApp is absent from the fixed lookup.
+OP-O02-26,PA24,6,A,gpt-6.2-sol,,The count describes WhatsApp's monthly messaging users. WhatsApp is absent from the fixed lookup and is placed by its messaging-platform role.
+OP-O02-28,PA41,12,C,gpt-6.2-sol,,Facebook and Instagram are absent from the fixed lookup. Facebook is the acquirer. The figure is the announced acquisition consideration at agreement.
+OP-O02-29,PA20,3,C,gpt-6.2-sol,,"Sacra computes Sierra's valuation-to-revenue multiple from the funding valuation and estimated ARR. Greenoaks, named in the source context, is absent from the fixed lookup."
+OP-O02-30,PA20,3,C,gpt-6.2-sol,,Sacra uses Decagon's valuation and estimated annualized revenue to calculate the multiple.
