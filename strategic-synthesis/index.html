@@ -14,10 +14,13 @@
 <li><a href="#how-it-works">How it works</a></li>
 <li><a href="#how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</a></li>
 <li><a href="#does-it-work">Does it work?</a></li>
-<li><a href="#use-it-or-check-it">Use it, or check it</a></li></ol></details>
+<li><a href="#use-it-or-check-it">Use it, or check it</a></li>
+<li><a href="#footnote-label">Notes</a></li></ol></details>
 <p>This is the system behind <a href="/agent-market/">The Agent Market</a>, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments.</p>
+<p>The pieces come from older places, among them how intelligence analysts weigh a source and how red teams attack a plan, and a note under each step says where (<a href="/strategic-synthesis/how-i-teach-my-agents/">the full account</a>). What's mine is the job I've put them to: a market argument that a rival model has tried to break, and what that showed about how models fail.</p>
 <p>I formed the big ideas in the analysis and connected them. The models did most of the reading, drafting and checking, under my direction.</p>
 <p>Since 23 November I've sent them more than 4,000 messages and made nearly 700 recorded decisions: what counts as evidence, which arguments to keep, what the essays claim, and how they should sound. <em>Billions</em> went through eight drafts. I rewrote part of it by hand, and my edits became the writing standard for the rest of the series.</p>
+<p>It's a lab, not a production line. I built it to find out how models fail and what fixes that, so cost was never what I tuned for: a full write, attack and revision of one claim ran from a few hundred thousand to about two million tokens, and the pipeline grew to nearly 300 scripts along the way. The part meant to travel is <a href="/strategic-synthesis/method-kit/">the method kit</a>: six rules, a judging standard and two small scripts.</p>
 <p>Left to themselves, the models hedged, dropped good claims and wrote essays nobody would finish. Most of my work was spotting that, finding the cause and sending it back.</p>
 
 <section class="section-chapter"><h2 id="what-i-brought-to-the-argument">What I brought to the argument</h2>
@@ -26,9 +29,9 @@
 <p><strong>The models forgot that a person decides.</strong> They kept asking whether a company could leave its software supplier. I asked whether the executive making that call had any reason to, given what they'd risk. We traced the gap to what the models had been given: of 309 facts about who decides and what they stand to gain or lose, 262 had been left out. I had the arguments built from the whole collection instead.</p>
 </section>
 <section class="section-chapter"><h2 id="how-it-works">How it works</h2>
-<p><strong>It starts with what companies said.</strong> I set one rule for evidence: a fact is what one named source said, in its own words, with a link. If Salesforce says most of its large customers run agents, the fact is that Salesforce said it. The open data holds 6,814 checked facts, and nothing else counts as evidence. A model can't use what it remembers.</p>
-<p><strong>One model argues, and a rival attacks.</strong> A Claude model builds an argument as a tree: one claim at the top, and under it the points that have to hold for the claim to hold. Then a GPT model tries to break it. After three attacks in a row missed evidence the writer left out, I had a script hand the attacker facts the writer hadn't used.</p>
-<p><strong>One written standard decides what fails.</strong> I ruled that only a major hole fails a claim. The writer and the judge both get that standard word for word.</p>
+<p><strong>It starts with what companies said.</strong> I set one rule for evidence: a fact is what one named source said, in its own words, with a link. If Salesforce says most of its large customers run agents, the fact is that Salesforce said it. The open data holds 6,814 checked facts, and nothing else counts as evidence. A model can't use what it remembers.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+<p><strong>One model argues, and a rival attacks.</strong> A Claude model builds an argument as a tree: one claim at the top, and under it the points that have to hold for the claim to hold. Then a GPT model tries to break it.<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup> After three attacks in a row missed evidence the writer left out, I had a script hand the attacker facts the writer hadn't used.<sup><a href="#user-content-fn-3" id="user-content-fnref-3" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup></p>
+<p><strong>One written standard decides what fails.</strong> I ruled that only a major hole fails a claim. The writer and the judge both get that standard word for word.<sup><a href="#user-content-fn-4" id="user-content-fnref-4" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
 <p>Here's one attack that worked. A Claude model argued that an agent company gains no special access by connecting to many companies' records, because each record holder lets outsiders in on the same terms. The GPT model was handed 86 facts the writer hadn't cited. Three of them, from Slack, Procore and Veeva, showed holders treating some kinds of outsider differently from others. So the argument changed, and you can read it in <a href="/agent-market/trees/the-pure-agent-companys-position/">the tree on the pure agent company's position</a>.</p>
 <p><a href="/strategic-synthesis/arguments-you-can-open/">Arguments you can open</a> is the full account, including the idea that didn't work out as I planned.</p>
 </section>
@@ -56,10 +59,26 @@
 <li><a href="/agent-market/trees/">The argument trees</a>: the reasoning, with the points that broke still marked.</li>
 <li><a href="/strategic-synthesis/for-your-ai/">Files for your AI</a>: the long documentation, written for a model to read. Give it to yours and ask which claims are weakest.</li>
 </ul>
+</section><section data-footnotes="" class="footnotes" id="notes"><h2 id="footnote-label" class="notes-title">Notes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>Intelligence analysts already keep what a source said apart from whether it is true. Richards Heuer tells them to weigh a source's motive and opportunity to deceive (<em>Psychology of Intelligence Analysis</em>), and Intelligence Community Directive 203, issued by the US Director of National Intelligence, asks for each source's access, motive and possible bias. Here the same discipline is the storage unit: a fact is only that a named source said it, and the models may argue from nothing else. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-2">
+<p>Rumelt argues for a red team that tries to "take it down" (<em>The Crux</em>, 2022), though he lets the same people design and attack. Here the attacker is from a different model family. No study I found tests checkers from different groups finding different faults. <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-3">
+<p>People testing a hypothesis tend to look at the cases where it predicts a positive result (Klayman and Ha, 1987, <em>Psychological Review</em>). Here a script hands the attacker facts the writer didn't choose. No study I found tests that. <a href="#user-content-fnref-3" data-footnote-backref="" aria-label="Back to reference 3" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-4">
+<p>Reliability studies suggest rubrics can help raters read the same work more consistently (Reddy and Andrade, 2010), and fixed actuarial rules beat clinical judgement on prediction (Dawes, Faust and Meehl, 1989, <em>Science</em>). Here the writer and the judge get the same standard word for word, and it holds one rule. <a href="#user-content-fnref-4" data-footnote-backref="" aria-label="Back to reference 4" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
 </section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#what-i-brought-to-the-argument">What I brought to the argument</a></li>
 <li><a href="#how-it-works">How it works</a></li>
 <li><a href="#how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</a></li>
 <li><a href="#does-it-work">Does it work?</a></li>
-<li><a href="#use-it-or-check-it">Use it, or check it</a></li></ul></nav></aside></main>
+<li><a href="#use-it-or-check-it">Use it, or check it</a></li>
+<li><a href="#footnote-label">Notes</a></li></ul></nav></aside></main>
 <footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
 </body></html>
