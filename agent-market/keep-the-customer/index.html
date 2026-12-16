@@ -221,6 +221,11 @@ h2{font-size:40px}
 .why summary::before{content:"\25B8";margin-right:6px}.why[open] summary::before{content:"\25BE"}
 .handlabel{font:400 12px var(--mono);color:var(--soft);margin:12px 0 -4px}
 
+/* Market notes: a margin note, not a control */
+.mnote{margin-top:12px;padding:2px 0 2px 12px;border-left:2px dotted var(--soft);font:400 14px/1.45 var(--mono);color:var(--soft)}
+.mnote .mn{display:block;color:var(--ink);margin-bottom:2px}
+.mnote a{color:var(--ink)}
+
 .home{margin:0;padding:8px 0 0}.home a{display:inline-flex;align-items:center;min-height:36px;font:400 13px var(--mono);color:var(--soft);text-decoration:none}.home a:hover{color:var(--ink);text-decoration:underline}
 </style></head><body>
 <main class="app">
@@ -629,6 +634,20 @@ const REAL = {
   heavy: 'The series argues that once a customer stops checking a seller’s work, trying a rival means paying to check again. No seller is on record there yet.',
   series: 'The series argues that a record holder won’t pay for its own agent’s mistakes, and that the promise may not survive if it buys the seller that does. Nobody has done either yet.'
 };
+// The market notes: one line at the moment a lesson first happens in your own game, once per player, at most one a round.
+// Built from onboarding/tours-research-2026-12-16.md: in context, never blocking, short, unlike a control, progress shown.
+const STOPS = [
+  { id: 'king', name: 'the door fee', essay: 'king', text: REAL.king },
+  { id: 'fight', name: 'a renewal', essay: 'fight', text: REAL.fight },
+  { id: 'saas', name: 'the free agent’s price', essay: 'saas', text: REAL.saas },
+  { id: 'refused', name: 'the hotline’s refusal', essay: 'series', text: 'The series argues that costly work goes only to a seller that answers for its agent’s mistakes, and that the record holder won’t.' },
+  { id: 'truces', name: 'the meter', essay: 'truces', text: REAL.truces },
+  { id: 'heavy', name: 'a customer that stopped checking', essay: 'heavy', text: REAL.heavy },
+  { id: 'bad', name: 'a bad week', essay: 'series', text: 'The series argues that answering for mistakes at many customers means one fault can hit them all at once, and no insurer covers that.' },
+  { id: 'bought', name: 'the king’s call', essay: 'series', text: REAL.series }
+];
+const STOP = Object.fromEntries(STOPS.map(x => [x.id, x]));
+function noteHtml(n) { const x = STOP[n.id]; return `<p class="mnote"><span class="mn">${n.n} of ${STOPS.length}</span>${x.text} <a href="${SITE}${ESSAYS[x.essay][1]}" target="_blank" rel="noopener">${ESSAYS[x.essay][0]}</a></p>`; }
 // Who will buy costly work from you: the cards and the power that carry a guarantee.
 const GUARANTEE = () => `Take the ${list(E.CARDS.filter(c => c.fx.guarantee && G.s.families.includes(c.family)).map(c => c.name))} card, or two Proof cards. An insurer covers you once your record reaches ${E.RULES.record} marked cases${G.s.cases < E.RULES.record ? `; yours is ${G.s.cases}` : ''}.`;
 const ICON = {
@@ -872,6 +891,19 @@ function settle() {
   if (log.bad) G.moments.push({ round: log.round, kind: 'bad', size: log.bad.each * log.bad.shops, text: `One fault hit all ${log.bad.shops} of your customers in the same week, and you paid for every mistake.`, essay: 'series' });
   if (E.NEWS[s.news].meter && s.round === E.NEWS[s.news].meter) G.moments.push({ round: log.round, kind: 'fee', size: E.mine(state) * 6, text: 'Ledgermoor started its meter, and the door fee doubled.', essay: 'truces' });
   if (log.sale && log.sale.bought) G.moments.push({ round: 0, kind: 'bought', size: 999, text: `Ledgermoor bought your company, because you did the one thing it wouldn’t: answer for costly work. A year later, the ${low(state.shops.find(k => k.big && k.owner === 0).name)}’s contract says what it used to: if the agent is wrong, that’s ${state.shops.some(k => k.big && k.owner === 0 && k.name === 'Psychic hotline') ? 'Gilgamesh’s' : 'the customer’s'} problem.`, essay: 'series' });
+  const ev = []; // [stop, shop or null], rarest first, so the common ones wait for a later round
+  if (log.sale && log.sale.bought) ev.push(['bought', null]);
+  if (log.bad) ev.push(['bad', null]);
+  for (const r of log.renewals.filter(r => r.move)) if (r.before === 0 && r.after === 0 && s.shops[r.i].big && t.covered && E.checking(s, r.i, t)) ev.push(['heavy', r.i]);
+  if (E.NEWS[s.news].meter && s.round >= E.NEWS[s.news].meter) ev.push(['truces', null]); // while the meter runs, so a rarer note that round doesn't lose it
+  if (s.due.some(i => s.shops[i].big && s.shops[i].owner !== 0 && !E.allowed(s, i, t)) || log.renewals.some(r => !r.move && r.before === 0 && r.after !== 0 && !E.allowed(s, r.i, t))) ev.push(['refused', null]);
+  for (const r of log.renewals.filter(r => r.move)) if (r.before === 0 && r.after === 0 && r.bids.filter(b => b.seat).sort((a, b) => b.deal - a.deal)[0]?.seat === 1) { ev.push(['saas', r.i]); break; }
+  for (const r of log.renewals.filter(r => r.move)) if (r.before === 0) { ev.push(['fight', r.i]); break; }
+  if (fee) ev.push(['king', null]);
+  book.seen = book.seen || []; G.met = G.met || [];
+  for (const [id] of ev) if (!G.met.includes(id)) G.met.push(id);
+  const due = ev.find(([id]) => !book.seen.includes(id));
+  G.note = due ? { id: due[0], i: due[1], n: book.seen.push(due[0]) } : null;
   G.rows = rows; noteSettle(s, state, log);
   G.prev = s; G.s = state; G.log = log; G.rows = rows; G.casesBefore = s.cases; G.turn = 0; G.phase = played().length ? 'reveal' : 'pay';
 }
@@ -890,7 +922,7 @@ function revealPhase() {
     return `<div class="grow" style="animation-delay:${n * .55}s">${bar(b.seat, track, `deal ${num(b.deal)}`)}</div>`; }).join('');
   const wait = rows.length * .55 + .25, good = r.after === 0, names = { kept: 'You kept it', won: 'You won it', lost: 'You lost it', missed: 'You didn’t win it' }, kind = good ? r.before === 0 ? 'kept' : 'won' : r.before === 0 ? 'lost' : 'missed';
   return `<h2>The ${low(k.name)} chooses</h2><p class="lede">${all.length > 1 ? `Customer ${G.turn + 1} of ${all.length}. ` : ''}The longest bar wins${r.before === 0 ? ', and a draw stays with you' : ''}.</p><div class="bars">${bars}</div>
-  <div class="late" style="animation-delay:${wait}s"><div class="verdict${good ? '' : ' bad'}">${names[kind]}.</div><p style="margin-top:9px">${G.guess !== undefined && G.log.round === 2 && !G.turn ? G.guess === r.after ? '<b>You called it.</b> ' : `<b>It was ${r.after ? who(r.after) : 'you'}, not ${G.guess ? who(G.guess) : 'you'}.</b> ` : ''}${E.explain(G.s, r)}${!good && r.bids[0].deal === mine ? ' A draw goes to whoever already has the customer.' : ''}</p>${kind === 'lost' && k.name === 'Psychic hotline' ? `<div class="cast">${KTC_CAST.portrait('gilgamesh')}<div><p class="kick">Gilgamesh</p><q>Heh heh heh… It’s all in the game, baby.</q></div></div>` : ''}${tip(firstTime(kind))}</div>
+  <div class="late" style="animation-delay:${wait}s"><div class="verdict${good ? '' : ' bad'}">${names[kind]}.</div><p style="margin-top:9px">${G.guess !== undefined && G.log.round === 2 && !G.turn ? G.guess === r.after ? '<b>You called it.</b> ' : `<b>It was ${r.after ? who(r.after) : 'you'}, not ${G.guess ? who(G.guess) : 'you'}.</b> ` : ''}${E.explain(G.s, r)}${!good && r.bids[0].deal === mine ? ' A draw goes to whoever already has the customer.' : ''}</p>${kind === 'lost' && k.name === 'Psychic hotline' ? `<div class="cast">${KTC_CAST.portrait('gilgamesh')}<div><p class="kick">Gilgamesh</p><q>Heh heh heh… It’s all in the game, baby.</q></div></div>` : ''}${tip(firstTime(kind))}${G.note && G.note.i === r.i ? noteHtml(G.note) : ''}</div>
   <button class="go late" data-act="turn" data-calm="${Math.round(wait * 1000)}" style="animation-delay:${wait}s">${last ? 'Get paid' : 'Next customer'}</button>`;
 }
 function firstTime(kind) { // one lesson each, in the first game only
@@ -902,7 +934,7 @@ function firstTime(kind) { // one lesson each, in the first game only
 function payPhase() {
   const L = G.log, s = G.s, gone = L.renewals.filter(r => r.before === 0 && r.after !== 0), rest = L.renewals.filter(r => !r.move), got = s.cases - G.casesBefore, t = E.effects(s), net = G.rows.reduce((n, r) => n + r[1], 0);
   return `<h2>${net > 0 ? `Payday: you gain ${net} gold` : net < 0 ? `This round costs you ${-net} gold` : 'No change in gold this round'}</h2>${gone.length ? `<p class="warn">You lost the ${list(gone.map(r => low(s.shops[r.i].name)))} this round, so ${gone.length > 1 ? 'they no longer pay' : 'it no longer pays'} you.</p>` : ''}<div class="sum"><div>You had</div><div>${num(s.gold[0] - G.rows.reduce((n, r) => n + r[1], 0))}</div>${G.rows.map(r => `<div>${r[0]}</div><div>${r[1] ? signed(r[1]) : 0}</div>`).join('') || '<div>No customers, so no pay</div><div>0</div>'}<div class="tot">You now have</div><div class="tot">${num(s.gold[0])} gold</div></div>
-  <p><b>Your record: ${plural(s.cases, 'marked case')}</b>${got ? ` (${signed(got)})` : ''}.${s.over ? '' : t.covered ? ' An insurer covers your promise.' : s.cases < E.RULES.record ? ` At ${E.RULES.record}, an insurer will cover a promise to pay for mistakes.` : ' Enough for an insurer, once you promise to pay for mistakes.'}</p>${tip(G.how.first && L.round === 2 ? '<b>These are corrections people made to your agent’s work.</b> Each makes your agent stronger at that customer while you keep it. All of them are your record, which goes with you.' : '')}
+  <p><b>Your record: ${plural(s.cases, 'marked case')}</b>${got ? ` (${signed(got)})` : ''}.${s.over ? '' : t.covered ? ' An insurer covers your promise.' : s.cases < E.RULES.record ? ` At ${E.RULES.record}, an insurer will cover a promise to pay for mistakes.` : ' Enough for an insurer, once you promise to pay for mistakes.'}</p>${G.note && G.note.i === null ? noteHtml(G.note) : ''}${tip(G.how.first && L.round === 2 ? '<b>These are corrections people made to your agent’s work.</b> Each makes your agent stronger at that customer while you keep it. All of them are your record, which goes with you.' : '')}
   ${rest.length ? `<p class="fine">Elsewhere: ${rest.map(r => `${r.after === r.before ? `${who(r.after)} kept the ${low(s.shops[r.i].name)}` : `${who(r.after)} took the ${low(s.shops[r.i].name)} from ${r.before ? who(r.before) : 'you'}`}`).join('. ')}.</p>` : ''}
   <button class="go" data-act="next">${s.over ? 'See how the year ended' : `Start round ${s.round}`}</button>`;
 }
@@ -933,6 +965,7 @@ function endPhase() {
   <h3 style="margin-top:14px">The agent you built</h3><div class="endhand">${hand || '<p class="fine">No cards.</p>'}</div>${fams ? `<p class="fine endfams">${fams}</p>` : ''}
   <h3 style="margin-top:14px">Gold</h3><div class="gold">${order.map(k => bar(k, seg('solid', 0, Math.max(0, s.gold[k]), max), `${num(s.gold[k])}`)).join('')}</div>
   <h3>What decided it</h3><div style="margin-top:8px">${picks.map(m => `<div class="moment"><p><b>${m.round ? `Round ${m.round}.` : m.kind === 'bought' ? 'At the end.' : 'All year.'}</b> ${m.text}</p><p class="fine">${REAL[m.essay]} <a href="${SITE}${ESSAYS[m.essay][1]}" target="_blank" rel="noopener">${ESSAYS[m.essay][0]}</a></p></div>`).join('')}</div>
+  ${(() => { const met = STOPS.filter(x => (G.met || []).includes(x.id)), not = STOPS.filter(x => !(G.met || []).includes(x.id)); return `<p class="fine" style="margin-top:12px">Market notes this year: ${met.length ? list(met.map(x => x.name)) : 'none'}.${not.length ? ` Not met: ${list(not.map(x => x.name))}. Play a different way to find them.` : ''} You’ve found ${(book.seen || []).length} of ${STOPS.length}.</p>`; })()}
   <button class="go" data-act="fresh" data-l="${next}">${won && next > l ? `New year at level ${next}` : 'New year'}</button><button class="go quiet" data-act="again">Play this year again</button><p class="fine" id="savedrun">${G.saved === 'yes' ? 'Saved, so Claude can review this year.' : ''}</p><p class="fine">The same year deals the same cards and the same luck, so anything different comes from your choices.</p>
   <h3 style="margin-top:16px">Your record</h3><p class="lede">${plural(book.wins, 'win')} in ${plural(book.games, 'game')}. Big powers you’ve won with: ${book.powers.length ? `${list(book.powers.map(f => E.FAMILIES[f].name))} (${book.powers.length} of 5)` : 'none yet, out of 5'}.</p>
   <p class="fine">Read the whole story: <a href="${SITE}algernons-enterprise-adventure/" target="_blank" rel="noopener">Algernon’s enterprise adventure with agents and psychics</a>. The game’s odds are made up for play.</p>`;
@@ -1006,7 +1039,7 @@ function saveRun() {
   const run = { when, game: G.how.first ? 'first game' : G.how.level ? `level ${G.how.level}` : 'warm-up', seed: s.seed, news: E.NEWS[s.news].text, families: s.families.map(f => E.FAMILIES[f].name),
     result: w.includes(0) ? w.length > 1 ? 'shared the win' : 'won' : `came ${place}`, gold: Object.fromEntries(E.RIVALS.map((r, k) => [r.name, s.gold[k]])),
     hand: s.cards.map(c => E.CARD[c.id].name + (c.lv > 1 ? ' (doubled)' : '')), familyPoints: Object.fromEntries(E.build(s).filter(b => b[1]).map(([f, n]) => [E.FAMILIES[f].name, n])),
-    customersAtEnd: s.shops.map(k => `${k.name}${k.big ? ' (big)' : ''}: ${k.owner ? who(k.owner) : 'you'}`), record: s.cases, boughtByKing: !!E.sale(s).bought, rounds: G.hist || [], turningPoints: G.moments.map(m => plain(m.text)) };
+    customersAtEnd: s.shops.map(k => `${k.name}${k.big ? ' (big)' : ''}: ${k.owner ? who(k.owner) : 'you'}`), record: s.cases, boughtByKing: !!E.sale(s).bought, marketNotes: G.met || [], rounds: G.hist || [], turningPoints: G.moments.map(m => plain(m.text)) };
   G.saved = 'saving'; if (!store) { G.saved = 'off'; return; }
   store.doc(`runs/${when.replace(/[:.]/g, '-')}-${s.seed}`).set(run).then(() => { G.saved = 'yes'; const el = document.getElementById('savedrun'); if (el) el.textContent = 'Saved, so Claude can review this year.'; save(); }, () => { G.saved = 'no'; const el = document.getElementById('savedrun'); if (el) el.textContent = ''; });
 }
