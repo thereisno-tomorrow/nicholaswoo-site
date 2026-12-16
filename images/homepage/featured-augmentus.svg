@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="270" viewBox="0 0 440 270">
+  <rect width="440" height="270" fill="#232723"/>
+    <defs>
+      <pattern id="nic-machine-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M20 0H0V20" fill="none" stroke="#747972" stroke-width=".7"/>
+      </pattern>
+      <linearGradient id="nic-machine-steel" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#8b9189"/><stop offset="1" stop-color="#343a35"/>
+      </linearGradient>
+    </defs>
+    <rect width="440" height="270" fill="url(#nic-machine-grid)" opacity=".34"/>
+    <g fill="none" stroke="#858c82" stroke-width="1">
+      <path d="M58 220h328M75 233h305M115 246h201" opacity=".57"/>
+      <path d="M142 40v194m81-207v197m73-183v183" stroke-dasharray="3 6" opacity=".62"/>
+      <path d="M74 188h30l22-28m215-78h35m-28 11h28M66 49h50m-50 10h31"/>
+      <path d="m283 205 45-25 45 25-45 25zm0 0v12l45 25 45-25v-12m-45 25v12"/>
+    </g>
+    <path d="M296 124c40-8 78 16 56 67" fill="none" stroke="#df6551" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <g fill="url(#nic-machine-steel)" stroke="#e1e3d9" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M100 221v-9l16-10h52l16 10v9zm24-19v-28h36v28z"/>
+      <path d="M126 157 197 63l33 24-74 92z"/>
+      <path d="m225 53 86 47-14 25-86-43z"/>
+      <path d="m309 104 17 9-11 22-17-10z"/>
+      <circle cx="141" cy="165" r="25"/>
+      <circle cx="218" cy="73" r="23"/>
+      <circle cx="303" cy="112" r="13"/>
+    </g>
+    <g fill="none" stroke="#eef0e7" stroke-width="1.1" opacity=".83">
+      <circle cx="141" cy="165" r="17"/><circle cx="141" cy="165" r="7"/>
+      <circle cx="218" cy="73" r="15"/><circle cx="218" cy="73" r="6"/>
+      <circle cx="303" cy="112" r="6"/>
+      <path d="m153 143 47-64m-44 69 42-56m38-20 56 30m-59-20 56 28m30 17 12 8-8 16m-9-17 9 8-6 13m-199 56h49"/>
+    </g>
+    <path d="m318 146 5 50m0-50 15 50m-10-52 25 50" fill="none" stroke="#df6551" stroke-width="1.2" opacity=".72"/>
+    <circle cx="339" cy="197" r="3" fill="#ef715c"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="270" viewBox="0 0 440 270">
+  <rect width="440" height="270" fill="#eff0e8"/>
+    <defs>
+      <pattern id="nic-synthesis-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M16 0H0V16" fill="none" stroke="#c8c9c1" stroke-width=".65"/>
+      </pattern>
+    </defs>
+    <rect width="440" height="270" fill="url(#nic-synthesis-grid)" opacity=".55"/>
+    <g fill="#e0dfd6" stroke="#77796e" stroke-width="1.2">
+      <path d="M60 82h88l20 20v91H60z"/>
+      <path d="M68 72h88l20 20v91H68z"/>
+      <path d="M76 62h88l20 20v91H76z" fill="#f8f7ef"/>
+      <path d="M267 101h87l20 20v91H267z" fill="#dbdcd2"/>
+      <path d="M257 92h87l20 20v91H257z" fill="#f8f7ef"/>
+    </g>
+    <g fill="none" stroke="#797b70" stroke-width="1.2">
+      <path d="M164 62v20h20m160 10v20h20"/>
+      <path d="M92 88h43m-43 15h75m-75 10h75m-75 10h53m-53 14h65m-65 10h42m140-27h44m-44 15h73m-73 10h73m-73 10h57m-57 13h72m-72 10h42"/>
+      <path d="M149 214h76m-68 8h60m-49 8h37" opacity=".58"/>
+    </g>
+    <g fill="none" stroke="#ae3327" stroke-width="1.9">
+      <path d="M167 108c41 0 42-51 76-51 22 0 34 13 34 35m-5-6 5 6 6-5"/>
+      <path d="M275 154c-20 41-62 42-78 30-10-8-5-24-18-36m2 9-2-9 8 3" stroke-dasharray="4 4"/>
+      <path d="M200 49v12m-6-6h12m89 94h43m-52 14h34"/>
+      <circle cx="166.5" cy="108" r="3.5" fill="#ae3327"/>
+    </g>
+</svg>
