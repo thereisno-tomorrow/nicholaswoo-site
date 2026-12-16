@@ -1,0 +1,2 @@
+Agent companies price per conversation or per resolution rather than per seat.
+The record holders restrict outside agents' access to their data through separate credentials and rules.

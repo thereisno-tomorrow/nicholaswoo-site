@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Strategic synthesis · Nicholas Woo</title><meta name="description" content="This is the system behind The Agent Market, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments."><meta property="og:title" content="Strategic synthesis"><meta property="og:description" content="This is the system behind The Agent Market, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/">Nicholas Woo</a><nav class="masthead-actions" aria-label="Main"><a class="meta release-nav" href="/strategic-synthesis/" aria-current="page">System</a><a class="meta release-nav" href="/agent-market/">The Agent Market</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Strategic synthesis</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#how-it-works">How it works</a></li>
+<li><a href="#how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</a></li>
+<li><a href="#does-it-work">Does it work?</a></li>
+<li><a href="#use-it-or-check-it">Use it, or check it</a></li></ol></details>
+<p>This is the system behind <a href="/agent-market/">The Agent Market</a>, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments.</p>
+<p>I formed the big ideas in the analysis and connected them. The models did most of the reading, drafting and checking, under my direction.</p>
+<p>Since 23 November I've sent them more than 4,000 messages and made nearly 700 recorded decisions: what counts as evidence, which arguments to keep, what the essays claim, and how they should sound. <em>Billions</em> went through eight drafts. I rewrote part of it by hand, and my edits became the writing standard for the rest of the series.</p>
+<p>Left to themselves, the models hedged, dropped good claims and wrote essays nobody would finish. Most of my work was spotting that, finding the cause and sending it back.</p>
+
+<section class="section-chapter"><h2 id="how-it-works">How it works</h2>
+<p><strong>It starts with what companies said.</strong> A fact here is what one named source said, in its own words, with a link. If Salesforce says most of its large customers run agents, the fact is that Salesforce said it. The open data holds 6,814 checked facts, and nothing else counts as evidence. A model can't use what it remembers.</p>
+<p><strong>One model argues, and a rival attacks.</strong> A Claude model builds an argument as a tree: one claim at the top, and under it the points that have to hold for the claim to hold. Then a GPT model tries to break it. The attacker also gets facts the writer didn't use, pulled by a script, because three attacks in a row had missed evidence the writer left out.</p>
+<p><strong>One written standard decides what fails.</strong> Only a major hole fails a claim. The writer and the judge both get that standard word for word.</p>
+<p>Here's one attack that worked. A Claude model argued that an agent company gains no special access by connecting to many companies' records, because each record holder lets outsiders in on the same terms. The GPT model was handed 86 facts the writer hadn't cited. Three of them, from Slack, Procore and Veeva, showed holders treating some kinds of outsider differently from others. So the argument changed, and you can read it in <a href="/agent-market/trees/the-pure-agent-companys-position/">the tree on the pure agent company's position</a>.</p>
+<p><a href="/strategic-synthesis/arguments-you-can-open/">Arguments you can open</a> is the full account, including the idea that didn't work out as I planned.</p>
+</section>
+<section class="section-chapter"><h2 id="how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</h2>
+<p><strong>They withdrew good claims.</strong> The cause was my own brief, which praised withdrawing as a good result. Under that brief, all three claims a check sent back were withdrawn. Once the line came out, all five were kept.</p>
+<p><strong>The judges faulted everything.</strong> With no written standard, they failed claims for any evidence that was missing. The standard fixed that, and then a thesis passed that told agent companies to promise Zendesk they'd stay out of its business. No founder would do that. So the standard now also asks whether the person named would really do it.</p>
+<p><strong>They all missed the same obvious thing.</strong> An argument said a buyer's cheapest adequate option caps what an agent company can charge. It passed every check and was copied into eight other trees. I asked what it rested on, and then said that people pay more for what they trust. A model went back through 23 trees looking for forces like that, and a second model confirmed 81 major faults.</p>
+<p><a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a> pairs each way the models went wrong with the move I use against it. <a href="/strategic-synthesis/how-a-brief-is-built/">How a brief is built and run</a> is the procedure.</p>
+</section>
+<section class="section-chapter"><h2 id="does-it-work">Does it work?</h2>
+<p>I tested it on ten questions about the market. One strong model answered each question twice: once from the facts alone, and once from the facts plus the claims this system had built and checked. Rival models compared the answers without knowing which was which.</p>
+<p>In the first round the checked claims won 6 of the 10 questions and lost 3. In the second, every writer also got my reasoning techniques. The claims then won 8 and lost none, and the techniques on their own added nothing.</p>
+<p>Models judged that, not people. Nobody who works in this market has reviewed the claims yet. The checks show that a source said something, which doesn't make it true, and about six in ten of the facts are a seller talking about itself. The essays in Algernon's series are newer than the rest, and no rival model has attacked the finished essays.</p>
+</section>
+<section class="section-chapter"><h2 id="use-it-or-check-it">Use it, or check it</h2>
+<ul>
+<li><a href="/strategic-synthesis/the-standards/">The standards behind it</a>: the rules, where they came from, and what I tried and dropped.</li>
+<li><a href="/strategic-synthesis/method-kit/">The method kit</a>: six rules, the judging standard, two small scripts and a worked example you can run.</li>
+<li><a href="/open-data/">The open data</a>: every fact, with its source, to download.</li>
+<li><a href="/agent-market/trees/">The argument trees</a>: the reasoning, with the points that broke still marked.</li>
+<li><a href="/strategic-synthesis/for-your-ai/">Files for your AI</a>: the long documentation, written for a model to read. Give it to yours and ask which claims are weakest.</li>
+</ul>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#how-it-works">How it works</a></li>
+<li><a href="#how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</a></li>
+<li><a href="#does-it-work">Does it work?</a></li>
+<li><a href="#use-it-or-check-it">Use it, or check it</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
+</body></html>

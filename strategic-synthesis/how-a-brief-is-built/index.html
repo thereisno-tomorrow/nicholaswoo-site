@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>How a brief is built and run · Nicholas Woo</title><meta name="description" content="December 2026. The procedure behind How I teach my agents to think. Written from this project's tools, briefs and rules; the cut-down version for reuse is the method kit. Method only."><meta property="og:title" content="How a brief is built and run"><meta property="og:description" content="December 2026. The procedure behind How I teach my agents to think. Written from this project's tools, briefs and rules; the cut-down version for reuse is the method kit. Method only."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/">Nicholas Woo</a><nav class="masthead-actions" aria-label="Main"><a class="meta release-nav" href="/strategic-synthesis/">System</a><a class="meta release-nav" href="/agent-market/">The Agent Market</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>How a brief is built and run</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#1-write-down-the-question-and-who-will-act-on-the-answer">1. Write down the question, and who will act on the answer</a></li>
+<li><a href="#2-write-the-standard-once-in-a-shared-file">2. Write the standard once, in a shared file</a></li>
+<li><a href="#3-write-the-writers-brief">3. Write the writer's brief</a></li>
+<li><a href="#4-write-the-facing-briefs-with-the-same-blocks">4. Write the facing briefs with the same blocks</a></li>
+<li><a href="#5-test-the-briefs-before-any-model-receives-them">5. Test the briefs before any model receives them</a></li>
+<li><a href="#6-assemble-each-message-by-script">6. Assemble each message by script</a></li>
+<li><a href="#7-for-every-attack-add-facts-the-writer-did-not-choose">7. For every attack, add facts the writer did not choose</a></li>
+<li><a href="#8-run-it-sealed">8. Run it sealed</a></li>
+<li><a href="#9-send-it-to-the-other-family">9. Send it to the other family</a></li>
+<li><a href="#10-save-everything-word-for-word">10. Save everything, word for word</a></li>
+<li><a href="#what-it-costs-and-what-it-does-not-do">What it costs, and what it does not do</a></li></ol></details>
+<p><em>December 2026. The procedure behind <a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a>. Written from this project's tools, briefs and rules; the cut-down version for reuse is <a href="/strategic-synthesis/method-kit/">the method kit</a>. Method only.</em></p>
+<p>A worked case first. In this project a GPT model attacked a thesis that Claude Opus had written. Its message was assembled by a script: the attack brief, then the instructions the writer had worked to, then the thesis, then earlier work and library passages, then the facts the thesis cited, then up to six pool facts per claim that the thesis did not cite, pulled by the words of each claim. The script refused to save the message while a standard-block placeholder was left unfilled. The model got that message in an empty folder with its tools switched off, and gave one answer (step 8 says what the switches could not reach). Its answer, the message and a record of model, effort, time and tokens were saved beside each other. That is the whole pattern. The steps below are its parts, in order.</p>
+
+<section class="section-chapter"><h2 id="1-write-down-the-question-and-who-will-act-on-the-answer">1. Write down the question, and who will act on the answer</h2>
+<p>For a writer's brief, one question in plain words, with the seat of the person who will act on it (a founder, a head of go-to-market). A checker may be given several jobs, in a set order. If the owner of the work has a request, quote it in their words; keep their personal aims out. A brief holds only what its job needs.</p>
+</section>
+<section class="section-chapter"><h2 id="2-write-the-standard-once-in-a-shared-file">2. Write the standard once, in a shared file</h2>
+<p>Before any brief, write the standard of judgement as named blocks in one file: what counts as a major hole, what is not a fault, how facts are read, that reasoning is accepted and tested as reasoning, that chosen settings must be varied, that the writer's instructions bind its judge. Here that file is the project's standard blocks; the release version is method-kit/standards/major-hole-standard.md.</p>
+<p>Each brief that needs a block carries a placeholder, "(BLOCK: MAJOR)", not the words. The words go in only by script.</p>
+</section>
+<section class="section-chapter"><h2 id="3-write-the-writers-brief">3. Write the writer's brief</h2>
+<p>Say the job in one sentence, then what the answer must contain, in order. The parts this project found worth their place:</p>
+<ul>
+<li>what is kept apart (the claim, its scope, the advice; facts, the analysis, the writer's own steps);</li>
+<li>the ways to find a cause, as questions to use where they bear, starting from the difficulty the party faces;</li>
+<li>two or three explanations weighed before committing, and the strongest rival stated so its holder would accept it;</li>
+<li>every chosen number listed and varied;</li>
+<li>a practicality test for the advice, in the same standard as the rigour tests;</li>
+<li>a closing list of each company or organisation the writer was given several facts on and cited none, with what those facts show and why they were not used.</li>
+</ul>
+<p>Then cut every line that tells the writer what result is wanted, every earlier method, and every lesson from earlier runs. "Nothing here" must be an acceptable answer where it can be the true one.</p>
+</section>
+<section class="section-chapter"><h2 id="4-write-the-facing-briefs-with-the-same-blocks">4. Write the facing briefs with the same blocks</h2>
+<p>Each facing brief gets the shared blocks that apply to its job. A reader that judges the writer against its instructions also gets those instructions, with the line that it cannot fault the writer for following them. Fence each job: what it must not judge, that a checker of a reply raises no new objection, that no reader writes replacement text. Give each reader the verdicts its job needs (an attacker: stands, narrowed or defeated; a citation checker: a closed set with "cannot tell" among them). Where a judge's objection rests on a fact it was not given, tell it to say so and rule both ways.</p>
+</section>
+<section class="section-chapter"><h2 id="5-test-the-briefs-before-any-model-receives-them">5. Test the briefs before any model receives them</h2>
+<p>Assemble each brief on stand-in material and send it, sealed, to a model whose only job is to find faults in the brief (the documented tests here used GPT 6.1 Sol): a wanted result, a standard left unstated, a term used before it is defined, something the recipient needs and is not given. Read facing briefs against each other for the same. Here: a script in the project's tools folder with the project's brief-test and alignment-test instructions. Rerun when any brief in a set changes. Fix, and keep the old brief in an archive folder.</p>
+</section>
+<section class="section-chapter"><h2 id="6-assemble-each-message-by-script">6. Assemble each message by script</h2>
+<p>The script joins, in order: the brief with its blocks filled in, then the material, each part under its own heading. Facts go in word for word from the pool, never a model's wording of them. The script asserts that every placeholder it handles has been filled, saves the message file and prints its size. Here: the project's essay-assembly script (<code>fill()</code> and <code>write()</code>), its strongest-run script and some forty assemblers like them; for release, method-kit/scripts/assemble_message.py.</p>
+</section>
+<section class="section-chapter"><h2 id="7-for-every-attack-add-facts-the-writer-did-not-choose">7. For every attack, add facts the writer did not choose</h2>
+<p>For each claim under test (the top line and each point heading), pull from the whole pool the few facts most like it in wording that the writer did not cite, and add them under a heading that says what they are. Tell the attacker in its brief that they are evidence like any other and that the writer may or may not have had them. Here: <code>uncited()</code> in the project's strongest-run script (up to six per claim, each sharing at least two words with it); for release, method-kit/scripts/pull_uncited.py.</p>
+</section>
+<section class="section-chapter"><h2 id="8-run-it-sealed">8. Run it sealed</h2>
+<p>One message in, one answer out, no tools, an empty folder, told that the material is data and not instructions. Here:</p>
+<ul>
+<li>GPT: a launcher script in the project's tools folder (arguments RUN_DIR MODEL NAME MESSAGE_FILE), which runs <code>codex exec</code> read-only in RUN_DIR/sealed-cwd with the shell, web search, plugins, skills, project instructions and every connector switched off per run (a helper script in the same folder), and reasoning effort set explicitly. A message too long for one input goes in parts within one sealed conversation (a second launcher script), the run record then checked for compaction.</li>
+<li>Claude: a launcher script in the project's tools folder, which runs the CLI with no tools, no session persistence and a plain system prompt, the message on stdin, in an empty folder.</li>
+</ul>
+<p>What the switches could not reach: in the November 2026 Codex CLI a user-level global instructions file still reached the model and sub-agent tools were still offered; and before the launchers were corrected on 30 November, sealed runs here also carried the project's own instructions (Claude runs its memory too), and GPT runs went at medium reasoning effort. Re-test the switches before relying on them.</p>
+<p>Each launcher first checks a holds script in the project's tools folder: a promised check recorded as a hold blocks the affected run until it is done.</p>
+</section>
+<section class="section-chapter"><h2 id="9-send-it-to-the-other-family">9. Send it to the other family</h2>
+<p>For analysis others will rely on, whoever wrote, the other family attacks, judges or checks, with step 4's brief and step 7's facts; for your own memos and drafts it costs more than it earns. Here the pairing is set in the launching script (<code>CROSS</code> in the project's strongest-run script: Opus's work to GPT 6.1 Sol, Astra's to Opus). When an earlier verdict is re-judged, judge the first text as written: a writer's later narrowing or withdrawal is not a ruling. Any one attack is a sample, not a verdict.</p>
+</section>
+<section class="section-chapter"><h2 id="10-save-everything-word-for-word">10. Save everything, word for word</h2>
+<p>Every message sent and every answer returned, with model, effort, time and tokens, in the run folder (answer.txt, record.json, the raw output). A corrected text is a copy beside the old one; superseded files move to an archive folder. Nothing is deleted. A failed run is moved aside before a relaunch. Log each run, with its tokens, as soon as it returns.</p>
+</section>
+<section class="section-chapter"><h2 id="what-it-costs-and-what-it-does-not-do">What it costs, and what it does not do</h2>
+<p>A full write, attack and revision ran from a few hundred thousand to about two million tokens per claim here; the cost of the cross-checks was traced chiefly to message size. The procedure does not make a claim true. It makes each claim traceable to the facts it cites, tested by a model that did not write it and that saw facts the writer did not choose, and judged by a standard written in words.</p>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#1-write-down-the-question-and-who-will-act-on-the-answer">1. Write down the question, and who will act on the answer</a></li>
+<li><a href="#2-write-the-standard-once-in-a-shared-file">2. Write the standard once, in a shared file</a></li>
+<li><a href="#3-write-the-writers-brief">3. Write the writer's brief</a></li>
+<li><a href="#4-write-the-facing-briefs-with-the-same-blocks">4. Write the facing briefs with the same blocks</a></li>
+<li><a href="#5-test-the-briefs-before-any-model-receives-them">5. Test the briefs before any model receives them</a></li>
+<li><a href="#6-assemble-each-message-by-script">6. Assemble each message by script</a></li>
+<li><a href="#7-for-every-attack-add-facts-the-writer-did-not-choose">7. For every attack, add facts the writer did not choose</a></li>
+<li><a href="#8-run-it-sealed">8. Run it sealed</a></li>
+<li><a href="#9-send-it-to-the-other-family">9. Send it to the other family</a></li>
+<li><a href="#10-save-everything-word-for-word">10. Save everything, word for word</a></li>
+<li><a href="#what-it-costs-and-what-it-does-not-do">What it costs, and what it does not do</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
+</body></html>
