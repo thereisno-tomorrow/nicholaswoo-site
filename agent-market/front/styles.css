@@ -682,7 +682,7 @@ details[open] > summary .index-chevron {
   }
 }
 
-/* 15 December: the new series, five numbered essays with the smaller one under its parent. */
+/* 16 December: the series, six numbered essays with the smaller ones under their parents. */
 .series-rows { margin: 0; padding: 0; list-style: none; }
 .series-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
 .series-row .index-number { margin: 0; padding-top: .3rem; }
