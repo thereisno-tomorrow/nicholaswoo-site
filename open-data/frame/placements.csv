@@ -6813,3 +6813,21 @@ OP-O02-26,PA24,6,A,gpt-6.2-sol,,The count describes WhatsApp's monthly messaging
 OP-O02-28,PA41,12,C,gpt-6.2-sol,,Facebook and Instagram are absent from the fixed lookup. Facebook is the acquirer. The figure is the announced acquisition consideration at agreement.
 OP-O02-29,PA20,3,C,gpt-6.2-sol,,"Sacra computes Sierra's valuation-to-revenue multiple from the funding valuation and estimated ARR. Greenoaks, named in the source context, is absent from the fixed lookup."
 OP-O02-30,PA20,3,C,gpt-6.2-sol,,Sacra uses Decagon's valuation and estimated annualized revenue to calculate the multiple.
+AR-R01-01,PA20,3,C,gpt-6.2-sol,,Harvey's reported ARR. LawNext (LawSites) and LinkedIn are absent from the fixed lookup.
+AR-R01-02,PA20,3,A,gpt-6.2-sol,,Harvey's customer count and reach. LawNext (LawSites) and LinkedIn are absent from the fixed lookup.
+AR-R01-03,PA20,3,C,gpt-6.2-sol,,Legora is absent from the fixed lookup. The fact identifies it as a legal AI agent seller and reports its ARR.
+AR-R01-04,PA20,3,A,gpt-6.2-sol,,Legora is absent from the fixed lookup. The fact identifies it as a legal AI agent seller and describes its customer reach.
+AR-R01-05,PA20,3,C,gpt-6.2-sol,,EliseAI is absent from the fixed lookup. The fact identifies it as a property-management agent seller and reports its ARR.
+AR-R01-06,PA20,3,C,gpt-6.2-sol,,Parloa is absent from the fixed lookup. The fact identifies it as a customer-service agent seller and reports its ARR.
+AR-R01-08,PA20,3,C,gpt-6.2-sol,,"Fonio.ai and Tech Funding News are absent from the fixed lookup. The reported ARR is for Fonio.ai, an AI phone-agent seller."
+AR-R01-09,PA20,3,A,gpt-6.2-sol,,Fonio.ai and Tech Funding News are absent from the fixed lookup. The customer count describes the reach of Fonio.ai's phone-agent business.
+AR-R01-10,PA21,4,C,gpt-6.2-sol,,ServiceNow's total company revenue.
+AR-R01-11,PA20,3,C,gpt-6.2-sol,,Sierra's completed funding round and valuation. CMSWire is absent from the fixed lookup.
+AR-R01-12,PA20,3,C,gpt-6.2-sol,,Cresta is absent from the fixed lookup. The fact identifies it as a contact-centre agent seller and reports its ARR.
+AR-R01-13,MARKET,14,C,gpt-6.2-sol,,"Estimated share of application spending across AI-native providers, including frontier labs' applications."
+AR-R01-14,MARKET,14,C,gpt-6.2-sol,,"Estimated share of application spending across startups, with frontier labs excluded."
+AR-R01-15,MARKET,14,C,gpt-6.2-sol,,"The estimate covers incumbents as a class in IT. The source also mentions Databricks in a separate category, and the fixed lookup lists only Databricks Agent Bricks."
+AR-R01-16,MARKET,14,C,gpt-6.2-sol,,"The estimate covers incumbents as a class in HR. The source also mentions Databricks in a separate category, and the fixed lookup lists only Databricks Agent Bricks."
+AR-R01-21,MARKET,14,C,gpt-6.2-sol,,"Share of a general software-startup cohort reaching an ARR threshold. ChartMogul, the study publisher, is absent from the fixed lookup."
+AR-R01-22,MARKET,14,C,gpt-6.2-sol,,"Share of a general software-startup cohort reaching an ARR threshold. ChartMogul, the study publisher, is absent from the fixed lookup."
+AR-R01-23,MARKET,14,C,gpt-6.2-sol,,"Share of a general software-startup cohort reaching an ARR threshold. ChartMogul, the study publisher, is absent from the fixed lookup."

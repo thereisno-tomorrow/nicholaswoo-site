@@ -16,7 +16,7 @@ One row per fact. Empty means the source or the check gave nothing for that fiel
 | Column | Meaning |
 |---|---|
 | `scope_company_size`, `scope_region`, `scope_system`, `scope_other` | What the fact covers: company size, region, record system or product, anything else. Often `not stated`. |
-| `topic` | Filled for 2,809 of 6,814 rows; blank for the rest. Closed list. Main value: AI agents in systems of record. Neighbours: coding agents, general AI assistants, automation software without AI, software and platform history before AI agents, outsourced labour, government procurement, systems outside software. |
+| `topic` | Filled for 2,827 of 6,832 rows; blank for the rest. Closed list. Main value: AI agents in systems of record. Neighbours: coding agents, general AI assistants, automation software without AI, software and platform history before AI agents, outsourced labour, government procurement, systems outside software. |
 | `country`, `currency`, `buyer`, `supplier` | Filled for procurement and filing records. |
 
 ### Who said it
@@ -57,11 +57,11 @@ Empty means not applicable or not recorded. Counts are of rows with a value.
 
 | Column | Meaning |
 |---|---|
-| `event_key` (3,612) | A name for the event or record the fact describes. Rows sharing it are the same event told more than once; count them once. |
-| `figure_basis` (1,540) | Whether a figure was `announced`, `measured` or `estimated` by the source. |
-| `measure` (1,497), `group_covered` (1,133) | What exactly is measured and which group it covers, where `metric` and `population` are too coarse. |
+| `event_key` (3,630) | A name for the event or record the fact describes. Rows sharing it are the same event told more than once; count them once. |
+| `figure_basis` (1,551) | Whether a figure was `announced`, `measured` or `estimated` by the source. |
+| `measure` (1,508), `group_covered` (1,144) | What exactly is measured and which group it covers, where `metric` and `population` are too coarse. |
 | `size_basis` (39) | How the company size was established when the source did not say. |
-| `market_scope` (6,814) | `core` (AI agents in systems of record) or `neighbouring: government procurement`. |
+| `market_scope` (6,832) | `core` (AI agents in systems of record) or `neighbouring: government procurement`. |
 | `intermediary_interest` (2) | The interest of an adviser or intermediary speaking, where known. A label, not a downgrade. |
 | `source_rank` (560) | `primary` (the record or document itself) or `secondary`. |
 | `channel` (87) | Where a quoted customer account appeared: seller's own site, buyer's own channel or third-party publication. |
@@ -105,9 +105,9 @@ Where a seller's standing page changed between two captures.
 ## Frame files (folder `frame/`)
 See `frame/HOW-THESE-WERE-MADE.md` first.
 
-**placements.csv** (6,814 rows): `fact_id`; `party_ids` (one or two, separated by `;`; PA codes from `parties.csv`, or MARKET for whole-market totals, EARLIER for earlier markets); `party_groups` (the matching group numbers, `party-groups.csv`); `question_group` (A to I, `question-groups.csv`); `model` (the model that placed it); `checked_by_claude` (`sampled, agree`, `sampled, differ` for 30 rows, otherwise empty); `note` (the model's one-line reason).
+**placements.csv** (6,832 rows): `fact_id`; `party_ids` (one or two, separated by `;`; PA codes from `parties.csv`, or MARKET for whole-market totals, EARLIER for earlier markets); `party_groups` (the matching group numbers, `party-groups.csv`); `question_group` (A to I, `question-groups.csv`); `model` (the model that placed it); `checked_by_claude` (`sampled, agree`, `sampled, differ` for 30 rows, otherwise empty); `note` (the model's one-line reason).
 
-**question-tags.csv** (6,814 rows): `fact_id`; `gpt_codes`, `claude_codes` (the main questions each model marked, space-separated; codes in `question-codes.csv`; `not read` for 12 facts the Claude run returned no line for); `either_codes` (codes either gave); `both_codes` (codes both gave).
+**question-tags.csv** (6,832 rows): `fact_id`; `gpt_codes`, `claude_codes` (the main questions each model marked, space-separated; codes in `question-codes.csv`; `not read` for 12 facts the Claude run returned no line for); `either_codes` (codes either gave); `both_codes` (codes both gave).
 
 **party-groups.csv** (15), **parties.csv** (56: `party_id`, `name`, `description`), **question-groups.csv** (8; `general_questions` lists the numbered general questions in each group, whose text is not released), **question-codes.csv** (37 main questions: `code`, `question`).
 

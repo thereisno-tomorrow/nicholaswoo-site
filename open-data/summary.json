@@ -1,25 +1,25 @@
 {
-  "source_pool_rows": 6931,
-  "rows_released": 6814,
+  "source_pool_rows": 6949,
+  "rows_released": 6832,
   "check_mark": {
-    "verified": 4776,
-    "corrected": 2020,
+    "verified": 4780,
+    "corrected": 2034,
     "unverified": 18
   },
   "check_level": {
     "unrecorded (checked before 2026-11-17 by a method not logged as two-family)": 1009,
-    "two-family": 4251,
+    "two-family": 4269,
     "one-family (GPT); Claude check owed": 397,
     "read by the project owner": 1,
     "one-family (GPT) plus Claude sample": 1156
   },
   "source_type": {
-    "seller-said": 4393,
+    "seller-said": 4402,
     "customer-said": 754,
     "investor": 13,
     "consultant-or-vendor": 20,
-    "third-party": 486,
-    "not stated": 297,
+    "third-party": 491,
+    "not stated": 301,
     "third-party-measured": 57,
     "public-body-said": 556,
     "seller-said; third-party": 8,
@@ -37,8 +37,8 @@
     "party-groups.csv": 15,
     "question-groups.csv": 8,
     "parties.csv": 56,
-    "placements.csv": 6814,
+    "placements.csv": 6832,
     "question-codes.csv": 37,
-    "question-tags.csv": 6814
+    "question-tags.csv": 6832
   }
 }
