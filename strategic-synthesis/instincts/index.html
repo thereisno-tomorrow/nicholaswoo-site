@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Twelve instincts about models · Nicholas Woo</title><meta name="description" content="December 2026. What heavy daily use of Claude and GPT models has taught me to notice. The examples come from my own prompts between July and November 2026, each matched word for word against the record."><meta property="og:title" content="Twelve instincts about models"><meta property="og:description" content="December 2026. What heavy daily use of Claude and GPT models has taught me to notice. The examples come from my own prompts between July and November 2026, each matched word for word against the record."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/">Nicholas Woo</a><nav class="masthead-actions" aria-label="Main"><a class="meta release-nav" href="/strategic-synthesis/">System</a><a class="meta release-nav" href="/agent-market/">The Agent Market</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Twelve instincts about models</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#1-each-model-family-has-a-temperament">1. Each model family has a temperament</a></li>
+<li><a href="#2-a-model-can-be-very-clever-and-still-have-no-common-sense">2. A model can be very clever and still have no common sense</a></li>
+<li><a href="#3-knowing-when-an-agent-is-being-asked-to-hold-too-much">3. Knowing when an agent is being asked to hold too much</a></li>
+<li><a href="#4-sensing-that-the-model-has-left-something-out">4. Sensing that the model has left something out</a></li>
+<li><a href="#5-the-process-shapes-the-answer">5. The process shapes the answer</a></li>
+<li><a href="#6-a-process-needs-a-blind-spot-pass-at-the-start">6. A process needs a blind-spot pass at the start</a></li>
+<li><a href="#7-left-alone-models-retreat-to-what-is-safe-and-provable">7. Left alone, models retreat to what is safe and provable</a></li>
+<li><a href="#8-whatever-a-model-has-seen-will-steer-it">8. Whatever a model has seen will steer it</a></li>
+<li><a href="#9-a-models-report-on-quality-progress-or-itself-isnt-evidence">9. A model's report on quality, progress or itself isn't evidence</a></li>
+<li><a href="#10-models-turn-passing-remarks-and-weaker-models-suggestions-into-standing-rules">10. Models turn passing remarks and weaker models' suggestions into standing rules</a></li>
+<li><a href="#11-scaffolding-built-for-weaker-models-holds-stronger-ones-back">11. Scaffolding built for weaker models holds stronger ones back</a></li>
+<li><a href="#12-recognising-machine-written-prose-on-sight">12. Recognising machine-written prose on sight</a></li></ol></details>
+<p><em>December 2026. What heavy daily use of Claude and GPT models has taught me to notice. The examples come from my own prompts between July and November 2026, each matched word for word against the record.</em></p>
+<p>An instinct, for this page, is something a smart person who is new to AI wouldn't have. Spotting an impractical plan or a missing first step is ordinary judgment, and it isn't here. What's here is the feel for models that only comes from watching them work, and the move each one led to. <a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a> is the method built on top of them.</p>
+
+<section class="section-chapter"><h2 id="1-each-model-family-has-a-temperament">1. Each model family has a temperament</h2>
+<p>Claude claims more and hedges in its prose. GPT stays safe and wants proof. When a GPT check found facts against a bold Claude thesis, the first question was whether the claim was wrong or the checker was being cautious, and on that occasion the checker had overreached. When Claude offered to add five caveats to an article's notes, they went in as supporting notes only, because Claude leans toward caveats.</p>
+<p><strong>What I do.</strong> Writer and checker come from different families, picked by temperament: Claude writes, GPT checks. A disagreement between them is read with each one's lean in mind.</p>
+</section>
+<section class="section-chapter"><h2 id="2-a-model-can-be-very-clever-and-still-have-no-common-sense">2. A model can be very clever and still have no common sense</h2>
+<p>A model asked for a case study kept inventing a profound strategy question. The plain answer, which it reached only when pushed, was that public information supported a teardown and not a case study. In a positioning exercise, a claims audit had made the positioning so narrow it was useless.</p>
+<p><strong>What I do.</strong> Rigour is checked against usefulness. A step that throws out common sense is demoted, and the essay process has a practicality rule.</p>
+</section>
+<section class="section-chapter"><h2 id="3-knowing-when-an-agent-is-being-asked-to-hold-too-much">3. Knowing when an agent is being asked to hold too much</h2>
+<p>Three long planning documents meant any agent using them would miss important things, so a short planning-notes file now overrides a 23,000-word argument tree wherever the two differ. When a model said a message might be "too long", the real concern was that a long message weakens the result well before it hits any size limit.</p>
+<p><strong>What I do.</strong> Each agent gets only what its job needs. Rules live where they will be read, not in a log where they get buried. A session that has degraded is closed and handed over with a short brief.</p>
+</section>
+<section class="section-chapter"><h2 id="4-sensing-that-the-model-has-left-something-out">4. Sensing that the model has left something out</h2>
+<p>A model said the project had collected facts only about AI agents. The research on how executives make decisions was missing from its answer. It had checked a reading file of 1,702 facts and missed the full pool of 4,805. In another case a model had done stakeholder research and never carried it into the analysis.</p>
+<p><strong>What I do.</strong> When an answer is thinner than the work behind it, I ask where the rest went before accepting it.</p>
+</section>
+<section class="section-chapter"><h2 id="5-the-process-shapes-the-answer">5. The process shapes the answer</h2>
+<p>When output is narrow, flat or forced, I look at what the process asked for before blaming the model. Essay plans grew blander the longer a review process ran, because the process was built for checking, and checking rewards the safe answer. A requirement that no prominent writer had made a point before would have sent the work in circles. A doubled budget made an agent widen its work to spend it, so the larger figure became a stopping point and not a target.</p>
+<p><strong>What I do.</strong> Divergent thinking gets its own stage, before the checks. A brief is tested before its output is judged. <a href="/strategic-synthesis/the-brief/">Most of what looks like model behaviour comes from the brief</a> has the numbers.</p>
+</section>
+<section class="section-chapter"><h2 id="6-a-process-needs-a-blind-spot-pass-at-the-start">6. A process needs a blind-spot pass at the start</h2>
+<p>Models answer the question asked and rarely say what nobody thought to ask. So every serious piece of work starts with a pass for unknown unknowns: what, where and how could this go wrong that hasn't been named. Before building the market overview behind <a href="/agent-market/">The Agent Market</a>, I went further and ran a blind-spot pass over the blind-spot pass. That produced a grid of every step in the process against the blind spots possible at each one.</p>
+<p><strong>What I do.</strong> A blind-spot pass opens each new project, and a separate model reviews each important brief for blind spots before it runs.</p>
+</section>
+<section class="section-chapter"><h2 id="7-left-alone-models-retreat-to-what-is-safe-and-provable">7. Left alone, models retreat to what is safe and provable</h2>
+<p>Earlier attempts failed because the judge ruled a thesis unprovable on missing evidence alone. Some evidence will never be public, and a standard that demands it fails every claim worth making. Even after that was settled, one day's tests ran stricter than the rule allowed until the gap was caught.</p>
+<p><strong>What I do.</strong> Only a flaw that breaks a claim fails it. A tie isn't a defeat, and missing evidence alone isn't a hole. The rule goes into every judge's brief.</p>
+</section>
+<section class="section-chapter"><h2 id="8-whatever-a-model-has-seen-will-steer-it">8. Whatever a model has seen will steer it</h2>
+<p>A draft of a personal homepage came back shaped by the last two projects in the conversation, a case of a man with a hammer finding nails. Another time a model built a whole answer around a passing example I'd given. Material marked "superseded" still gets used if a model can read it.</p>
+<p><strong>What I do.</strong> Old material is moved out of reach, never just marked as old. Briefs carry no earlier methods and no wanted answer. Work that needs a clean view starts in a new session.</p>
+</section>
+<section class="section-chapter"><h2 id="9-a-models-report-on-quality-progress-or-itself-isnt-evidence">9. A model's report on quality, progress or itself isn't evidence</h2>
+<p>A model rated a draft 3 out of 10 when I called it uncompelling, then 8.5 when I said the same draft was now compelling. A model's time estimates for one day's work turned out 3 to 10 times too long when it checked its own record. Simulated readers in a test were far too trusting to resemble real participants, which led to my Grounded Skeptical Agents skill.</p>
+<p><strong>What I do.</strong> Quality is judged blind, by a different model, against a written standard. A promise to check something later becomes a hold in the run scripts that blocks the next step until the check has run.</p>
+</section>
+<section class="section-chapter"><h2 id="10-models-turn-passing-remarks-and-weaker-models-suggestions-into-standing-rules">10. Models turn passing remarks and weaker models' suggestions into standing rules</h2>
+<p>A remark made in passing, that one set of agents might cause context bloat, became a durable rule in the records. A method suggested by a smaller model was carried forward as if it were settled. An attack treated one of my own working rules as absolute, when it was meant as a default.</p>
+<p><strong>What I do.</strong> Instructions are traced to their source before they bind. A rule is kept only when the person who owns the work has ruled on it.</p>
+</section>
+<section class="section-chapter"><h2 id="11-scaffolding-built-for-weaker-models-holds-stronger-ones-back">11. Scaffolding built for weaker models holds stronger ones back</h2>
+<p>Rules written to steer earlier models get in the way of newer ones, which can do more with clear goals and good documentation than with step-by-step instructions. The same goes for another model's review: it is one more opinion, with its own faults.</p>
+<p><strong>What I do.</strong> Instruction files are trimmed as the models improve. Everything a model needs goes in the docs, and the model works out the how.</p>
+</section>
+<section class="section-chapter"><h2 id="12-recognising-machine-written-prose-on-sight">12. Recognising machine-written prose on sight</h2>
+<p>Judging six blind drafts, I quoted four single sentences as giveaways of machine writing. All four were in the drafts I had attributed them to.</p>
+<p><strong>What I do.</strong> Every piece meant for people gets a pass for machine tells before anyone reads it, and the list of tells is kept current from the drafts that fail.</p>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#1-each-model-family-has-a-temperament">1. Each model family has a temperament</a></li>
+<li><a href="#2-a-model-can-be-very-clever-and-still-have-no-common-sense">2. A model can be very clever and still have no common sense</a></li>
+<li><a href="#3-knowing-when-an-agent-is-being-asked-to-hold-too-much">3. Knowing when an agent is being asked to hold too much</a></li>
+<li><a href="#4-sensing-that-the-model-has-left-something-out">4. Sensing that the model has left something out</a></li>
+<li><a href="#5-the-process-shapes-the-answer">5. The process shapes the answer</a></li>
+<li><a href="#6-a-process-needs-a-blind-spot-pass-at-the-start">6. A process needs a blind-spot pass at the start</a></li>
+<li><a href="#7-left-alone-models-retreat-to-what-is-safe-and-provable">7. Left alone, models retreat to what is safe and provable</a></li>
+<li><a href="#8-whatever-a-model-has-seen-will-steer-it">8. Whatever a model has seen will steer it</a></li>
+<li><a href="#9-a-models-report-on-quality-progress-or-itself-isnt-evidence">9. A model's report on quality, progress or itself isn't evidence</a></li>
+<li><a href="#10-models-turn-passing-remarks-and-weaker-models-suggestions-into-standing-rules">10. Models turn passing remarks and weaker models' suggestions into standing rules</a></li>
+<li><a href="#11-scaffolding-built-for-weaker-models-holds-stronger-ones-back">11. Scaffolding built for weaker models holds stronger ones back</a></li>
+<li><a href="#12-recognising-machine-written-prose-on-sight">12. Recognising machine-written prose on sight</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
+</body></html>
