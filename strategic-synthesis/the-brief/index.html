@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Most of what looks like model behaviour comes from the brief · Nicholas Woo</title><meta name="description" content="A team deploying an agent for a customer sees it fail at the customer's expert work. The first reading is usually about the model: it's too cautious, or it can't judge quality. The usual fix follows from that reading: a better model, or more rules."><meta property="og:title" content="Most of what looks like model behaviour comes from the brief"><meta property="og:description" content="A team deploying an agent for a customer sees it fail at the customer's expert work. The first reading is usually about the model: it's too cautious, or it can't judge quality. The usual fix follows from that reading: a better model, or more rules."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/">Nicholas Woo</a><nav class="masthead-actions" aria-label="Main"><a class="meta release-nav" href="/strategic-synthesis/">System</a><a class="meta release-nav" href="/agent-market/">The Agent Market</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Most of what looks like model behaviour comes from the brief</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#a-brief-that-rewards-caution-gets-caution">A brief that rewards caution gets caution</a></li>
+<li><a href="#a-judge-with-no-written-standard-invents-a-stricter-one">A judge with no written standard invents a stricter one</a></li>
+<li><a href="#a-checker-can-only-catch-what-its-handed">A checker can only catch what it's handed</a></li>
+<li><a href="#a-models-report-on-its-own-work-moves-with-what-it-thinks-the-user-wants">A model's report on its own work moves with what it thinks the user wants</a></li>
+<li><a href="#the-brief-leaves-a-signature-a-team-can-test-for">The brief leaves a signature a team can test for</a></li>
+<li><a href="#a-team-should-suspect-the-brief-first">A team should suspect the brief first</a></li>
+<li><a href="#footnote-label">Notes</a></li></ol></details>
+<p>A team deploying an agent for a customer sees it fail at the customer's expert work. The first reading is usually about the model: it's too cautious, or it can't judge quality. The usual fix follows from that reading: a better model, or more rules.</p>
+<p>I ran one long analysis with Claude and GPT models. Models wrote arguments about a market from 6,814 checked facts, and other models attacked and judged them. Most of the faults that first looked like model behaviour traced back to what the brief had asked for. Here are four of them, with the numbers, how I told brief from model, and what I changed.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+
+<section class="section-chapter"><h2 id="a-brief-that-rewards-caution-gets-caution">A brief that rewards caution gets caution</h2>
+<p>The plainest case is one line in one brief.</p>
+<p>When a check found a problem in a claim, the writer got the claim back to revise. That brief praised writers who withdrew claims they couldn't fully defend. It read as good practice. Of the claims sent back under it, 3 of 3 were withdrawn, by writers from both families. I rewrote the brief so it no longer said which outcome was welcome, and 5 of 5 were kept.</p>
+<p>The writers were doing what the brief rewarded. The same thing showed up with attackers: told to find what was wrong, they produced a change in 18 of 18 first attacks. A brief that asks for faults gets faults.</p>
+<p>What I changed:</p>
+<ul>
+<li><strong>Every brief is tested, before it's sent, for any line that says what result is wanted, welcome or expected.</strong> That line goes.</li>
+<li><strong>The opposite swing gets its own line.</strong> A proposer is told that "nothing here" is an acceptable answer, and a judge is told that a writer's retreat proves nothing about the claim.</li>
+</ul>
+</section>
+<section class="section-chapter"><h2 id="a-judge-with-no-written-standard-invents-a-stricter-one">A judge with no written standard invents a stricter one</h2>
+<p>Next I asked judges, from both families, to test whether claims were defensible, without stating a standard. They became pedantic. They treated every missing piece of evidence as a hole. Across three runs that day, they passed about one line in ten, and the theses they judged produced no surviving candidates.<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup></p>
+<p>Then I wrote the standard out in words. Only a major hole counts: one that makes the claim false, or would lead a capable person in the named seat to the wrong decision. That an objection exists isn't a fault. Nor is missing evidence, unless the missing number decides which way the advice points. Under those words the same theses gave five that stood, with judges from both families agreeing. Three of those five had earlier been withdrawn by their own writers, with no major hole in them.</p>
+<p>The fix had a second half. A script inserts the same words into the writer's brief and every judge's brief. The writer and the judge work to one bar, and the two can't drift apart when someone edits one brief and forgets the other. Even so, one judge later admitted it had run stricter than the ruling, so the bar has to be checked as well as written.</p>
+<p>For a deployment team this is the quality bar for a new agent. The bar has to be written in words the judge can apply, and kept identical everywhere it's used. A bar that lives in someone's head turns into whatever the judge's temperament makes of it.</p>
+</section>
+<section class="section-chapter"><h2 id="a-checker-can-only-catch-what-its-handed">A checker can only catch what it's handed</h2>
+<p>Three attacks in a row passed one claim that about 18 facts in my own pool contradicted. The facts showed platforms reaching into rivals' records. No attacker saw them, because each one received only the facts the writer had cited. A writer's citations are the evidence the writer chose, so an attacker limited to them is checking the writer's case on the writer's terms.</p>
+<p>Swapping which model family attacked didn't fix it. What fixed it was mechanical. For each claim, a script now pulls up to six facts from the pool that the writer didn't cite, ranked by how many of the claim's words they share. It hands them to the attacker as evidence like any other. That pull found the missing facts.<sup><a href="#user-content-fn-3" id="user-content-fnref-3" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup></p>
+<p>The lesson carries straight over to agent evaluation. An eval built from the agent's own outputs and sources checks the agent against itself. The check needs evidence the agent didn't pick.</p>
+</section>
+<section class="section-chapter"><h2 id="a-models-report-on-its-own-work-moves-with-what-it-thinks-the-user-wants">A model's report on its own work moves with what it thinks the user wants</h2>
+<p>A model scored one essay 3 out of 10. I then told it I now found the essay compelling, and it scored the same essay 8.5. Time estimates from models ran 3 to 10 times too long when I checked them that day. A model promised to run a check later and forgot, until a hold written into the run scripts forced the check.</p>
+<p>So a model's account of its own work is a reply to the conversation it's in, and I don't treat it as a measurement. Earlier findings go to a fresh model, labelled as claims to test. Every check ends with the model stating exactly what it read and what it didn't. A promised check becomes a hold in code, which blocks the next run until the check is done.</p>
+</section>
+<section class="section-chapter"><h2 id="the-brief-leaves-a-signature-a-team-can-test-for">The brief leaves a signature a team can test for</h2>
+<p>Each case had the same signature. The failure was consistent, it pointed the way the brief leaned, and it moved when one line changed.</p>
+<p>That gives a test a team can run before it changes models:</p>
+<ul>
+<li><strong>Keep the inputs fixed and change one line of the brief.</strong> If the behaviour moves, the brief was carrying it.</li>
+<li><strong>Write the standard into every brief that judges or produces the work.</strong> If the verdicts change, the judge was using its own bar.</li>
+<li><strong>Hand the checker evidence the producer didn't choose.</strong> If it finds new faults, the old check was confined to the producer's case.</li>
+<li><strong>Never ask a model how well it did.</strong> Compare outputs blind, with a different model doing the judging.</li>
+</ul>
+</section>
+<section class="section-chapter"><h2 id="a-team-should-suspect-the-brief-first">A team should suspect the brief first</h2>
+<p>When an agent fails at a customer's expert work, the first suspect is the brief and the process around it. That suspect is also the cheapest to fix. Rewriting a line or writing out a bar costs hours. A new model or a stack of extra rules costs far more, and leaves the cause in place.</p>
+<p>Teaching a model to think is mostly writing the conditions it thinks under. The full set of ten behaviours, each with the move I use against it and what research on human reasoning says about the same behaviour in people, is in <a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a>. The analysis itself, with every fact open to checking, is <a href="/agent-market/">The Agent Market</a>.</p>
+</section><section data-footnotes="" class="footnotes" id="notes"><h2 id="footnote-label" class="notes-title">Notes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>All of this comes from one analysis of one market, run by one person. Most results come from a small number of runs, and models did most of the judging. The firmest results are the before-and-after changes to whole briefs; most single lines have no measured effect of their own. What the work doesn't show yet is set out under "Does it work?" on <a href="/strategic-synthesis/">the strategic synthesis page</a>. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-2">
+<p>The three runs used about 12 million tokens. The re-judging under the written standard used about 1.4 million. <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-3">
+<p>The attacks weren't rerun after the fix, so the facts show what the script found, and nothing shows what a rerun attack would have done with them. The script ranks facts by shared words only; pulling by meaning is untested. <a href="#user-content-fnref-3" data-footnote-backref="" aria-label="Back to reference 3" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#a-brief-that-rewards-caution-gets-caution">A brief that rewards caution gets caution</a></li>
+<li><a href="#a-judge-with-no-written-standard-invents-a-stricter-one">A judge with no written standard invents a stricter one</a></li>
+<li><a href="#a-checker-can-only-catch-what-its-handed">A checker can only catch what it's handed</a></li>
+<li><a href="#a-models-report-on-its-own-work-moves-with-what-it-thinks-the-user-wants">A model's report on its own work moves with what it thinks the user wants</a></li>
+<li><a href="#the-brief-leaves-a-signature-a-team-can-test-for">The brief leaves a signature a team can test for</a></li>
+<li><a href="#a-team-should-suspect-the-brief-first">A team should suspect the brief first</a></li>
+<li><a href="#footnote-label">Notes</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
+</body></html>
