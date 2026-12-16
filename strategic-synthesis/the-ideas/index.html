@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>The ideas behind the system · Nicholas Woo</title><meta name="description" content="December 2026. Why the strategic synthesis system is built the way it is: ten ideas about how reasoning works, what each one built, and what the record shows about it. The record is 30 versions of my research systems, built since June 2026 and traced from their own logs, decisions and test results."><meta property="og:title" content="The ideas behind the system"><meta property="og:description" content="December 2026. Why the strategic synthesis system is built the way it is: ten ideas about how reasoning works, what each one built, and what the record shows about it. The record is 30 versions of my research systems, built since June 2026 and traced from their own logs, decisions and test results."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+</head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/">Nicholas Woo</a><nav class="masthead-actions" aria-label="Main"><a class="meta release-nav" href="/strategic-synthesis/">System</a><a class="meta release-nav" href="/agent-market/">The Agent Market</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>The ideas behind the system</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#what-reasoning-is-made-of">What reasoning is made of</a></li>
+<li><a href="#what-each-step-sees-and-who-checks-it">What each step sees, and who checks it</a></li>
+<li><a href="#which-direction-to-build">Which direction to build</a></li>
+<li><a href="#keeping-it-honest-over-time">Keeping it honest over time</a></li>
+<li><a href="#getting-it-to-a-reader">Getting it to a reader</a></li>
+<li><a href="#how-the-ideas-pull-against-each-other">How the ideas pull against each other</a></li>
+<li><a href="#what-the-record-taught-that-wasnt-one-of-the-ideas">What the record taught that wasn't one of the ideas</a></li>
+<li><a href="#the-tests-that-settle-the-rest">The tests that settle the rest</a></li></ol></details>
+<p><em>December 2026. Why the strategic synthesis system is built the way it is: ten ideas about how reasoning works, what each one built, and what the record shows about it. The record is 30 versions of my research systems, built since June 2026 and traced from their own logs, decisions and test results.</em></p>
+<p>The whole architecture in one sentence: reasoning is made of smaller reasoning, so big conclusions are built by joining checked arguments, from a shared record of what sources said, with each step shown only what it needs and checked by a model that didn't write it.</p>
+<p>Each idea below names what it built and where it stands. <strong>Holds</strong> means the record supports it as stated. <strong>Holds, narrower</strong> means a smaller version holds, and that version is the one given. <strong>Built</strong> means it is in use and hasn't been tested on its own. <strong>Mixed</strong> means the record goes both ways.</p>
+
+<section class="section-chapter"><h2 id="what-reasoning-is-made-of">What reasoning is made of</h2>
+<h3 id="1-reasoning-comes-in-layers">1. Reasoning comes in layers</h3>
+<p>A disputed step in an argument is itself an argument, and arguments stand on footing of different firmness.</p>
+<p><strong>What it built.</strong> One form for every argument: one question, one claim, one "because". An argument's level is read off what it rests on, never assigned. Length is set by what the claim needs. Lower arguments are whole arguments in their own right, and two upper arguments may share one, counted once. The argument trees on this site are the result.</p>
+<p><strong>Where it stands: built.</strong> No run has tested whether depth itself makes the conclusions better.</p>
+<h3 id="2-new-understanding-comes-from-joining-built-arguments">2. New understanding comes from joining built arguments</h3>
+<p>Two finished arguments, read together, can support a conclusion neither supports alone. Joins go upward and sideways, with no fixed top.</p>
+<p><strong>What it built.</strong> Joins between finished branches, and a test for each one: take one input away, and if the conclusion survives, it was grouping, not a join. A map of how 402 claims rest on each other. An overall account is welcome and never owed.</p>
+<p><strong>Where it stands: mixed.</strong> Joins do produce new consequences, and each needs its own check. In December I tested the kept claims directly. A writer given the facts plus the system's claims beat a writer given the facts alone on 8 of 10 questions, and its answers broke under attack 1 time in 20 against 8 in 20 (<a href="/strategic-synthesis/claims-help/">Claims help</a> has the full test). A written method for joining claims, added to the brief, added nothing: it won 4, lost 4 and tied 2. The claims carry the value. A joining method in a brief doesn't carry it yet.</p>
+<h3 id="3-the-value-is-in-the-facts">3. The value is in the facts</h3>
+<p>A shared record of what each source said lets the reasoning be redone without gathering again.</p>
+<p><strong>What it built.</strong> The <a href="/open-data/">fact pool</a>: 6,814 facts, each recording who said it, where and when. "They said it" is kept apart from "it's true", and opinion apart from fact. Searches that found nothing are written down. Each task gets only the facts its question needs.</p>
+<p><strong>Where it stands: holds.</strong> Dozens of arguments and a full essay series came from one pool without regathering. On four pairs of topics, a thorough fact-by-fact search found 89 claims that held under contest, against 44 from two plain passes, at about the same cost per claim. One lesson: the sorting scheme, built after the first 1,800 or so facts, steered later gathering, so a scheme built early needs revisiting.</p>
+</section>
+<section class="section-chapter"><h2 id="what-each-step-sees-and-who-checks-it">What each step sees, and who checks it</h2>
+<h3 id="4-what-a-step-is-shown-and-how-its-asked-sets-where-it-ends-up">4. What a step is shown, and how it's asked, sets where it ends up</h3>
+<p><strong>What it built.</strong> Sealed runs: one message, no tools, an empty folder. Briefs carry only what the job needs, with no earlier methods, no example answer and no wanted conclusion. A writer sees only the fact packs its plan asked for. Old material is moved out of reach, not marked as old. One written standard goes into every brief.</p>
+<p><strong>Where it stands: holds, narrower.</strong> An answer seen early shapes later agreement, so independent work comes first. A brief's wording can flip a result: 3 of 3 claims were withdrawn under a brief that praised withdrawing, and 5 of 5 were kept once it was fixed. <a href="/strategic-synthesis/the-brief/">Most of what looks like model behaviour comes from the brief</a> tells that story.</p>
+<h3 id="5-every-judge-has-a-lean-and-no-single-checker-sees-everything">5. Every judge has a lean, and no single checker sees everything</h3>
+<p><strong>What it built.</strong> Writer and checker come from different model families. Attackers get facts the writer didn't cite. Only a flaw that breaks a claim fails it, and missing evidence alone isn't a flaw. Each claim keeps its standing with the reasons for it.</p>
+<p><strong>Where it stands: holds, narrower.</strong> Verdicts move with the judge and the standard, so objections are kept beside verdicts. In one comparison, the same arguments scored 7 to 9 from one family and 3 to 4 from the other. Handing attackers facts the writer hadn't cited caught about 18 contradicting facts that three earlier attacks had missed. Swapping the judge shows that the verdict moves. It can't show which judge was right.</p>
+<h3 id="6-a-process-built-for-checking-produces-safe-output-so-divergence-needs-its-own-stage">6. A process built for checking produces safe output, so divergence needs its own stage</h3>
+<p><strong>What it built.</strong> Separate stages for proposing, where writers put forward whole essays before any checking. A rule for writers: be bold in what the claim says and careful in how it's built. "Nothing here" is accepted as an answer.</p>
+<p><strong>Where it stands: mixed.</strong> Asking for small sketches got small output. Asking for claims big enough to need support got bigger ones. What came out followed what the brief asked for, which supports idea 4 as much as this one.</p>
+</section>
+<section class="section-chapter"><h2 id="which-direction-to-build">Which direction to build</h2>
+<h3 id="7-experts-guess-the-thesis-first-and-prove-it-afterwards">7. Experts guess the thesis first and prove it afterwards</h3>
+<p><strong>What it built.</strong> Graduated proposals first. Then a tree derived from what each phrase of the chosen claim requires, with the necessary conditions worked out before any support is placed. The lead essay is argued down from a thesis.</p>
+<p><strong>Where it stands: built.</strong> Tracing the record showed building went both ways more than the design suggested. The strongest version used material built up from the facts and broke the thesis down from the top.</p>
+</section>
+<section class="section-chapter"><h2 id="keeping-it-honest-over-time">Keeping it honest over time</h2>
+<h3 id="8-conclusions-gain-authority-each-time-theyre-reused-unless-something-stops-it">8. Conclusions gain authority each time they're reused, unless something stops it</h3>
+<p><strong>What it built.</strong> Each argument carries its standing wherever it goes. Shared support is counted once. The run scripts hold a claim back while it is under repair. A correction is followed to every argument that used the claim.</p>
+<p><strong>Where it stands: holds, narrower.</strong> A check covers one wording. Reusing, merging or shortening that wording can add authority it never earned. One pricing fault reached eight trees before it was caught, and a status label alone didn't stop it. The fix was to trace each correction by script.</p>
+<h3 id="9-machinery-has-to-earn-its-place">9. Machinery has to earn its place</h3>
+<p><strong>What it built.</strong> A staged design had to beat direct writing before it was kept. Stop rules for every loop. A step is added only if it asks something new and someone will read the result.</p>
+<p><strong>Where it stands: mixed.</strong> An early synthesis engine lost to one writer reading the full sources, and was replaced. Several later additions didn't pay either. Thorough search, typed links between arguments and the full essay route did. The current process hasn't yet faced a single strong pass as the version to beat.</p>
+</section>
+<section class="section-chapter"><h2 id="getting-it-to-a-reader">Getting it to a reader</h2>
+<h3 id="10-the-order-that-proves-a-point-isnt-the-order-that-helps-someone-understand-it">10. The order that proves a point isn't the order that helps someone understand it</h3>
+<p><strong>What it built.</strong> Essays are written apart from the trees. Planning starts from a short summary, without the tree in view. Writers get claims as loose cards in shuffled order, so they can't copy the proof's structure. Links back to the proof are added by script. Readers report problems and don't edit.</p>
+<p><strong>Where it stands: holds, narrower.</strong> Rewriting for the reader helps, and each rewrite needs a fresh check, because summaries drop conditions. In one round 10 of 20 summary pages weren't faithful to their trees. After the fix, 3 of 18 weren't.</p>
+</section>
+<section class="section-chapter"><h2 id="how-the-ideas-pull-against-each-other">How the ideas pull against each other</h2>
+<p>These tensions explain most of the turns in the design history.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tension</th>
+<th>One side</th>
+<th>The other side</th>
+<th>Where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up from the facts, or down from a thesis?</td>
+<td>Idea 2: join built arguments upward</td>
+<td>Idea 7: experts guess first</td>
+<td>Both are in use, and the strongest version combined them</td>
+</tr>
+<tr>
+<td>Reasoning in parts, or one mind reasoning whole?</td>
+<td>Ideas 1 and 2</td>
+<td>In two small comparisons, one model reading everything did better</td>
+<td>The sharpest open question, settled by the baseline test below</td>
+</tr>
+<tr>
+<td>Reusable parts, or whole trees?</td>
+<td>Idea 1: arguments used without opening them</td>
+<td>Later writers still asked for whole trees</td>
+<td>Claims with their standing helped a writer in the December test. Using them without opening hasn't been tried</td>
+</tr>
+<tr>
+<td>Narrow conditions, or room to diverge?</td>
+<td>Idea 4</td>
+<td>Idea 6</td>
+<td>Separate stages for proposing, then strict checks</td>
+</tr>
+<tr>
+<td>More checks, or less machinery?</td>
+<td>Idea 5</td>
+<td>Idea 9</td>
+<td>One round of full checks closed 607 findings and raised 99 more</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="section-chapter"><h2 id="what-the-record-taught-that-wasnt-one-of-the-ideas">What the record taught that wasn't one of the ideas</h2>
+<ul>
+<li><strong>Links between arguments are less certain than links inside them.</strong> Two models agreed fairly well on what rests on what inside a tree, and much less across trees.</li>
+<li><strong>Surviving one attack means little on its own.</strong> Trees that passed one attack showed 81 major faults under a different question.</li>
+<li><strong>Finding related material is a different skill from knowing there's no answer.</strong></li>
+</ul>
+</section>
+<section class="section-chapter"><h2 id="the-tests-that-settle-the-rest">The tests that settle the rest</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Ideas it settles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One strong pass against the full process, with equal checks and blind judges</td>
+<td>2, 9, and parts against whole</td>
+</tr>
+<tr>
+<td>Add one layer at a time, and keep it only if it wins blind</td>
+<td>3, 5, 9 and 10, one part each</td>
+</tr>
+<tr>
+<td>Claim cards alone against full trees, for later writers</td>
+<td>1 and 8</td>
+</tr>
+<tr>
+<td>Thesis first against facts up, on the same question</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The core-idea test is done, and its result is in <a href="/strategic-synthesis/claims-help/">Claims help</a>. The others are next. What none of this shows yet is set out on <a href="/strategic-synthesis/limits/">the limits page</a>.</p>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#what-reasoning-is-made-of">What reasoning is made of</a></li>
+<li><a href="#what-each-step-sees-and-who-checks-it">What each step sees, and who checks it</a></li>
+<li><a href="#which-direction-to-build">Which direction to build</a></li>
+<li><a href="#keeping-it-honest-over-time">Keeping it honest over time</a></li>
+<li><a href="#getting-it-to-a-reader">Getting it to a reader</a></li>
+<li><a href="#how-the-ideas-pull-against-each-other">How the ideas pull against each other</a></li>
+<li><a href="#what-the-record-taught-that-wasnt-one-of-the-ideas">What the record taught that wasn't one of the ideas</a></li>
+<li><a href="#the-tests-that-settle-the-rest">The tests that settle the rest</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
+</body></html>
