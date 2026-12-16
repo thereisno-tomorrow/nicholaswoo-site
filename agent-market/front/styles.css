@@ -701,4 +701,24 @@ details[open] > summary .index-chevron {
 .series-head .series-row:last-child { padding-bottom: 0; }
 .series-under span { color: var(--muted); }
 .story #series-title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.hero .read-link.hero-second { display: inline-block; margin-top: .9rem; }
+.series-half .proof-row { margin: 0; }
+@media (min-width: 47.01rem) { .series-half:has(.proof-row) + .series-half .half-action { margin-bottom: 2.25rem; } }
+.proof-row a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+.series-game .half-action { margin: .9rem 0 0; }
+/* the subtext, then the essay beside its song */
+.series-note { margin: 0 0 1.25rem; color: var(--muted); }
+.series-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.4rem; }
+.series-halves + .series-under { margin-top: 1.6rem; }
+.series-half { display: flex; flex-direction: column; min-width: 0; padding-inline-end: 1.5rem; font: 400 1.0625rem/1.6 var(--serif); }
+.series-half + .series-half { padding-inline: 1.5rem 0; border-inline-start: 1px solid var(--rule); }
+.series-half h4 { margin: 0; color: var(--muted); font: 400 .8125rem/1.5 var(--mono); letter-spacing: 0; text-transform: none; }
+.series-half p { margin: .4rem 0 0; }
+.series-half .half-action { margin-top: auto; padding-top: .9rem; }
+.half-action a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+@media (max-width: 47rem) {
+  .series-halves { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }
+  .series-half { padding-inline-end: 0; }
+  .series-half + .series-half { padding: 1.1rem 0 0; border-inline-start: 0; border-top: 1px solid var(--rule); }
+}
 @media (max-width: 640px) { .series-row { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: .75rem; } }

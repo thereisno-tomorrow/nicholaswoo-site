@@ -1,0 +1,281 @@
+.song-player {
+  --edge: clamp(1.25rem, 2.8vw, 4.5rem);
+  --flash-a: #35f2c8;
+  --flash-b: #d9adff;
+  isolation: isolate;
+}
+
+.song-player .masthead { max-inline-size: none; }
+.song-player .masthead .layout { max-inline-size: none; }
+
+.essay-steps {
+  grid-area: 1 / 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.5vw, 1.5rem);
+}
+
+.lead-reading-controls { display: flex; align-items: center; gap: .75rem; position: relative; }
+.soundtrack-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 2.75rem;
+  padding: 0 .25rem;
+  border: 0;
+  color: var(--paper);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.soundtrack-toggle:hover { text-decoration: underline; text-underline-offset: .3em; }
+.soundtrack-toggle:focus-visible { outline: 2px solid var(--flash-a); outline-offset: 2px; }
+.soundtrack-toggle svg { inline-size: 1rem; block-size: 1rem; color: var(--flash-a); }
+.soundtrack-toggle[data-playing] .sound-play,
+.soundtrack-toggle:not([data-playing]) .sound-pause { display: none; }
+.track-clock { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sound-error:empty { display: none; }
+.sound-error {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--edge));
+  padding: .65rem;
+  background: var(--field);
+  border: 1px solid var(--rule);
+  font: 400 .8rem/1.45 var(--meta);
+}
+
+.song-player .plain-grid { display: block; }
+.song-player .plain-grid .article { max-inline-size: none; }
+.song-player .article-head { border-block-end: 0; }
+.song-player .article-head {
+  padding-block-start: clamp(2.25rem, 5.25vw, 4.5rem);
+  text-align: center;
+  text-shadow: 0 2px 12px #101010, 0 1px 4px #101010;
+}
+.song-player .article-head h1 {
+  max-inline-size: 51rem;
+  margin-inline: auto;
+  margin-block-end: .4em;
+  text-wrap: balance;
+}
+.song-player .article-head .byline { justify-content: center; color: var(--paper); }
+.song-player .article-head .hint { margin-block-start: 1rem; color: var(--muted); }
+
+/* The flower */
+.flower-stage {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.flower-image {
+  position: absolute;
+  inset-block-start: -15svh;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: min(112vw, 94svh);
+  block-size: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, #000 0 57%, #0009 69%, transparent 88%);
+}
+.flower-canvas { visibility: hidden; }
+.flower-stage[data-rendering] .flower-canvas { visibility: visible; }
+.flower-stage[data-rendering] .flower-poster { visibility: hidden; }
+
+/* Room to turn the flower */
+.turn-space { display: none; }
+[data-scrollytelling] .turn-space { display: block; block-size: 260svh; }
+[data-scrollytelling] .article-head { min-block-size: calc(90svh - var(--bar) - var(--essay-bar)); }
+
+/* The line being sung, fixed over the flower */
+.live-lyric { display: none; }
+[data-scrollytelling] .live-lyric {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  inset-block-start: calc(58dvh + (var(--bar) + var(--essay-bar)) / 2);
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  inline-size: min(44rem, calc(100% - 2 * var(--edge)));
+  isolation: isolate;
+  text-align: center;
+  text-shadow: 0 1px 4px #0d0e0f, 0 2px 14px #0d0e0f;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+[data-scrollytelling] .live-lyric[data-active] { opacity: 1; }
+[data-scrollytelling][data-in-sheet] .live-lyric { opacity: 0; }
+.live-lyric::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  --scrim-edge: clamp(1.25rem, 5vw, 3.5rem);
+  inset: -1.75rem calc(-1 * var(--scrim-edge));
+  background: #161616ae;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--scrim-edge), #000 calc(100% - var(--scrim-edge)), transparent),
+    linear-gradient(to bottom, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+  mask-composite: intersect;
+}
+.live-section {
+  display: block;
+  margin-block-end: .6rem;
+  color: var(--flash-a);
+  font: 500 .78rem/1 var(--meta);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.live-line {
+  margin: 0;
+  font: 700 clamp(1.6rem, 3.6vw, 3.1rem)/1.06 var(--display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  color: var(--paper);
+}
+.live-next {
+  margin: .7rem 0 0;
+  color: var(--muted);
+  font: 400 clamp(.95rem, 1.6vw, 1.15rem)/1.4 var(--text);
+  opacity: .75;
+  text-wrap: balance;
+}
+.live-next:empty { display: none; }
+
+.live-lyric[data-active] :is(.live-section, .live-line, .live-next) {
+  --glitch-shift: 3px;
+  --glitch-fringe: 2px;
+  animation: line-arrives 200ms steps(1, end) both;
+}
+.live-lyric[data-active] .live-line { animation-delay: 48ms; }
+.live-lyric[data-active] .live-next { --glitch-shift: 2px; --glitch-fringe: 1px; animation-delay: 96ms; }
+@keyframes line-arrives {
+  0% { opacity: 0; }
+  8% {
+    opacity: .9;
+    translate: calc(-1 * var(--glitch-shift)) 0;
+    clip-path: polygon(-2% -4%, 102% -4%, 102% 38%, -2% 38%, -2% 44%, 102% 44%, 102% 104%, -2% 104%);
+    text-shadow: var(--glitch-fringe) 0 color-mix(in srgb, var(--flash-a) 80%, transparent), calc(-1 * var(--glitch-fringe)) 0 color-mix(in srgb, var(--flash-b) 80%, transparent), 0 2px 14px #0d0e0f;
+  }
+  34% {
+    opacity: 1;
+    translate: var(--glitch-shift) 0;
+    clip-path: polygon(-2% -4%, 102% -4%, 102% 66%, -2% 66%, -2% 71%, 102% 71%, 102% 104%, -2% 104%);
+    text-shadow: calc(-1 * var(--glitch-fringe)) 0 color-mix(in srgb, var(--flash-a) 70%, transparent), var(--glitch-fringe) 0 color-mix(in srgb, var(--flash-b) 70%, transparent), 0 2px 14px #0d0e0f;
+  }
+  60%, 100% {
+    opacity: 1;
+    translate: none;
+    clip-path: none;
+    text-shadow: inherit;
+  }
+}
+
+/* The whole lyric sheet, in reading order */
+.lyric-sheet {
+  max-inline-size: var(--reading-article, 40rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 10svh, 7rem) clamp(3rem, 7svh, 6rem);
+  position: relative;
+}
+.lyric-sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--edge));
+  background: linear-gradient(to bottom, transparent, var(--field) 8rem);
+}
+.lyric-sheet > h2 { font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.1 var(--display); margin-block-end: .3em; }
+.lyric-sheet > .sheet-note { color: var(--muted); margin-block-end: 2.5rem; }
+.lyric-part { margin-block-end: 1.75rem; }
+.lyric-part h3 {
+  margin: 0 0 .5rem;
+  color: var(--flash-a);
+  font: 500 .75rem/1.2 var(--meta);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lyric-part ol { list-style: none; margin: 0; padding: 0; }
+.lyric-part button {
+  display: block;
+  inline-size: 100%;
+  padding: .12rem .5rem;
+  margin-inline: -.5rem;
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  background: transparent;
+  color: var(--prose);
+  font: 400 1.05rem/1.55 var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+.lyric-part button:hover { color: var(--paper); background: #ffffff0a; }
+.lyric-part button:focus-visible { outline: 2px solid var(--flash-a); outline-offset: 1px; }
+.lyric-part button[data-current] { color: var(--paper); border-inline-start-color: var(--flash-a); background: #ffffff0f; }
+
+.track-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-inline-size: var(--reading-article, 40rem);
+  margin: 0 auto 4rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--rule);
+}
+.track-steps a { color: var(--paper); text-decoration: none; }
+.track-steps a:hover span:last-child { text-decoration: underline; text-underline-offset: .25em; }
+.track-steps a span { display: block; }
+.track-steps .next { text-align: end; margin-inline-start: auto; }
+
+@media (max-width: 48rem) {
+  .flower-image { inset-block-start: 1svh; inline-size: min(128vw, 82svh); }
+  .live-lyric::before { --scrim-edge: 1.25rem; background: #161616bd; }
+}
+
+@media (max-width: 38rem) {
+  .song-player .essay-nav-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .essay-steps { gap: .25rem; }
+  .essay-steps .essay-nav-step { padding-inline: .15rem; min-inline-size: 1.8rem; justify-content: center; }
+  .essay-steps .essay-nav-step svg { display: block; }
+  .essay-steps .essay-nav-step span { display: none; }
+  .track-clock { display: none; }
+  .soundtrack-toggle { min-inline-size: 2.75rem; justify-content: center; padding-inline: .125rem; }
+  .soundtrack-toggle span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-stage { position: absolute; opacity: .5; }
+  .flower-canvas { display: none; }
+  .flower-stage[data-rendering] .flower-poster { visibility: visible; }
+}
+
+/* Album page */
+.album-list { list-style: none; margin: 2rem auto 4rem; padding: 0; max-inline-size: 36rem; counter-reset: none; }
+.album-list li + li { border-block-start: 1px solid var(--rule); }
+.album-list a {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: baseline;
+  gap: .75rem;
+  padding: 1rem .25rem;
+  color: var(--paper);
+  text-decoration: none;
+  text-shadow: 0 1px 6px #0d0e0f;
+}
+.album-list a:hover .album-title { text-decoration: underline; text-underline-offset: .25em; }
+.album-num, .album-time { color: var(--muted); font: 400 .85rem/1 var(--meta); }
+.album-title { font: 700 clamp(1.3rem, 3vw, 1.8rem)/1.1 var(--display); }
+.album-num { color: var(--swatch, var(--flash-a)); }

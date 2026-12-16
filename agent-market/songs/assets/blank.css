@@ -1,0 +1,5 @@
+.story-hero { display: block; }
+
+@media (max-width: 40rem) {
+  .masthead .masthead-actions:has(#sound-button:not([hidden])) .release-nav { display: none; }
+}

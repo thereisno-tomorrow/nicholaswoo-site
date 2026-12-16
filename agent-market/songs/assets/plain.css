@@ -1,0 +1,127 @@
+/* A plain black page: no picture, the words in the middle of the screen. */
+html.plain, html.plain body { background: #000; }
+html.plain .verse {
+  inset-block-start: 50%;
+  translate: -50% -50%;
+}
+html.plain .verse::before { display: none; }
+html.plain .verse { text-shadow: none; }
+
+/* The title card that starts the song */
+.title-card {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+  padding: var(--edge);
+  text-align: center;
+  cursor: pointer;
+  background: #000;
+  transition: opacity 1.1s ease, filter 1.1s ease, letter-spacing 1.4s ease;
+}
+.card-kicker { margin: 0; color: var(--muted); font-size: .72rem; letter-spacing: .42em; text-transform: uppercase; }
+.card-title {
+  margin: 0;
+  font: 700 clamp(3.4rem, 13vw, 12.5rem)/.84 var(--display);
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-wrap: balance;
+  animation: title-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes title-breathe {
+  from { text-shadow: -1px 0 color-mix(in srgb, var(--flash-a) 0%, transparent), 1px 0 transparent; }
+  to { text-shadow: -2px 0 color-mix(in srgb, var(--flash-a) 55%, transparent), 2px 0 color-mix(in srgb, var(--flash-b) 45%, transparent); }
+}
+.card-play {
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+  transition: color .3s, scale .3s;
+}
+.card-play svg { inline-size: 100%; block-size: 100%; }
+.card-play:hover, .card-play:focus-visible { color: var(--flash-a); scale: 1.06; outline: none; }
+.card-hint { margin: 0; color: var(--muted); font-size: .72rem; letter-spacing: .2em; }
+@media (pointer: coarse) { .card-keys { display: none; } }
+.card-hint kbd { font: inherit; padding: .1em .45em; border: 1px solid var(--rule); border-radius: 3px; }
+body[data-started] .title-card { opacity: 0; filter: blur(14px); letter-spacing: .3em; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .card-title { animation: none; } }
+
+/* The play bar stays on black too */
+html.plain :is(.masthead, .essay-navigation) { background: #000; border-color: transparent; box-shadow: none; }
+
+/* One word or syllable at a time, larger, fully lit */
+html.plain .verse[data-solo] .verse-line { font-size: clamp(3.2rem, 10vw, 8rem); letter-spacing: .01em; }
+html.plain .verse[data-solo] .verse-line span { transition: none; }
+
+/* The controls along the bottom: previous, play, the time bar, next */
+.controls {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: 1rem var(--edge) 1.25rem;
+  background: #000;
+  color: var(--paper);
+}
+.controls .meta { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; min-inline-size: 2.6em; }
+.controls .time-total { text-align: end; }
+.control-play, .control-track {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+}
+.control-track { color: var(--muted); }
+.control-track:hover, .control-play:hover { color: var(--flash-a); }
+.control-play svg { inline-size: 1.4rem; block-size: 1.4rem; }
+.control-track svg { inline-size: 1.05rem; block-size: 1.05rem; }
+.control-play:focus-visible, .control-track:focus-visible { outline: 2px solid var(--flash-a); outline-offset: 2px; }
+.control-play[data-playing] .sound-play, .control-play:not([data-playing]) .sound-pause { display: none; }
+.controls .sound-error { position: absolute; inset-block-end: 100%; inset-inline-start: var(--edge); color: var(--flash-a); font-size: .75rem; }
+.seek {
+  --done: 0%;
+  flex: 1;
+  min-inline-size: 4rem;
+  block-size: 1.5rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+.seek::-webkit-slider-runnable-track {
+  block-size: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--paper) var(--done), #ffffff2e var(--done));
+}
+.seek::-moz-range-track { block-size: 3px; border-radius: 2px; background: #ffffff2e; }
+.seek::-moz-range-progress { block-size: 3px; border-radius: 2px; background: var(--paper); }
+.seek::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-block-start: -4.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.seek::-moz-range-thumb { inline-size: 12px; block-size: 12px; border: 0; border-radius: 50%; background: var(--paper); }
+.seek:focus-visible { outline: none; }
+.seek:focus-visible::-webkit-slider-thumb { background: var(--flash-a); }
+@media (max-width: 30rem) { .controls { gap: .5rem; } }
