@@ -1,0 +1,57 @@
+# The Agent Market
+
+> Checked facts and argued answers on the market for AI agents that do operational work inside companies' record systems (Salesforce, ServiceNow, Workday, Zendesk): who pays, what they pay for, who keeps the customer, and what acquirers buy. Every figure links to its source. By Nicholas Woo.
+
+Base URL: https://nicholaswoo.xyz
+
+The essays in Algernon's enterprise adventure use an invented running case (Algernon, Gilgamesh, Persephone, Benedict and their figures) to illustrate the argument. Quote market facts from the answer pages, the trees and the fact pool, not from the case.
+
+## Start here
+
+- [Answers: what these pages are and how they were made](https://nicholaswoo.xyz/agent-market/answers/index.md)
+
+## Start from a party
+
+- [Agent companies and AI agents: Sierra, Decagon, Fin, Moveworks](https://nicholaswoo.xyz/agent-market/agent-companies/index.md)
+- [Record holders and AI agents: Salesforce, ServiceNow, Workday, Zendesk](https://nicholaswoo.xyz/agent-market/record-holders/index.md)
+- [Customers buying AI agents: budgets, prices and switching in record systems](https://nicholaswoo.xyz/agent-market/customers/index.md)
+- [Acquirers and investors in AI agents: Moveworks, Fin, Sana deals](https://nicholaswoo.xyz/agent-market/acquirers-and-investors/index.md)
+- [AI labs and AI agents in company record systems: Anthropic, OpenAI](https://nicholaswoo.xyz/agent-market/ai-labs/index.md)
+
+## Answers to researchers' questions
+
+- [Which budget do companies use to pay for AI agents in their record systems?](https://nicholaswoo.xyz/agent-market/trees/which-budget-pays-for-an-agent/index.md)
+- [How much can AI agent companies charge when Zendesk or Salesforce bundles its agent?](https://nicholaswoo.xyz/agent-market/trees/pricing-against-the-holders-bundled-agent/index.md)
+- [How much does an AI agent company keep of each dollar in record-system work?](https://nicholaswoo.xyz/agent-market/trees/what-is-left-of-each-dollar/index.md)
+- [Who decides whether an outside AI agent can work in a company's business-software records?](https://nicholaswoo.xyz/agent-market/trees/who-decides-an-agents-access/index.md)
+- [Do customers stay and spend more with AI agent companies once an agent is live?](https://nicholaswoo.xyz/agent-market/trees/do-customers-stay-and-spend-more/index.md)
+- [What advantage lasts for AI agent companies working inside Salesforce, ServiceNow and Workday?](https://nicholaswoo.xyz/agent-market/trees/what-advantage-lasts/index.md)
+- [How long until AI agent companies pay back customer acquisition and setup costs?](https://nicholaswoo.xyz/agent-market/trees/months-to-pay-back-a-customer/index.md)
+- [What do acquirers actually pay for when they buy an AI agent company?](https://nicholaswoo.xyz/agent-market/trees/what-acquirers-pay-for/index.md)
+- [Can AI agent companies that work inside Salesforce or ServiceNow lock customers in?](https://nicholaswoo.xyz/agent-market/trees/billions/index.md)
+- [What keeps several AI agent sellers paid in record systems, and what changes that?](https://nicholaswoo.xyz/agent-market/trees/uneasy-truces/index.md)
+- [Can AI insurance let AI agent companies promise to pay for their agents' mistakes?](https://nicholaswoo.xyz/agent-market/trees/shadows-on-an-empty-chair/index.md)
+- [Will software vendors' built-in AI agents squeeze out small AI agent companies?](https://nicholaswoo.xyz/agent-market/trees/saaspocalypse/index.md)
+- [Will AI agents hurt the software companies that hold business records?](https://nicholaswoo.xyz/agent-market/trees/the-king-stay-the-king/index.md)
+- [What keeps customers with an AI agent company that works inside Salesforce or Zendesk?](https://nicholaswoo.xyz/agent-market/trees/heavyweights/index.md)
+- [Are AI agent startups winning the market from Salesforce, ServiceNow and Workday?](https://nicholaswoo.xyz/agent-market/trees/the-agent-market/index.md)
+
+## Essays
+
+- [Algernon's enterprise adventure](https://nicholaswoo.xyz/agent-market/algernons-enterprise-adventure/): the series of essays, each arguing one step of how the market works
+- [Billions](https://nicholaswoo.xyz/agent-market/billions/): Can AI agent companies that work inside Salesforce or ServiceNow lock customers in? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/billions/
+- [Uneasy truces; approaching asteroids](https://nicholaswoo.xyz/agent-market/uneasy-truces/): What keeps several AI agent sellers paid in record systems, and what changes that? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/uneasy-truces/
+- [Shadows on an empty chair](https://nicholaswoo.xyz/agent-market/shadows-on-an-empty-chair/): Can AI insurance let AI agent companies promise to pay for their agents' mistakes? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/shadows-on-an-empty-chair/
+- [SaaSpocalypse](https://nicholaswoo.xyz/agent-market/saaspocalypse/): Will software vendors' built-in AI agents squeeze out small AI agent companies? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/saaspocalypse/
+- [The king stay the king](https://nicholaswoo.xyz/agent-market/the-king-stay-the-king/): Will AI agents hurt the software companies that hold business records? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/the-king-stay-the-king/
+- [Heavyweights](https://nicholaswoo.xyz/agent-market/heavyweights/): What keeps customers with an AI agent company that works inside Salesforce or Zendesk? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/heavyweights/
+- [The agent market is not won](https://nicholaswoo.xyz/agent-market/the-agent-market-is-not-won/): Are AI agent startups winning the market from Salesforce, ServiceNow and Workday? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/the-agent-market/
+
+## Data
+
+- [The open fact pool](https://nicholaswoo.xyz/open-data/): every checked fact, with its source, as CSV and JSON lines, CC BY 4.0
+- [How the work is made](https://nicholaswoo.xyz/strategic-synthesis/)
+
+## Optional
+
+- [All argument trees](https://nicholaswoo.xyz/agent-market/trees/)
