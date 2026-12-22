@@ -14,3 +14,6 @@
 .universe-note__pop a { color: var(--paper); }
 .universe-note.is-open .universe-note__pop { display: block; }
 @media (hover: hover) { .universe-note:hover .universe-note__pop { display: block; } }
+
+/* The dek: the paragraph under an essay's title ("dek" in new-series.json). */
+.essay-dek { max-inline-size: 40rem; margin: 0 auto 1.75rem; color: var(--prose); font: italic 400 clamp(1.125rem, 1.5vw, 1.25rem)/1.5 var(--text); text-align: center; text-wrap: balance; }
