@@ -706,7 +706,8 @@ body:has(.hero-title) .series-head .series-row { grid-template-columns: minmax(0
 .series-head .series-row:first-child { border-top: 0; padding-top: .5rem; }
 .series-head .series-row:last-child { padding-bottom: 0; }
 .series-under span { color: var(--muted); }
-.story #series-title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.story #series-title a, .story #lead-title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.story-lead .half-action { margin: .9rem 0 0; }
 .hero .read-link.hero-second { display: inline-block; margin-top: .9rem; }
 .series-half .proof-row { margin: 0; }
 @media (min-width: 47.01rem) { .series-half:has(.proof-row) + .series-half .half-action { margin-bottom: 2.25rem; } }
