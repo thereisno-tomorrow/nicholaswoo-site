@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" class="has-essay-navigation"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Write down what breaks · The Agent Market</title><meta name="description" content="What your engineers learn from one customer&#x27;s breakage is worth money at the next, but only at customers on the same platform, so write each one down and choose your next customer by which notes would apply."><meta property="og:title" content="Write down what breaks"><meta property="og:description" content="What your engineers learn from one customer&#x27;s breakage is worth money at the next, but only at customers on the same platform, so write each one down and choose your next customer by which notes would apply."><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/essay-nav.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reader-rail.css"><script type="module" src="/agent-market/essay-nav.js"></script><script type="module" src="/agent-market/reader-layout.js"></script><script type="module" src="/agent-market/reader-rail.js"></script><link rel="stylesheet" href="/agent-market/series.css">
+<script src="/agent-market/universe-note.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Write down what breaks","description":"What your engineers learn from one customer's breakage is worth money at the next, but only at customers on the same platform, so write each one down and choose your next customer by which notes would apply.","url":"https://nicholaswoo.xyz/agent-market/write-down-what-breaks/","author":{"@type":"Person","@id":"https://nicholaswoo.xyz/about/#person","name":"Nicholas Woo","url":"https://nicholaswoo.xyz/about/"},"publisher":{"@type":"Person","@id":"https://nicholaswoo.xyz/about/#person","name":"Nicholas Woo","url":"https://nicholaswoo.xyz/about/"},"isPartOf":{"@type":"WebSite","name":"The Agent Market","url":"https://nicholaswoo.xyz/agent-market/"},"datePublished":"2026-12-29"}</script><link rel="canonical" href="https://nicholaswoo.xyz/agent-market/write-down-what-breaks/"><meta property="og:type" content="article"><meta property="og:url" content="https://nicholaswoo.xyz/agent-market/write-down-what-breaks/"><meta property="og:image" content="https://nicholaswoo.xyz/agent-market/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A robot in a wide-brimmed hat carries a flower basket, beside a basket of mechanical flowers."><meta name="twitter:card" content="summary_large_image"></head><body class="release" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><div class="layout masthead-inner"><a class="wordmark" href="/agent-market/">The Agent Market</a><nav class="masthead-actions" aria-label="Series"><a class="meta release-nav" href="/agent-market/how-to-sell-an-ai-agent/">Essays</a><a class="meta release-nav" href="/agent-market/trees/">Trees</a><a class="meta release-nav" href="/open-data/">Data</a><a class="meta release-nav release-nav-method" href="/strategic-synthesis/">System</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M20.4 15.72A8.75 8.75 0 0 1 8.28 3.6 8.75 8.75 0 1 0 20.4 15.72Z"/>
+  </svg>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+</button></nav></div><nav class="essay-navigation" aria-label="Essay navigation"><div class="layout essay-nav-inner"><div class="lead-reading-controls"><details class="lead-contents" id="reader-contents"><summary class="meta">Contents</summary><nav class="lead-contents-panel" aria-label="Essay contents"><ol><li><a href="#main-content">Opening</a></li>
+<li><a href="#the-rules-you-learn-at-one-customer-only-give-you-questions-for-the-next">The rules you learn at one customer only give you questions for the next</a></li>
+<li><a href="#a-fault-the-platform-causes-is-worked-out-once-for-every-customer-on-it">A fault the platform causes is worked out once for every customer on it</a></li>
+<li><a href="#write-a-note-for-every-breakage-and-every-correction-with-what-it-cost">Write a note for every breakage and every correction, with what it cost</a></li>
+<li><a href="#log-your-engineers-hours-each-month-beside-the-renewal-dates">Log your engineers' hours each month beside the renewal dates</a></li>
+<li><a href="#after-six-months-add-up-what-each-kind-of-note-has-saved">After six months, add up what each kind of note has saved</a></li>
+<li><a href="#before-you-send-your-engineer-to-the-next-job-count-which-notes-would-apply-there">Before you send your engineer to the next job, count which notes would apply there</a></li>
+<li><a href="#what-this-advice-rests-on">What this advice rests on</a></li>
+<li><a href="#what-to-write-down-and-what-would-show-youre-wrong">What to write down, and what would show you're wrong</a></li>
+<li><a href="#footnote-label">Notes</a></li></ol></nav></details><select class="meta lead-width-select" aria-label="Reading width" hidden><option value="article">Article</option><option value="wide">Wide</option><option value="wider">Wider</option><option value="full">Full</option></select></div><details class="essay-nav-picker"><summary class="meta"><span><span class="reader-series-picker-prefix">Essay </span>7 of 7</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol class="essay-nav-list" role="list"><li data-part="How to sell an AI agent"><a href="/agent-market/what-customers-switch-for/">What customers actually switch agents for, and how to position yours</a></li><li data-part="How to sell an AI agent"><a href="/agent-market/what-to-charge/">What to charge for your AI agent</a></li><li data-part="How to sell an AI agent"><a href="/agent-market/price-the-upkeep/">Price the upkeep</a></li><li data-part="How to sell an AI agent"><a href="/agent-market/three-yeses/">Get three yeses before you promise a write</a></li><li data-part="How to sell an AI agent"><a href="/agent-market/agree-before-checking-stops/">Agree before the checking stops</a></li><li data-part="How to sell an AI agent"><a href="/agent-market/before-the-platform-deal/">Before the platform deal</a></li><li data-part="How to sell an AI agent"><a href="/agent-market/write-down-what-breaks/" aria-current="page">Write down what breaks</a></li></ol></details><div class="reader-series-steps"><a class="essay-nav-step meta" href="/agent-market/how-to-sell-an-ai-agent/" title="Series index"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 5h.01M4 10h.01M4 15h.01M8 5h8M8 10h8M8 15h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="reader-series-step-label">Series index</span></a><a class="essay-nav-step meta" rel="prev" href="/agent-market/before-the-platform-deal/" aria-label="Previous essay, Before the platform deal"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M16 10H4m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="reader-series-step-label">Previous</span></a></div></div></nav></header>
+<main class="layout plain-grid" id="main-content" data-reader-title="standard"><div class="reader-rail-frame"><nav class="reader-rail" aria-label="Reading progress"><span class="reader-rail__track" aria-hidden="true"><span class="reader-rail__fill"></span></span><ol class="reader-rail__list" role="list"><li><a class="reader-rail__link" href="#main-content" aria-current="location"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">Opening</span></a></li><li><a class="reader-rail__link" href="#the-rules-you-learn-at-one-customer-only-give-you-questions-for-the-next" title="The rules you learn at one customer only give you questions for the next"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">The rules you learn at one customer only…</span></a></li><li><a class="reader-rail__link" href="#a-fault-the-platform-causes-is-worked-out-once-for-every-customer-on-it" title="A fault the platform causes is worked out once for every customer on it"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">A fault the platform causes is worked out…</span></a></li><li><a class="reader-rail__link" href="#write-a-note-for-every-breakage-and-every-correction-with-what-it-cost" title="Write a note for every breakage and every correction, with what it cost"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">Write a note for every breakage and every…</span></a></li><li><a class="reader-rail__link" href="#log-your-engineers-hours-each-month-beside-the-renewal-dates" title="Log your engineers' hours each month beside the renewal dates"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">Log your engineers' hours each month…</span></a></li><li><a class="reader-rail__link" href="#after-six-months-add-up-what-each-kind-of-note-has-saved" title="After six months, add up what each kind of note has saved"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">After six months, add up what each kind of…</span></a></li><li><a class="reader-rail__link" href="#before-you-send-your-engineer-to-the-next-job-count-which-notes-would-apply-there" title="Before you send your engineer to the next job, count which notes would apply there"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">Before you send your engineer to the next…</span></a></li><li><a class="reader-rail__link" href="#what-this-advice-rests-on"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">What this advice rests on</span></a></li><li><a class="reader-rail__link" href="#what-to-write-down-and-what-would-show-youre-wrong" title="What to write down, and what would show you're wrong"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">What to write down, and what would show…</span></a></li><li><a class="reader-rail__link" href="#footnote-label" title="Notes"><span class="reader-rail__marker" aria-hidden="true"></span><span class="reader-rail__label">Source notes</span></a></li></ol></nav></div><article class="article"><header class="article-head"><h1>Write down what breaks</h1><p class="essay-dek">What your engineers learn from one customer's breakage is worth money at the next, but only at customers on the same platform, so write each one down and choose your next customer by which notes would apply.</p><div class="byline meta"><span>Nicholas Woo</span><span>11 min read</span></div><div class="universe-note"><a class="universe-note__button" href="/agent-market/algernons-enterprise-adventure/" role="button" aria-expanded="false" aria-controls="universe-note-pop"><span class="universe-note__text">New to the Gilgamesh universe?</span><span class="universe-note__icon" aria-hidden="true">i</span></a><div class="universe-note__pop" id="universe-note-pop" role="region" aria-label="Who these customers are"><p class="universe-note__head">Who these customers are</p><p>The examples in these pieces use two made-up customers of an AI agent company called Algernon. Gilgamesh runs a psychic hotline with 2,000 psychics and keeps his records in Salesforce. His head of support, Benedict, leads the team that checks every refund the agent pays. Persephone runs a flower shop that delivers and sells love potions, her support is in Zendesk, and her head office is just her.</p><p class="universe-note__head">Why it matters</p><p>The two sit at opposite ends of the market: one customer where a wrong answer costs $1,000, one where it costs a bunch of tulips. Every piece uses them, with the same numbers, so the sums add up from one piece to the next.</p><p><a href="/agent-market/algernons-enterprise-adventure/">Read the full cast, and the story they come from →</a></p></div></div></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#the-rules-you-learn-at-one-customer-only-give-you-questions-for-the-next">The rules you learn at one customer only give you questions for the next</a></li>
+<li><a href="#a-fault-the-platform-causes-is-worked-out-once-for-every-customer-on-it">A fault the platform causes is worked out once for every customer on it</a></li>
+<li><a href="#write-a-note-for-every-breakage-and-every-correction-with-what-it-cost">Write a note for every breakage and every correction, with what it cost</a></li>
+<li><a href="#log-your-engineers-hours-each-month-beside-the-renewal-dates">Log your engineers' hours each month beside the renewal dates</a></li>
+<li><a href="#after-six-months-add-up-what-each-kind-of-note-has-saved">After six months, add up what each kind of note has saved</a></li>
+<li><a href="#before-you-send-your-engineer-to-the-next-job-count-which-notes-would-apply-there">Before you send your engineer to the next job, count which notes would apply there</a></li>
+<li><a href="#what-this-advice-rests-on">What this advice rests on</a></li>
+<li><a href="#what-to-write-down-and-what-would-show-youre-wrong">What to write down, and what would show you're wrong</a></li>
+<li><a href="#footnote-label">Notes</a></li></ol></details>
+<p>Most founders believe that what they learn at one customer stays there, because each customer's rules are its own. That's true of the rules, and the rules are most of what a customer's staff correct. What breaks is another matter, and it can be worth a few thousand dollars a year at every customer you add in the right place. Two of your customers show where that money is.</p>
+<p>Gilgamesh is on Salesforce and Persephone is on Zendesk, so the two share no platform. That turns out to decide most of what one can teach you about the other.</p>
+<p>You look after Persephone's agent, at her six shops, for $2,000 a month. That takes your engineer about six hours a week, three fixing what breaks and three making the rule changes she decides on.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+
+<section class="section-chapter"><h2 id="the-rules-you-learn-at-one-customer-only-give-you-questions-for-the-next">The rules you learn at one customer only give you questions for the next</h2>
+<p>Most of what a customer's staff correct is about that customer's own rules. One week Benedict's team stopped the agent refunding a caller who had claimed the same failed prediction from three different psychics, and told it to check whether a prediction had already been refunded.</p>
+<p>You can't copy that rule into Persephone's agent, but you can ask her the question behind it. Could somebody claim the same late roses twice? She says yes, because her six shops share one delivery run, so a buyer can write to two shops about one order. Her rule is one claim per order, whichever shop it reaches. Gilgamesh's answer was no use to her, but his question was. <a href="/agent-market/faults-travel/"><em>Faults travel</em></a> tells the story of a late-delivery rule that didn't carry over, and why.</p>
+<p>Questions like that are worth keeping, but the list stops growing. Setting up the hotline turned up 20 worth asking. Persephone's shops added 8, and a third customer might add 4. By about the tenth, the setup call turns up nothing new.<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup> The list still saves time, because you can send it two days before the call and spend the call on the few answers the customer had to go and find. But a rival with a few customers has the same list by now. Once two new customers in a row have added nothing, stop sending an engineer to setup calls to look for more, and let whoever runs the account go through the answers.</p>
+</section>
+<section class="section-chapter"><h2 id="a-fault-the-platform-causes-is-worked-out-once-for-every-customer-on-it">A fault the platform causes is worked out once for every customer on it</h2>
+<p>What keeps paying is what you learn when an update breaks the agent, because the cause sits in software that other customers share.</p>
+<p>Say Zendesk releases an update on a Tuesday, and Persephone's agent starts answering "where are my flowers?" with the order's status from the day before. Your engineer checks the agent's instructions, which haven't changed, then the connection to her order system, which works. Late in the afternoon she finds that the update changed which field Zendesk fills first when a ticket comes in. Finding that takes her six hours. Pointing the agent at the right field takes one more.</p>
+<p>Gilgamesh never sees this fault, because he isn't on Zendesk, and nothing in her note helps him. A change to the model under your agent is the exception: that reaches every customer, whatever platform they're on. But most of what breaks at Persephone's came from Zendesk or from her own setup, and neither will help you at the hotline.</p>
+<p>The customer the note helps is the next one on Zendesk. Its agent breaks the same way, on the same day, and with the note your engineer has the cause in 20 minutes. So on the day you find a cause like this, send the fix to every other customer on that platform before their agents fail too. Real platforms do change things for everyone at once. In May 2025, Slack's changelog put newly installed commercial apps from outside its Marketplace at one request a minute for reading message history and replies,<sup><a href="#user-content-fn-3" id="user-content-fnref-3" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup> so every new install of such an app had the same limit from the same date.</p>
+<p>Here's what that's worth over a year. Say Zendesk and the model cause eight faults a year at Persephone's, each taking six hours to trace. That's about one of her three fixing hours a week.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Persephone, the first to hit each fault</th>
+<th>The next Zendesk customer, with her notes</th>
+<th>A customer on Salesforce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faults from Zendesk or the model</td>
+<td>8 a year</td>
+<td>the same 8</td>
+<td>only the model's</td>
+</tr>
+<tr>
+<td>Time to find each</td>
+<td>6 hours</td>
+<td>20 minutes</td>
+<td>6 hours, for the model's</td>
+</tr>
+<tr>
+<td>Hours a year</td>
+<td>48</td>
+<td>about 2.7</td>
+<td></td>
+</tr>
+<tr>
+<td>At $120 an hour</td>
+<td>$5,760</td>
+<td>$320</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>So you save about $5,440 a year at the next Zendesk customer, about $450 a month.<sup><a href="#user-content-fn-4" id="user-content-fnref-4" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup> If that customer is otherwise like six-shop Persephone, your engineer's upkeep there costs you about $32,000 a year instead of $37,440. The repairs come on top either way, an hour at each customer, and they can't be shared.</p>
+</section>
+<section class="section-chapter"><h2 id="write-a-note-for-every-breakage-and-every-correction-with-what-it-cost">Write a note for every breakage and every correction, with what it cost</h2>
+<p><em>Price the upkeep</em> ends by asking you to note, at every change, who made it, how long it took and whether you were paid. That tells you what each customer costs. For a note to save money at another customer, it needs two more things: where the fault came from, and which other customers it could hit.</p>
+<p>Ask your engineer to write up a breakage before she moves on to other work, while she still remembers the hours. Her note on the Zendesk field might read like this.</p>
+<blockquote>
+<p><strong>Platform:</strong> Zendesk, the update of a Tuesday.</p>
+<p><strong>What changed:</strong> Zendesk now fills the ticket's status field before the order lookup runs, so the agent reads yesterday's status.</p>
+<p><strong>What it looked like:</strong> "Where are my flowers?" answered with the wrong status. Buyers writing back.</p>
+<p><strong>How we found it:</strong> Compared a ticket from before the update with one from after it.</p>
+<p><strong>Time to find:</strong> Six hours at the first customer.</p>
+<p><strong>Time to repair:</strong> One hour.</p>
+<p><strong>Customers it could hit:</strong> Every customer on Zendesk that answers order questions.</p>
+</blockquote>
+<p>The note describes how the platform and your agent behaved. It leaves out buyers' names, order numbers and messages, so that you can use it at the next customer. Check each platform's terms on this too. Slack's, for example, bar apps offered outside their own organisation from using data collected from one organisation to directly benefit a different one.<sup><a href="#user-content-fn-5" id="user-content-fnref-5" data-footnote-ref="" aria-describedby="footnote-label">5</a></sup></p>
+<p>A correction needs a shorter note.</p>
+<blockquote>
+<p><strong>Question to ask:</strong> Can somebody claim the same thing twice, through two people or two shops?</p>
+<p><strong>What the mistake would have cost at Persephone's:</strong> About $180 a month.</p>
+</blockquote>
+<p>To get that figure, ask Persephone how many double claims she sees. Say 15 a month, each a $12 vial or a free bunch of tulips handed out twice.<sup><a href="#user-content-fn-6" id="user-content-fnref-6" data-footnote-ref="" aria-describedby="footnote-label">6</a></sup> Most corrections come to a few hundred dollars like this one, and they pay off as questions, not as rules.</p>
+</section>
+<section class="section-chapter"><h2 id="log-your-engineers-hours-each-month-beside-the-renewal-dates">Log your engineers' hours each month beside the renewal dates</h2>
+<p>Once a month, put each account's hours from those notes on one line, with the renewal date and any concessions beside them. Split the hours by where the work came from, because only one kind can be shared.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Platform</th>
+<th>Renewal</th>
+<th>Your hours this month</th>
+<th>Rule changes</th>
+<th>Faults from the customer's own setup</th>
+<th>Faults from the platform or model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gilgamesh</td>
+<td>Salesforce</td>
+<td>in 4 months</td>
+<td>43</td>
+<td>0 (Benedict's team)</td>
+<td>31</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Persephone</td>
+<td>Zendesk</td>
+<td>in 9 months</td>
+<td>26</td>
+<td>13</td>
+<td>9</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column is the one your notes can shrink at the next customer on that platform.<sup><a href="#user-content-fn-7" id="user-content-fnref-7" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup> The rest belongs to that customer alone, and you'll pay for it again at the next one.</p>
+<p>Read the hours against the renewal date. Hours that are still there past the first year are real work the account needs, and the price has to carry them. An account that renews on very few hours may be held by its approvals, by what moving would cost it, or by its own staff doing the work, and the hours alone won't tell you which. A live agent is not a renewed one. ServiceNow's filing says some Moveworks customers chose not to renew.<sup><a href="#user-content-fn-8" id="user-content-fnref-8" data-footnote-ref="" aria-describedby="footnote-label">8</a></sup></p>
+<p>Each month, also ask whoever owns the agent at the customer who made last month's corrections. At Gilgamesh's it should be Benedict's team. If they've stopped and your engineer's rule-change column has started filling up four months before renewal, you're doing upkeep nobody is paying for, and the renewal is the time to price it. At Persephone's the answer is her for the decisions and your engineer for the changes, which is the deal she pays $2,000 a month for.</p>
+</section>
+<section class="section-chapter"><h2 id="after-six-months-add-up-what-each-kind-of-note-has-saved">After six months, add up what each kind of note has saved</h2>
+<p>Sit down with your engineer and go through both kinds. Say you now have two Zendesk customers and ten notes on Zendesk faults. Each one turned six hours into 20 minutes at the second customer, which saves five hours and 40 minutes, or $680 at $120 an hour. Ten of them have saved you $6,800.<sup><a href="#user-content-fn-9" id="user-content-fnref-9" data-footnote-ref="" aria-describedby="footnote-label">9</a></sup></p>
+<p>Most corrections will be like the double claims, worth a few hundred dollars as a question. Every so often one is worth more, because the mistake it heads off is expensive. A missed double claim costs Persephone a vial, but at a customer where a wrong refund costs $1,000, as it does at Gilgamesh's, the same question could be worth thousands a month.</p>
+<p>Before you total them, cross out any note that has stopped saving time. The platform may fix the fault itself in its next release, and rivals on the same platform learn the same causes from their own customers. Count what a note saves this year and don't plan on it lasting.</p>
+<p>Then decide where the engineer's spare hours go. If the breakage notes saved more, have her build a check that puts a test ticket through at every Zendesk customer after each Zendesk update, so the fault is found at one customer before it costs you a morning at all of them. If the corrections saved more, give her a morning a month to read them for questions worth adding to the setup list.</p>
+<p>And redo the sum as you grow, because a breakage note is worth more with every customer on its platform. The note that saved $680 with two Zendesk customers would save 19 times five hours and 40 minutes with 20 of them, about 108 hours or $12,900.</p>
+</section>
+<section class="section-chapter"><h2 id="before-you-send-your-engineer-to-the-next-job-count-which-notes-would-apply-there">Before you send your engineer to the next job, count which notes would apply there</h2>
+<p>Say your engineer is free for a month, and three jobs want her. Gilgamesh wants the agent to take on disputes about psychics' fees, a new queue in his Salesforce. The next Zendesk customer wants the agent you run for Persephone. And a shop on a helpdesk you've never used offers a little more than either.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Gilgamesh's new queue</th>
+<th>The next Zendesk customer</th>
+<th>A helpdesk you've never used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your breakage notes that apply</td>
+<td>his own Salesforce notes</td>
+<td>all ten of Persephone's Zendesk notes</td>
+<td>only the model's</td>
+</tr>
+<tr>
+<td>Who has to approve it</td>
+<td>depends on what his approval covers</td>
+<td>the owner</td>
+<td>the owner, after your team has learned the helpdesk</td>
+</tr>
+<tr>
+<td>What it makes cheaper later</td>
+<td>his account</td>
+<td>every Zendesk customer you have or will have</td>
+<td>that one customer, until a second joins it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with what each job adds in approvals and delivery, because that decides when the money arrives. Gilgamesh's agent is already approved, but that approval covers only what it already does. Companies differ here. HOERBIGER's policy doesn't make IT approve an AI system it has already approved,<sup><a href="#user-content-fn-10" id="user-content-fnref-10" data-footnote-ref="" aria-describedby="footnote-label">10</a></sup> while other companies approve each agent separately. So ask Benedict whether the new queue changes the existing approval or needs a new review, and how long the last review took. If it needs a security review, plan for the wait. Half the large-company buyers in G2's 2026 survey named IT security review as their top delay after choosing a supplier.<sup><a href="#user-content-fn-11" id="user-content-fnref-11" data-footnote-ref="" aria-describedby="footnote-label">11</a></sup> Then list what carries over, the connection, the permissions and the tests, and plan the month around what the new queue adds.</p>
+<p>Then count the notes. Gilgamesh's queue reuses his own, and nobody else's. The next Zendesk customer reuses all of Persephone's, and from then on every Zendesk fault you find is worth twice as much, because it's traced once for two customers. The helpdesk you've never used reuses almost nothing, and costs you weeks learning a system before your notes for it start. <a href="/agent-market/faults-travel/"><em>Faults travel</em></a> works through what that learning costs, and when a higher fee covers it.</p>
+<p>If Gilgamesh's company would let the new queue run on its existing approval, take his job, because it pays most and his notes cover it. If it needs a new review, start the Zendesk customer while the review runs. Take the unfamiliar helpdesk only if it pays enough to cover the learning, or if you expect more customers on that helpdesk behind it.</p>
+</section>
+<section class="section-chapter"><h2 id="what-this-advice-rests-on">What this advice rests on</h2>
+<p>Nobody publishes the numbers that matter here. No agent company I found says how often a platform breaks its agent, how long finding the cause took at the first customer and the second, or how many engineer hours each account takes after launch. None publishes renewal or concession figures either. There is public evidence that a cause, once found, gets written down where the next customer can use it: Vic.ai's help centre lists a missing NetSuite permission as one reason a payment won't post.<sup><a href="#user-content-fn-12" id="user-content-fnref-12" data-footnote-ref="" aria-describedby="footnote-label">12</a></sup> But that shows the notes exist, not what they save. Every hour, fault count and dollar figure in this piece is a supposition, and your own log is the only place the real ones will come from.</p>
+</section>
+<section class="section-chapter"><h2 id="what-to-write-down-and-what-would-show-youre-wrong">What to write down, and what would show you're wrong</h2>
+<p>Keep one line for every breakage and correction, with these columns:</p>
+<ul>
+<li>the customer and its platform</li>
+<li>the date, and the platform or model update it followed, if any</li>
+<li>where the fault came from: the customer's own setup, the platform, or the model</li>
+<li>what changed and how you found it</li>
+<li>hours to find it, and hours to repair it</li>
+<li>which other customers it could hit, and the hours it took to find at each of them</li>
+<li>for a correction, the question it adds to the setup list and what the mistake would have cost</li>
+</ul>
+<p>Each quarter, total the saving platform by platform: for every note, the hours to find the cause at the first customer, less the hours at each customer after, times $120.</p>
+<p>If, after two quarters, your engineer takes nearly as long to find a cause at the second Zendesk customer as at the first, the notes aren't saving anything. The same is true if most of your faults turn out to come from each customer's own setup, or if Zendesk's notices already tell you the cause before your engineer finds it. In any of those cases, stop choosing customers by platform, and choose them by what they pay and what they'd need approved.</p>
+</section><section data-footnotes="" class="footnotes" id="notes"><h2 id="footnote-label" class="notes-title">Notes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>The cast is the one in <em>Price the upkeep</em>. Gilgamesh pays $432,750 a year. Six-shop Persephone pays $6,000 a month, $4,000 for the software and $2,000 for the upkeep. An engineer costs $250,000 a year, about $120 an hour. Her six hours a week, and the split into three fixing and three on rule changes, are suppositions. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-2">
+<p>The 20, 8 and 4 questions and the tenth customer are suppositions. <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-3">
+<p><a href="https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/">Slack, 29 May 2025</a>. The limit applied to newly installed apps, not to every app already running. <a href="#user-content-fnref-3" data-footnote-backref="" aria-label="Back to reference 3" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-4">
+<p>The Zendesk update, the eight faults, the six hours, the 20 minutes and the one-hour repair are suppositions. 8 × 6 hours = 48 hours, $5,760. 8 × 20 minutes = 2 hours 40 minutes, $320. The difference is $5,440 a year, about $453 a month. Six hours a week at $120 is $37,440 a year; less $5,440 is $32,000. <a href="#user-content-fnref-4" data-footnote-backref="" aria-label="Back to reference 4" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-5">
+<p><a href="https://slack.com/terms/api">Slack's API terms, effective 10 October 2025</a>. Persephone is on Zendesk, so check Zendesk's terms for her; Slack's are the example on record. <a href="#user-content-fnref-5" data-footnote-backref="" aria-label="Back to reference 5" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-6">
+<p>The 15 double claims a month are a supposition. The $12 vial is from the series cast. 15 × $12 = $180. <a href="#user-content-fnref-6" data-footnote-backref="" aria-label="Back to reference 6" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-7">
+<p>Gilgamesh's ten hours a week of your engineer's fixing are from <em>Price the upkeep</em>, about 43 hours a month. The split of each account's hours by cause, and the renewal dates, are suppositions. Persephone's 26 hours are her six hours a week. <a href="#user-content-fnref-7" data-footnote-backref="" aria-label="Back to reference 7" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-8">
+<p><a href="https://www.sec.gov/Archives/edgar/data/1373715/000119312525118914/d210236ds4a.htm">ServiceNow's registration statement, 13 May 2025</a>. It doesn't say how many customers left, or why. <a href="#user-content-fnref-8" data-footnote-backref="" aria-label="Back to reference 8" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-9">
+<p>Ten notes, each saving 6 hours less 20 minutes, 5 hours 40 minutes, at $120 an hour: about $680 each, $6,800 in all. With 20 customers on one platform, each note saves 19 × 5 hours 40 minutes, about 107.7 hours, or about $12,900. All suppositions. <a href="#user-content-fnref-9" data-footnote-backref="" aria-label="Back to reference 9" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-10">
+<p><a href="https://www.hoerbiger.com/_Resources/Persistent/1/a/8/0/1a80ff4066c2030ab6033d2e737f0e04aedf1141/HOERBIGER%20AI%20Policy.pdf">HOERBIGER's AI policy, August 2025</a>. It requires a manager's approval and then written approval from Corporate IT before a new AI system is bought or used. <a href="#user-content-fnref-10" data-footnote-backref="" aria-label="Back to reference 10" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-11">
+<p><a href="https://sell.g2.com/2026-buyer-behavior-report">G2's 2026 buyer behaviour report</a>. The 50% is for the enterprise buyers in G2's survey. <a href="#user-content-fnref-11" data-footnote-backref="" aria-label="Back to reference 11" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-12">
+<p><a href="https://help.vic.ai/en/articles/9261465-common-posting-errors-invoices-payments">Vic.ai's help centre</a>. The page has no exact date, and doesn't say how many customers hit the problem or how it was first found. <a href="#user-content-fnref-12" data-footnote-backref="" aria-label="Back to reference 12" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#the-rules-you-learn-at-one-customer-only-give-you-questions-for-the-next">The rules you learn at one customer only give you questions for the next</a></li>
+<li><a href="#a-fault-the-platform-causes-is-worked-out-once-for-every-customer-on-it">A fault the platform causes is worked out once for every customer on it</a></li>
+<li><a href="#write-a-note-for-every-breakage-and-every-correction-with-what-it-cost">Write a note for every breakage and every correction, with what it cost</a></li>
+<li><a href="#log-your-engineers-hours-each-month-beside-the-renewal-dates">Log your engineers' hours each month beside the renewal dates</a></li>
+<li><a href="#after-six-months-add-up-what-each-kind-of-note-has-saved">After six months, add up what each kind of note has saved</a></li>
+<li><a href="#before-you-send-your-engineer-to-the-next-job-count-which-notes-would-apply-there">Before you send your engineer to the next job, count which notes would apply there</a></li>
+<li><a href="#what-this-advice-rests-on">What this advice rests on</a></li>
+<li><a href="#what-to-write-down-and-what-would-show-youre-wrong">What to write down, and what would show you're wrong</a></li>
+<li><a href="#footnote-label">Notes</a></li></ul></nav></aside></main>
+<footer class="layout"><div class="end meta"><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a></div></footer>
+</body></html>
