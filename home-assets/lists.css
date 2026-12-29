@@ -1,0 +1,11 @@
+
+.entry-group+.entry-group{margin-top:clamp(3rem,5.5vw,4.5rem)}
+.group-title{margin-bottom:clamp(1.5rem,3vw,2.25rem);font-weight:800;font-stretch:90%;font-size:clamp(1.25rem,1.7vw,1.5rem);letter-spacing:-.018em}
+.entry>.label span{display:block}
+
+.entry .arrow{width:.96em;height:.6em;margin-inline-start:.3em}
+.entry .arrow path{stroke-width:3}
+.entry img{grid-column:-2;max-width:100%;height:auto}
+.back{margin-top:1.75rem;font-weight:760;font-stretch:90%;font-size:clamp(1.25rem,1.7vw,1.5rem);letter-spacing:-.018em}
+.back a{display:inline-flex;align-items:center;min-height:2.75rem}
+.back a:hover{text-decoration-thickness:.17em}
