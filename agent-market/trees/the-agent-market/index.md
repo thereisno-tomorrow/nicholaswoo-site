@@ -5,8 +5,6 @@
 
 AI agent startups look as if they are winning a race for the market, but the argument here is that there is no such race: the market is not won, customers are. Record holders are the companies whose software holds a customer's records, such as Salesforce, ServiceNow, Workday and Zendesk. On routine work, where errors are cheap and easy to fix, record holders have the edge once customers can switch on and approve the agent built into their subscription. Record holders keep receiving subscription fees whichever agent does the work and can also charge for usage where they meter it. On costly work, where a wrong answer costs real money, the forecast is that sellers can win customers one at a time when a promise to pay for mistakes saves buyers enough in checking to justify its price. The cited cases show no buyer dropping checks because a seller was insured.
 
-**The essay behind this answer.** [The agent market is not won](/agent-market/the-agent-market-is-not-won/) argues the whole of it, told through one agent company and its customer: “Agent startups look as if they are winning a race for the market, but there is no such race. The record holders take routine work and are paid whichever agent wins, and costly work goes, one customer at a time, to a seller that will pay for its own mistakes. The market is not won; customers are.”
-
 ## The figures
 
 | What | Figure | Whose figure | Source |

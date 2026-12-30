@@ -47,7 +47,6 @@ The essays in Algernon's enterprise adventure use an invented running case (Alge
 - [SaaSpocalypse](https://nicholaswoo.xyz/agent-market/saaspocalypse/): Will software vendors' built-in AI agents squeeze out small AI agent companies? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/saaspocalypse/
 - [The king stay the king](https://nicholaswoo.xyz/agent-market/the-king-stay-the-king/): Will AI agents hurt the software companies that hold business records? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/the-king-stay-the-king/
 - [Heavyweights](https://nicholaswoo.xyz/agent-market/heavyweights/): What keeps customers with an AI agent company that works inside Salesforce or Zendesk? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/heavyweights/
-- [The agent market is not won](https://nicholaswoo.xyz/agent-market/the-agent-market-is-not-won/): Are AI agent startups winning the market from Salesforce, ServiceNow and Workday? The answer page with its sources: https://nicholaswoo.xyz/agent-market/trees/the-agent-market/
 
 ## Data
 
