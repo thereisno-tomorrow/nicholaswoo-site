@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Claims help: a guide to the reasoning behind the city · Nicholas Woo</title><meta name="description" content="December 2026. For people who build systems where models analyse and argue. The pictures are from the City of Agentic Enterprise. Numbers are from the benchmark of 13 December and its checks, judged by GPT models."><meta property="og:title" content="Claims help: a guide to the reasoning behind the city"><meta property="og:description" content="December 2026. For people who build systems where models analyse and argue. The pictures are from the City of Agentic Enterprise. Numbers are from the benchmark of 13 December and its checks, judged by GPT models."><link rel="icon" href="data:,"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Good reasoning only has to be done once · Nicholas Woo</title><meta name="description" content="I gave an AI writer ten questions about the market for AI agents, and had it answer them with and without a set of claims that a rival model had already attacked. With the claims, its answers won 8 of the 10 questions and lost none. When a rival model then attacked the answers themselves, 1 in 20 was defeated, against 8 in 20 without the claims."><meta property="og:title" content="Good reasoning only has to be done once"><meta property="og:description" content="I gave an AI writer ten questions about the market for AI agents, and had it answer them with and without a set of claims that a rival model had already attacked. With the claims, its answers won 8 of the 10 questions and lost none. When a rival model then attacked the answers themselves, 1 in 20 was defeated, against 8 in 20 without the claims."><link rel="icon" href="data:,"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
 <link rel="canonical" href="https://nicholaswoo.xyz/strategic-synthesis/claims-help/"><meta property="og:type" content="website"><meta property="og:url" content="https://nicholaswoo.xyz/strategic-synthesis/claims-help/"><meta property="og:image" content="https://nicholaswoo.xyz/strategic-synthesis/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ink drawing of a tiger above a rocky shoreline, with Singapore&#x27;s skyline behind."><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home-assets/site.css">
 <link rel="stylesheet" href="/home-assets/pages.css">
@@ -18,25 +18,21 @@
 </button></nav>
 </header>
 <div class="subbar"><nav aria-label="Section"><a href="/strategic-synthesis/">System</a><a href="/agent-market/">The Agent Market</a></nav></div>
-<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Claims help: a guide to the reasoning behind the city</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#the-test">The test</a></li>
-<li><a href="#what-a-claim-is">What a claim is</a></li>
-<li><a href="#reading-the-city">Reading the city</a></li>
-<li><a href="#why-the-claims-helped">Why the claims helped</a></li>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Good reasoning only has to be done once</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#the-test-gave-both-sides-the-same-evidence">The test gave both sides the same evidence</a></li>
+<li><a href="#the-list-of-techniques-added-nothing-i-could-measure">The list of techniques added nothing I could measure</a></li>
+<li><a href="#what-a-claim-looks-like-after-an-attack">What a claim looks like after an attack</a></li>
+<li><a href="#why-i-think-the-claims-helped">Why I think the claims helped</a></li>
 <li><a href="#what-the-claims-didnt-fix">What the claims didn't fix</a></li>
-<li><a href="#if-you-build-something-like-this">If you build something like this</a></li></ol></details>
-<p><em>December 2026. For people who build systems where models analyse and argue. The pictures are from <a href="/strategic-synthesis/city/">the City of Agentic Enterprise</a>. Numbers are from the benchmark of 13 December and its checks, judged by GPT models.</em></p>
-<p>I built a system in which AI models argue about one market from about 6,800 checked facts, and models from another family attack those arguments. Over a few weeks it produced about 400 claims. Each claim is one conclusion, argued from named facts and attacked by a model from the other family.</p>
-<p>In December I tested whether those claims are worth keeping. One writer answered ten questions about the market twice: once from the facts alone, once from the facts plus the claims. Both versions got the same list of reasoning techniques. With the claims, the answers won 8 of the 10 questions and lost none. Under attack, 1 answer in 20 was defeated, against 8 in 20 written from the facts alone.</p>
-<p>The city is a picture of that kept reasoning. This guide reads the city part by part, then looks at what the claims did and didn't do.</p>
+<li><a href="#how-far-id-trust-this">How far I'd trust this</a></li>
+<li><a href="#what-id-carry-to-another-system">What I'd carry to another system</a></li></ol></details>
+<p>I gave an AI writer ten questions about the market for AI agents, and had it answer them with and without a set of claims that a rival model had already attacked. With the claims, its answers won 8 of the 10 questions and lost none. When a rival model then attacked the answers themselves, 1 in 20 was defeated, against 8 in 20 without the claims.</p>
+<p>The claims come from a system I built, where AI models argue about that market from about 6,800 checked facts. Each claim is one conclusion, argued from named facts, attacked by a model from a different family, and kept with whatever it had to give up. There are about 400 of them. I wanted to know if they were worth keeping, or if a good model would do just as well starting from the facts.</p>
 
-<section class="section-chapter"><h2 id="the-test">The test</h2>
-<p>The writer was Claude Opus, working sealed: one message, no tools, an empty folder. Each answer was about 1,200 words. Ten questions, two runs each, so 20 answers in each arm.</p>
-<ul>
-<li><strong>Facts only:</strong> the facts relevant to the question, and the full list of reasoning techniques. The list covers incentives, constraints, walk-away power, who really pays, following the money, a contrasting case, costly acts over words, absence and change, borrowed patterns and expected responses, plus the ways such reasoning goes wrong.</li>
-<li><strong>Facts and claims:</strong> the same, plus the 30 claims most relevant to the question.</li>
-</ul>
-<p>Two GPT models judged each pair blind, in both orders, on four questions: is it new, is it supported, is it useful, and which would you act on. A script checked that no answer cited a claim id, so the judges couldn't tell which answer had the claims. The rule for a result was written down and committed before the run.</p>
-<p>Then a third GPT model checked all 40 answers, blind to the arm. It read every cited fact against the sentence that used it, and then attacked each answer with 50 facts from the pool that the answer hadn't cited. Only a flaw that breaks the answer counts as a defeat.</p>
+<section class="section-chapter"><h2 id="the-test-gave-both-sides-the-same-evidence">The test gave both sides the same evidence</h2>
+<p>The writer was Claude Opus, with no tools and nothing to work from except one message. It answered each question twice from the facts alone and twice from the facts plus claims, which makes 20 answers on each side, at about 1,200 words each.</p>
+<p>Both sides got the same facts for each question, including every fact the claims rested on. Both got the same written list of reasoning techniques: look at incentives, follow the money, find a contrasting case, and so on. The only difference was that one side also got the 30 claims closest to the question.</p>
+<p>Two GPT models compared the answers in pairs, in both orders, without being told which side was which. Any claim labels were stripped out first. I also asked them to guess which answer had been given claims. Half the time they couldn't tell, and the rest were close to a coin toss. A question went to whichever side won most of its eight verdicts on which answer a reader would rather act on. I'd set the bar before the run: 8 wins would mean the claims help, and 6 or 7 would only mean they lean that way. They got exactly 8.</p>
+<p>Then one of those GPT models went through all 40 answers again, still blind. It checked every citation, and attacked each answer with 50 facts that the writer hadn't cited. "Defeated" means it found a hole big enough to make the answer false or send the reader to the wrong decision. "Narrowed" means the answer survived, but had to claim less.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>
@@ -47,80 +43,85 @@
 </thead>
 <tbody>
 <tr>
-<td>Questions won, of 10</td>
-<td>0 (2 tied)</td>
+<td>Questions won, of 10 (2 tied)</td>
+<td>0</td>
 <td>8</td>
 </tr>
 <tr>
-<td>Answers defeated under attack, of 20</td>
+<td>Answers defeated, of 20</td>
 <td>8</td>
 <td>1</td>
 </tr>
 <tr>
-<td>Answers narrowed under attack</td>
+<td>Answers narrowed, of 20</td>
 <td>12</td>
 <td>19</td>
 </tr>
 <tr>
-<td>Answers that stood untouched</td>
+<td>Answers left untouched, of 20</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
-<td>Citations only partly carried, or not at all</td>
+<td>Citations that didn't fully support their sentence</td>
 <td>46%</td>
 <td>44%</td>
 </tr>
 </tbody>
 </table></div>
-<p>The techniques on their own did nothing for a writer with facts alone. In the first version of the test, the facts-only writer got one line on reasoning. Set against those answers, the facts-only answers with the full list won 4 questions, lost 4 and tied 2.</p>
+<p>Every answer had to give something up, with claims or without. The difference is how often the whole thing came down.</p>
 </section>
-<section class="section-chapter"><h2 id="what-a-claim-is">What a claim is</h2>
-<p>A claim is reasoning that has been done once, attacked by the other model family and kept in a form the next writer can use. Here is one, as the system stores it.</p>
-<p><strong>What the writer first said:</strong> "Two deals paid billions with accounts named: ServiceNow named its overlap with Moveworks' deployments, and Salesforce bought Fin together with the helpdesk holding its customers' cases."</p>
-<p><strong>What the attacker brought:</strong> a fact the writer hadn't cited. Salesforce agreed about $2.7bn in cash for Cresta in November 2026 with no customers named. So "only two" holds for deals that named their customers, and fails for billion-dollar prices in general.</p>
-<p><strong>What the claim says now:</strong> "Only two checked billion-dollar acquisitions disclosed customer counts or overlap. ServiceNow reported about $2.4bn in Moveworks consideration and said most deployments used ServiceNow. Salesforce agreed to about $3.6bn for Fin, including Intercom's helpdesk, which held an unknown share of Fin customers' cases."</p>
-<p>The record keeps all of it: the four facts the claim rests on, the objection, the ruling (narrowed), why each figure was chosen, and which argument trees use it. A writer handed this claim starts from the narrowed version. It doesn't have to find Cresta itself, and it can't repeat the first overreach without contradicting what it was given.</p>
+<section class="section-chapter"><h2 id="the-list-of-techniques-added-nothing-i-could-measure">The list of techniques added nothing I could measure</h2>
+<p>This was the second round. In the first, the writer with claims won 6 questions, lost 3 and tied 1. But those claims had been argued using the full list of techniques, and the facts-only writer had only been given a line on how to reason. Maybe the list was doing the work, and the claims were just a roundabout way of delivering it.</p>
+<p>That's why every writer got the list in the second round. I also compared the facts-only answers from both rounds, with the list and without it. The list won 4 questions, lost 4 and tied 2.</p>
+<p>If the list had been enough, I could have thrown the claims away and kept one page of instructions.</p>
 </section>
-<section class="section-chapter"><h2 id="reading-the-city">Reading the city</h2>
-<p>Each part of the city is one part of that record.</p>
-<p><strong>The glass floor is the facts.</strong> A fact is what one named source said, with where and when. If Salesforce says most of its large customers run agents, the fact is that Salesforce said it. Runes gather in the glass where there are many facts on a subject; clear glass means few or none. Runes with no buildings on them are evidence nobody has argued from yet.</p>
-<p><strong>Each building is a claim.</strong> Claims about the same company and the same question stand together as one block. A claim's height is how much reasoning it rests on. Tall doesn't mean important: many of the claims that hold up the most are low. The Moveworks and Fin claim above is on the lowest tier, and six claims build straight on it.</p>
-<p><strong>The trees are the argument trees.</strong> Each tree is one longer argument, built from claims. It has one lantern in its crown for each claim it uses. Tap a tree and its roots light up along the ground, first to the claims it stands on directly, then from each claim to whatever that claim rests on. That is the part a reader of finished text never sees: which conclusions hold up which.</p>
-<p><strong>The flying craft are ideas.</strong> These are ideas about the market, in eight groups. Their light strips mark how firm each idea is: steady if it is shown in the facts, slowly fading if it is reasoned, blinking if it is a bet. A writer who knows which kind of footing it is standing on can say so. Grey drones parked off the edge are ideas with no claim linked yet.</p>
-<p><strong>The constellations are the essays.</strong> They hang apart from the city, each drawn as a picture of its point. Tap one and threads fall to the claims it uses. They hang apart because the order that proves a point is not the order that helps someone understand it. Each essay was planned and written apart from the trees, then checked again. When the essays' notes were traced back to the facts, 86% fully carried their sentence, 12% carried it only in part, and none were wrong.</p>
+<section class="section-chapter"><h2 id="what-a-claim-looks-like-after-an-attack">What a claim looks like after an attack</h2>
+<p>Here's one about what buyers paid for AI agent companies. The writer first said:</p>
+<blockquote>
+<p>Two deals paid billions with accounts named: ServiceNow named its overlap with Moveworks' deployments, and Salesforce bought Fin together with the helpdesk holding its customers' cases.</p>
+</blockquote>
+<p>The attacker brought a fact that the writer hadn't cited. In November 2026, Salesforce agreed to pay about $2.7bn in cash for Cresta, with no customers named. So naming customers isn't something that every billion-dollar deal does, and the claim had to say exactly which deals it covers. It now reads:</p>
+<blockquote>
+<p>Only two checked billion-dollar acquisitions disclosed customer counts or overlap. ServiceNow reported about $2.4bn in Moveworks consideration and said most deployments used ServiceNow. Salesforce agreed to about $3.6bn for Fin, including Intercom's helpdesk, which held an unknown share of Fin customers' cases.</p>
+</blockquote>
+<p>It's less exciting, and a lot safer to build on. The system keeps the facts underneath it, the objection and the ruling along with the new wording. The next writer starts from the version that has already met Cresta, and doesn't have to find that deal for itself.</p>
 </section>
-<section class="section-chapter"><h2 id="why-the-claims-helped">Why the claims helped</h2>
-<p>The attack shows where the facts-only answers broke. They broke where they leapt from a fact to a rule. One answer saw that some vendors meter agent actions, and concluded that identity, registration and billing are the same thing. The attacker answered with facts the writer hadn't used.</p>
-<p>A writer with claims makes fewer of those leaps, because many of them have already been made and attacked. The claim it is handed has already met its counter-example and given ground. That is my reading of the result, and the test doesn't isolate it. It shows that answers with claims broke far less often. It doesn't show which part of the claim did the work.</p>
-<p>My guess is that the techniques didn't help because they describe how to reason, and Opus already reasons that way in a single pass. In this system the techniques earn their place inside the attack, where the attacker tests each step against them. Written into a prompt for one sitting, they added nothing measurable.</p>
+<section class="section-chapter"><h2 id="why-i-think-the-claims-helped">Why I think the claims helped</h2>
+<p>Several of the defeated answers broke at a leap, where the writer went from a few facts to a rule that they don't support.</p>
+<p>One answer saw software companies registering outside agents and charging for what they do. It treated an agent's registration, its identity and the unit it's billed by as the same thing, and used that to predict what an identity would cost. The attacker pointed to Microsoft, which uses an agent's identity to keep track of who did what, for audit.</p>
+<p>A writer with claims has fewer of those leaps left to make, because many have already been made, attacked and cut back. That's my reading, and the test doesn't prove it. It shows that answers with claims were defeated far less often. It can't tell me whether that came from the attack, the narrower wording, or just having more reasoning to start from.</p>
+<p>As for the techniques, my guess is that Opus already reasons that way when you ask it a hard question. Telling it to follow the money doesn't tell it where the money went.</p>
 </section>
 <section class="section-chapter"><h2 id="what-the-claims-didnt-fix">What the claims didn't fix</h2>
-<p><strong>Citations.</strong> In both arms, nearly half the citations asked more of a fact than it gives. The common case is an advertised price used as if it were a price paid. Fully wrong citations were rare, about 1%. Handing the writer checked claims made no difference to how faithfully it used the facts. That needs its own check, on every answer.</p>
-<p><strong>Joining.</strong> One arm of the first test also got a written method for joining claims: combine two to four, and check each join by removing one input to see if the conclusion changes. Against claims without the method, it won 4 questions, lost 4 and tied 2. Joining was the idea I started with, and a method written into a brief didn't carry it.</p>
-<p><strong>Newness.</strong> In the first test, the facts-only answers were judged newer on 8 of 10 questions. Claims make answers sounder, and they may also narrow what the writer looks for. I don't know yet why.</p>
-<p><strong>The limits of the test itself.</strong></p>
+<p><strong>Citations.</strong> On both sides, nearly half the citations asked more of a fact than it gives, such as treating an advertised price as a price somebody paid. About 1% were flatly wrong. Before the check, I'd decided to call the answers sounder only if citations and defeats both improved clearly. Only the defeats did.</p>
+<p><strong>Joining.</strong> In the first round, I also gave one writer the claims plus a written method for combining them: put two to four together, then remove one and see if the conclusion changes. Against the writer with the same claims and no method, it won 4, lost 4 and tied 2. Joining ideas is the part I care about most, and instructions didn't get me there.</p>
+<p><strong>Newness.</strong> In the first round, the judges found the facts-only answers newer on 8 of the 10 questions. In the second, the claims side was newer on 5, the facts side on 4, and one was even. I can't say that claims make a writer more original, and they may pull it towards what's already been thought.</p>
+</section>
+<section class="section-chapter"><h2 id="how-far-id-trust-this">How far I'd trust this</h2>
 <ul>
-<li>The judges and the attacker were GPT models. No one who works in this market has read the answers.</li>
-<li>The claims had weeks of attack and repair behind them. The facts-only writer had one sitting. The test shows that kept claims help a writer. It doesn't show that the whole process beats one strong pass given the same checks. That comparison hasn't been run.</li>
-<li>Ten questions, two runs each, from one market.</li>
+<li><strong>Models did all the judging.</strong> The judges and the attacker were GPT models, and one of them did both jobs. Nobody who works in this market has read the answers.</li>
+<li><strong>The attack was on familiar ground.</strong> It drew on the same collection of facts that the claims had been argued from and checked against. Some of the advantage may come from that.</li>
+<li><strong>The claims had a head start.</strong> They'd already been attacked and repaired, while the facts-only answers were a single pass. I haven't compared them with one strong pass that gets the same attack and repair. So the claims help a writer who has them, but I can't say that building them beats spending the same effort on the answer.</li>
+<li><strong>It's a small test.</strong> Ten questions, two answers a side, one market.</li>
 </ul>
 </section>
-<section class="section-chapter"><h2 id="if-you-build-something-like-this">If you build something like this</h2>
-<p>What I would carry to another system, on this evidence:</p>
-<ul>
-<li><strong>Keep the intermediate claims as records.</strong> Each one with the facts it rests on, what was said against it, what it gave up, and what rests on it. The answer text alone loses all of that.</li>
-<li><strong>Have a different model family attack each claim, with facts the writer didn't choose.</strong> The Cresta fact came from facts the writer hadn't cited.</li>
-<li><strong>Hand the next writer the claims along with the sources.</strong> In this test, that is what made answers harder to break.</li>
-<li><strong>Check citations separately.</strong> Claims didn't improve them, and nearly half needed it.</li>
-<li><strong>Don't expect a method in the prompt to do what the claims do.</strong> Both the techniques and the joining method added nothing when written into a brief.</li>
-</ul>
-<p>The argument trees, with their attacked points marked, and the facts are on the site to check this against.</p>
-</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#the-test">The test</a></li>
-<li><a href="#what-a-claim-is">What a claim is</a></li>
-<li><a href="#reading-the-city">Reading the city</a></li>
-<li><a href="#why-the-claims-helped">Why the claims helped</a></li>
+<section class="section-chapter"><h2 id="what-id-carry-to-another-system">What I'd carry to another system</h2>
+<ol>
+<li><strong>Save the reasoning, not just the answer.</strong> Keep each conclusion with its facts, the best objection to it, and what it gave up. Finished text loses all of that.</li>
+<li><strong>Have a different model family attack it, using facts the writer didn't pick.</strong> Cresta was never going to come up in a review of the writer's own sources. My test didn't isolate the attack, so this one rests on examples like that.</li>
+<li><strong>Give the next writer the surviving claims and the facts.</strong> That's the setup that won here.</li>
+<li><strong>Check citations as a separate job.</strong> Better reasoning didn't bring better sourcing with it.</li>
+<li><strong>Test your instructions before you trust them.</strong> I had two sets that read well, one for reasoning and one for joining, and neither moved the score.</li>
+</ol>
+<p>And run the comparison I haven't: your stored claims against one strong pass with the same checks. If the strong pass wins, you can save yourself the library.</p>
+<p>You can look through <a href="/agent-market/trees/">the argument trees</a> built from these claims, with the points that were attacked marked, and <a href="/open-data/">the facts</a> underneath them.</p>
+</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#the-test-gave-both-sides-the-same-evidence">The test gave both sides the same evidence</a></li>
+<li><a href="#the-list-of-techniques-added-nothing-i-could-measure">The list of techniques added nothing I could measure</a></li>
+<li><a href="#what-a-claim-looks-like-after-an-attack">What a claim looks like after an attack</a></li>
+<li><a href="#why-i-think-the-claims-helped">Why I think the claims helped</a></li>
 <li><a href="#what-the-claims-didnt-fix">What the claims didn't fix</a></li>
-<li><a href="#if-you-build-something-like-this">If you build something like this</a></li></ul></nav></aside></main>
+<li><a href="#how-far-id-trust-this">How far I'd trust this</a></li>
+<li><a href="#what-id-carry-to-another-system">What I'd carry to another system</a></li></ul></nav></aside></main>
 <footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>
 </body></html>

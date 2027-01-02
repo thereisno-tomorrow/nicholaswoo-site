@@ -16,7 +16,7 @@
 .say{font-weight:760;font-stretch:90%;font-size:clamp(1.6rem,2.6vw,2.25rem);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
 .say+p{margin-top:.9rem;max-width:30em;font-size:clamp(1.0625rem,1.35vw,1.1875rem)}
 .build.is-live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--gap)}
-.is-live .board{display:flex;flex-direction:column;justify-content:center;order:2;position:sticky;--tall:min(100svh - var(--bar),50rem);top:calc(var(--bar) + (100svh - var(--bar) - var(--tall))/2);height:var(--tall);align-self:start}
+.is-live .board{display:flex;flex-direction:column;justify-content:center;order:2;min-width:0;position:sticky;--tall:min(100svh - var(--head),48rem);top:calc(var(--head) + (100svh - var(--head) - var(--tall))/2);height:var(--tall);align-self:start;padding-block:1.25rem .5rem}
 .stage{position:relative;width:100%;height:min(100%,42rem);min-height:0;flex:0 1 auto}
 .board canvas{display:block;width:100%;height:100%}
 .one-claim{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.5rem;opacity:0;visibility:hidden}
@@ -73,8 +73,36 @@
 .steps li p.point{margin-top:2rem!important;font-weight:740;font-stretch:92%;font-size:clamp(1.3125rem,2vw,1.625rem);line-height:1.15;letter-spacing:-.018em}
 .steps li p.point+p{margin-top:.6rem!important}
 .is-live .steps{margin:0;max-width:none}
-.is-live .steps li{min-height:min(74svh,44rem);display:flex;flex-direction:column;justify-content:center;margin:0}
-.is-live .steps li:is(:first-child,:last-child){min-height:min(100svh - var(--bar),50rem)}
+.is-live .steps li{margin:0}
+
+@media (min-width:44.01rem){
+  .is-live .steps li{padding:0 0 var(--after,0);min-height:calc(var(--need,20rem) + 36svh + var(--after,0px))}
+  .is-live .steps li:first-child{padding-top:var(--start,0)}
+  .is-live .words{position:sticky;top:var(--at);transition:opacity .25s}
+  .is-live .words:not(.is-now):not(:has(a:focus-visible)){opacity:.14}
+}
+
+@media (min-width:44.01rem){.one-claim{justify-content:flex-start;padding-top:1.5rem}}
+@media (prefers-reduced-motion:reduce){.words{transition:none!important}}
+
+@media (min-width:44.01rem) and (max-height:49.9rem),(min-width:44.01rem) and (max-width:70rem) and (max-height:54rem){
+  .ground i{height:1.625rem}
+  .wall .small p{min-height:6.25rem;padding:.6rem .75rem;font-size:.9375rem}
+  .mortar span{min-height:2.75rem;padding-block:.3rem}
+  .wall .bigger p,.wall .top p{min-height:5rem;padding-block:.6rem}
+  .wall .bigger p{font-size:1.125rem}
+  .wall .top p{font-size:1.25rem}
+  .one-claim{gap:.9rem;padding-top:.25rem}
+  .one-claim .block{padding:1rem 1.25rem;font-size:1.1875rem}
+  .one-claim ul{gap:.5rem 1.25rem}
+  .one-claim li{font-size:.9375rem;line-height:1.28}
+  .one-claim .against{padding-top:.8rem}
+  .culprit{padding-top:0;gap:.35rem}
+  .culprit .block{padding:.7rem 1rem;font-size:1.125rem}
+  .culprit .objection{padding:.4rem .75rem;font-size:1rem}
+  .judge p{min-height:3.25rem;padding-block:.4rem}
+  .judge p.verdict{min-height:7rem}
+}
 .tallies{display:grid;grid-template-columns:var(--halves);column-gap:var(--gap);row-gap:3rem;text-align:left;margin-top:1.5rem}
 .tally{display:flex;flex-direction:column}
 .results>.label,.results>.say{text-align:center}
@@ -99,7 +127,7 @@
 @media (max-width:56rem){.tallies{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:44rem){
   .build.is-live{display:block}
-  .is-live .board{top:var(--bar);height:56svh;z-index:2;background:var(--paper);padding-block:.5rem .75rem;border-bottom:.125rem solid var(--ink)}
+  .is-live .board{top:var(--head);height:50svh;z-index:2;background:var(--paper) var(--grain);padding-block:.5rem .6rem;border-bottom:.125rem solid var(--ink)}
   .board figcaption{margin-top:.5rem}
   .wall,.course{gap:.25rem}
   .course{grid-template-columns:repeat(3,1fr)}
@@ -132,9 +160,11 @@
   .one-claim.is-attacked .under{display:none}
   .one-claim.is-attacked .against{display:grid}
   .board .note{margin-top:.25rem;font-size:.9375rem;line-height:1.3}
-  .is-live .steps li,.is-live .steps li:is(:first-child,:last-child){min-height:58svh;padding-block:2rem}
+  .is-live .steps li{min-height:62svh;padding-block:2rem;display:flex;flex-direction:column;justify-content:center}
 }
 @media (max-width:704px) and (max-height:760px){
+  .is-live .board{height:52svh}
+  .board .note{display:none}
   .course.ground{display:none}
   .wall .small p,.wall .bigger p,.wall .top p{min-height:0}
   .wall .top p{font-size:1rem}
@@ -152,15 +182,60 @@
   .one-claim .against{padding-top:.5rem}
 }
 
-.synthesis .synth{--paper:var(--field);--mortar:#dedede;color:var(--ink);margin-top:0;border-top:0;padding-top:clamp(1.5rem,2.6vw,2.25rem)}
+.synthesis .synth{--paper:var(--field);--mortar:#dedede;color:var(--ink);margin-top:0;border-top:0;padding-top:0}
 :root[data-theme="dark"]{--flaw:#ff6254}
 :root[data-theme="dark"] .synthesis .synth{--mortar:#333}
 .synthesis .synth .lede{max-width:42rem;margin-top:0;font-size:clamp(1.1875rem,1.6vw,1.4375rem);line-height:1.4;text-wrap:pretty}
 .synthesis .synth .lede+.lede{margin-top:1em}
+
+.synthesis{--dim:#6b6b6b;--grain:url("/agent-market/front/assets/paper-grain.svg");--rail:5.75rem;--clear:1.5rem;--head:calc(var(--bar) + var(--rail))}
+:root[data-theme="dark"] .synthesis{--dim:#a3a3a3;--grain:none}
+.synthesis main{overflow-x:clip}   
+.synthesis .article .label{font-size:clamp(1.125rem,1.5vw,1.25rem);font-stretch:88%;line-height:1.25}
 .synthesis .article-head .label{margin:0 0 1rem}
+.synthesis .plain-grid .article-head{padding-block:clamp(1.25rem,2.4vw,2.5rem) 1.5rem;border-block-end:0}
+.synthesis .article-head .dek{max-width:44em;margin:1rem 0 0;font-family:var(--sans);font-size:clamp(1.25rem,1.75vw,1.5rem);line-height:1.36;letter-spacing:-.008em;text-wrap:balance}
+.synthesis .synth .intro-text{border-top:.1875rem solid var(--ink);border-bottom:.375rem solid var(--ink);padding-block:1.5rem clamp(2rem,4vw,3.25rem);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--gap);align-items:center}
+
+.synthesis .synth :is(.lede,.steps p:not(.label,.say,.point),.setup,.fine p){text-align:justify;text-wrap:wrap;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.synthesis .synth .setup{text-align-last:center}
+
+.open-pic{margin:0;justify-self:end;width:100%;max-width:27rem}
+.open-pic svg{display:block;width:100%;height:auto}
+.open-pic figcaption{margin-top:.75rem;font-size:1rem;line-height:1.35}
+.open-pic .t{font:700 17px var(--sans);font-stretch:88%;fill:var(--ink);text-anchor:middle}
+.open-pic .t.l{text-anchor:start}.open-pic .t.w{fill:var(--paper)}.open-pic .t.r{fill:var(--flaw)}
+.open-pic :is(.k,.tipk){fill:var(--ink)}.open-pic .tip{fill:var(--flaw)}
+.open-pic .ol{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 6}
+.open-pic .ln{fill:none;stroke:var(--ink);stroke-width:3}.open-pic .gap{stroke-dasharray:8 6}
+.open-pic .box{fill:var(--paper);stroke:var(--flaw);stroke-width:3}
+.open-pic :is(.hit,.strike){fill:none;stroke:var(--flaw);stroke-width:3}
+.open-pic.play .held{animation:pic-doubt 7s linear both}
+.open-pic.play .against{animation:pic-objects 7s linear both}
+.open-pic.play .reply{animation:pic-replies 7s linear both}
+.open-pic.play .strike{stroke-dasharray:140;animation:pic-strikes 7s linear both}
+@keyframes pic-objects{0%,12%{opacity:0}18%,100%{opacity:1}}
+@keyframes pic-doubt{0%,20%{opacity:1}26%,62%{opacity:.25}68%,100%{opacity:1}}
+@keyframes pic-replies{0%,42%{opacity:0}48%,100%{opacity:1}}
+@keyframes pic-strikes{0%,54%{stroke-dashoffset:140}62%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.open-pic *{animation:none!important}}
+@media (max-width:56rem){.synthesis .synth .intro-text{grid-template-columns:minmax(0,1fr);row-gap:2rem}.open-pic{justify-self:start;max-width:24rem}}
+.pin{display:none;position:sticky;top:var(--bar);z-index:5;height:var(--rail);margin:0 calc(-1*var(--gutter));clip-path:inset(0 -100vmax calc(-1*var(--clear)))}
+
+.pin::before{content:"";position:absolute;inset:0 -100vmax calc(-1*var(--clear));z-index:-1;pointer-events:none;background:var(--paper) var(--grain);-webkit-mask:linear-gradient(#000 calc(100% - var(--clear)/2),transparent);mask:linear-gradient(#000 calc(100% - var(--clear)/2),transparent)}
+.has-rail>.pin{display:block}
+.synthesis .now{margin:.85rem 0 0;text-align:center;white-space:nowrap}
+.is-live .steps .label,.has-rail .results>.label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.synthesis .chapters{display:flex;justify-content:center;align-items:center;gap:1.5rem;height:3rem;margin:0;padding:0;border:0;font:700 1.0625rem/1.2 var(--sans);font-stretch:84%;color:var(--dim)}
+.synthesis .chapters a{display:block;position:relative;min-width:0;min-height:0;margin:0;padding:.3rem 0 .25rem;border-bottom:.1875rem solid transparent;color:inherit;text-decoration:none;white-space:nowrap}
+.chapters a::after{content:"";position:absolute;inset:-.5rem -.4rem}
+.synthesis .chapters a:hover{color:var(--ink);border-color:var(--mortar)}
+.synthesis .chapters a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.synthesis .chapters a.on{color:var(--ink);border-color:var(--ink)}
+.say:focus{outline:none}
 .synthesis .synth :is(h2,p){overflow-wrap:normal}
-.synthesis .synth .build{margin-top:clamp(1rem,2vw,2rem)}
-.synthesis .synth .results h2{scroll-margin-top:calc(var(--bar) + 3rem)}
+.synthesis .synth .build{margin-top:0}
+.synthesis .synth .results h2{scroll-margin-top:calc(var(--head) + 2.5rem)}
 .synthesis .synth .fine{display:grid;grid-template-columns:var(--halves);gap:1em var(--gap);align-items:start;margin-top:clamp(2rem,3.5vw,3rem);text-align:left}
 .synthesis .synth .fine p{max-width:32em}
 .synthesis .synth .fine p+p{margin-top:1em}
@@ -171,3 +246,12 @@
 .more a{display:flex;min-height:2.75rem;padding:0;white-space:normal;font:500 1.0625rem/1.3 var(--sans);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em}
 .more a:hover{text-decoration-thickness:.15em}
 @media (max-width:56rem){.synthesis .synth .fine,.more{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:44rem){
+  .synthesis{--rail:4.4rem;--clear:.75rem}
+  .synthesis .chapters{font-size:.9375rem;gap:clamp(.35rem,2.2vw,.9rem);height:2.4rem}
+  .synthesis .now{margin:.4rem 0 0;font-size:1rem}
+  
+  .synthesis .wordmark{white-space:nowrap;width:auto}
+}
+@media (max-width:24rem){.synthesis .masthead nav a{padding-inline:.15rem}.synthesis .masthead .theme-toggle{inline-size:1.875rem}}
+@media (max-width:22.25rem){.synthesis .wordmark{white-space:normal;width:min-content}.synthesis .chapters{font-size:.8125rem}}

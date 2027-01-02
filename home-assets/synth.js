@@ -6,7 +6,11 @@ const HIT = new Set([2, 9, 13, 20, 23, 28, 35, 38, 45]);   // nine arguments: wh
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, clamp = t => Math.max(0, Math.min(1, t));
 
-root.classList.add('is-live');
+root.classList.add('is-live'); root.parentElement.classList.add('has-rail');
+const words = steps.map(s => { const d = document.createElement('div'); d.className = 'words'; d.append(...s.childNodes); s.append(d); return d; });
+const tags = steps.map(s => s.querySelector('.label').textContent), now = document.getElementById('now'), chapters = [...document.querySelectorAll('.chapters a')];
+const board = root.querySelector('.board'), stage = root.querySelector('.stage'), results = document.getElementById('does-it-work'), resultsTag = results.parentElement.querySelector('.label').textContent;
+const isPhone = () => innerWidth <= 704;
 const COUNTS = [[16, 149, 223, 77, 34, 940, 128, 54], [39, 290, 58, 10, 148, 40, 82, 31], [29, 370, 105, 18, 290, 75, 202, 78], [15, 314, 44, 24, 112, 42, 269, 32], [13, 118, 33, 8, 192, 31, 50, 24], [16, 96, 87, 16, 12, 33, 44, 34], [5, 7, 0, 9, 4, 8, 122, 34], [9, 30, 67, 5, 15, 19, 27, 51], [79, 173, 167, 136, 21, 78, 335, 52], [81, 25, 33, 14, 3, 34, 3, 23]];
 const WHO = ['Companies|buying agents', 'Agent|companies', 'Owners of the|record systems', 'AI labs,|big clouds', 'Tools and|security', 'Service|firms', 'Regulators,|standards', 'Investors,|analysts', 'Earlier|markets', 'Market as|a whole'];
 const SHORT = ['Buyers', 'Agent firms', 'Record systems', 'AI labs, clouds', 'Tools, security', 'Service firms', 'Regulators', 'Investors', 'Past markets', 'Whole market'];   // one line each, where the rows are too low for two
@@ -28,19 +32,49 @@ function size() {
   grid = { cols, pitch, b: pitch * .66, x: (W - pitch * cols) / 2, y: (H - pitch * rows) / 2 };
   const small = W < 460, font = small ? 11 : 13, left = small ? 78 : 108, turned = small || (W - left) / WHAT.length < 66, top = small ? 72 : turned ? 84 : 56;   // turned: the headings run upwards
   table = { small, font, left, top, turned, cw: (W - left) / WHAT.length, ch: (H - top) / WHO.length };
-  const room = H * (small ? .66 : .68), ac = W / room > 1.05 ? 8 : 6, ar = ARGS / ac, cw = W / ac, ch = room / ar, b = Math.min(cw * .84 / 4, ch * .72 / 3);
+  const said = culprit.lastElementChild, room = Math.min(H * (small ? .66 : .68), H - said.offsetTop - said.offsetHeight - 6), ac = W / room > 1.05 ? 8 : 6, ar = ARGS / ac, cw = W / ac, ch = room / ar, b = Math.min(cw * .84 / 4, ch * .72 / 3);
   stack = { ac, cw, ch, b, y: H - room };   // the bad claim, in words, sits above them
-  draw(); lift(Math.round(progress()));
+  level(); draw(); lift(Math.round(progress()));
 }
-function progress() {   // 0 to 9: which step is level with the middle of the picture, and how far towards the next
-  const mid = innerWidth <= 704 ? innerHeight * .8 : innerHeight * .53;
-  const at = steps.map(s => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+function top(i) {
+  const row = n => wall.querySelector(n).offsetTop;
+  return [() => 0, () => { const { b, ys } = frame(); return ys[0] - b * .8; }, () => real.firstElementChild.offsetTop, () => real.firstElementChild.offsetTop, () => grid.y,
+    () => row('.bigger') - 16, () => row('.bigger'), () => row('.top'), () => culprit.firstElementChild.offsetTop, () => judge.firstElementChild.offsetTop][i]();
+}
+let hold = [], line = [], need = [], after = [], start = 0;
+function level() {
+  if (isPhone() || !table) return;
+  const pinned = parseFloat(getComputedStyle(board).top), bar = document.querySelector('.pin'), clear = parseFloat(getComputedStyle(bar).top) + bar.offsetHeight + 28 - pinned;   // nothing holds where the bar fades it out
+  steps.forEach((s, i) => {
+    const at = Math.max(clear, stage.offsetTop + top(i) - .188 * parseFloat(getComputedStyle(s.querySelector('.say')).fontSize));
+    need[i] = words[i].offsetHeight; line[i] = pinned + at; hold[i] = Math.min(line[i], innerHeight - need[i] - 24);
+    if (!i) { start = at; s.style.setProperty('--start', at + 'px'); }
+    after[i] = i < steps.length - 1 ? innerHeight * .2 : Math.max(0, board.offsetHeight - at - need[i]); s.style.setProperty('--after', after[i] + 'px');
+    s.style.setProperty('--at', hold[i] + 'px'); s.style.setProperty('--need', need[i] + 'px');
+  });
+}
+const arrives = i => steps[i].getBoundingClientRect().top + scrollY + (i ? 0 : start) - line[i];
+const leaves = i => steps[i].getBoundingClientRect().bottom + scrollY - after[i] - need[i] - hold[i];
+function progress() {   // 0 to 9: which step is level with the picture, and how far towards the next; each picture holds until its text has been read
+  if (!isPhone()) {
+    if (!line.length) return 0;
+    for (let i = 0; i < steps.length - 1; i++) { const to = arrives(i + 1); if (scrollY < to) { const from = Math.min(leaves(i), to - 1); return i + clamp(((scrollY - from) / (to - from) - .2) / .7); } }
+    return steps.length - 1;
+  }
+  const mid = innerHeight * .8, at = steps.map(s => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
   if (mid <= at[0]) return 0;
   for (let i = 0; i < steps.length - 1; i++) if (mid < at[i + 1]) {
-    const d = at[i + 1] - at[i], t = (mid - at[i]) / d, read = (steps[i].lastElementChild.getBoundingClientRect().bottom - at[i]) / d;
-    const from = Math.min(.55, Math.max(.22, read)); return i + clamp((t - from) / (.8 - from));   // holds each picture until its text has been read
+    const d = at[i + 1] - at[i], t = (mid - at[i]) / d, read = (words[i].lastElementChild.getBoundingClientRect().bottom - at[i]) / d;
+    const from = Math.min(.55, Math.max(.22, read)); return i + clamp((t - from) / (.8 - from));
   }
   return steps.length - 1;
+}
+let told = '';
+function tell(i) {
+  words.forEach((w, k) => w.classList.toggle('is-now', k === i));
+  const done = results.getBoundingClientRect().top < innerHeight * .55, tag = done ? resultsTag : tags[i], on = done ? chapters.length - 1 : +steps[i].dataset.ch;
+  if (told === on + tag) return; told = on + tag; now.textContent = tag;
+  chapters.forEach((c, k) => { c.classList.toggle('on', k === on); k === on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); });
 }
 function draw() {
   if (!table) return;   // not measured yet
@@ -81,10 +115,14 @@ function draw() {
     if (c.bad && spread) { ctx.globalAlpha = spread; ctx.fillStyle = FLAW; ctx.fillRect(x - b / 2, y - b / 2, b, b); }
   });
   ctx.globalAlpha = 1;
-  const s = steps[Math.round(p)].dataset;
-  if (what.textContent !== s.what) { num.textContent = s.n; what.textContent = s.what; note.classList.toggle('is-off', p >= .5); lift(Math.round(p)); }
+  const i = Math.round(p), s = steps[i].dataset, low = p > 3.05 && p < 3.5 ? 4 : i;   // the caption drops before the facts come back, so they never cross it
+  if (what.textContent !== s.what) { num.textContent = s.n; what.textContent = s.what; note.classList.toggle('is-off', p >= .5); }
+  if (low !== lifted) lift(low);
+  tell(i);
 }
+let lifted = -1;
 function lift(i) {
+  lifted = i;
   const scene = { 2: real, 3: real, 5: wall, 6: wall, 7: wall, 9: judge }[i], cap = what.parentElement;
   if (!scene || innerWidth <= 704) { cap.style.translate = ''; return; }
   const parts = [...scene.children].filter(e => !(i === 2 && e.matches('.against')));
@@ -138,5 +176,20 @@ function labels(alpha) {
   ctx.globalAlpha = 1;
 }
 let due = 0; const ask = () => { due ||= requestAnimationFrame(() => { due = 0; draw(); }); };
-addEventListener('scroll', ask, { passive: true }); new ResizeObserver(size).observe(canvas); document.fonts.ready.then(ask);
+addEventListener('scroll', ask, { passive: true }); new ResizeObserver(size).observe(canvas); addEventListener('resize', () => { level(); ask(); }); document.fonts.ready.then(() => { level(); ask(); });
 new MutationObserver(() => { inks(); ask(); }).observe(document.documentElement, { attributeFilter: ['data-theme'] });   // the dark switch
+const pic = document.getElementById('open-pic');
+new IntersectionObserver(([e]) => pic.classList.toggle('play', e.isIntersecting), { threshold: .5 }).observe(pic);
+function jump(id) {
+  const i = steps.findIndex(s => s.id === id); if (i < 0) return false;
+  let to = arrives(i) + 1;
+  if (isPhone()) {
+    const pin = document.querySelector('.pin'), r = steps[i].getBoundingClientRect(), clear = parseFloat(getComputedStyle(pin).top) + pin.offsetHeight;
+    to = scrollY + (i ? Math.min(r.top + r.height / 2 - innerHeight * .8, words[i].getBoundingClientRect().top - clear - board.offsetHeight - 24) : root.getBoundingClientRect().top - clear);
+  }
+  scrollTo({ top: to, behavior: 'instant' }); draw();
+  const h = steps[i].querySelector('.say'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  return true;
+}
+chapters.forEach(a => a.addEventListener('click', e => { if (jump(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', a.hash); } }));
+if (location.hash) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => jump(location.hash.slice(1)) || document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }))));   // the second frame: the page has measured itself by then

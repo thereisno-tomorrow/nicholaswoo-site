@@ -5,7 +5,7 @@ for (const box of document.querySelectorAll('.take.copy')) {
   button.setAttribute('aria-live', 'polite');
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(box.querySelector('.copy-text').textContent.trim());
+      await navigator.clipboard.writeText(box.querySelector('.copy-text').innerText.trim());
       button.textContent = 'Copied';
     } catch {
       getSelection().selectAllChildren(box.querySelector('.copy-text'));

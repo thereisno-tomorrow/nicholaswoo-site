@@ -249,3 +249,6 @@
   .is-live .steps>li,.is-live .steps>li:is(:first-child,:last-child){min-height:62svh;padding-block:2rem}
   .t{font-size:14px}.t.s{font-size:12.5px}
 }
+
+
+.gtm :is(.open-words p,.steps p:not(.label,.say),.thread dd,.thread .close,.thread .made){text-align:justify;text-wrap:wrap;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}

@@ -19,12 +19,29 @@
 </button></nav>
 </header>
 <div class="subbar"><nav aria-label="Section"><a href="/strategic-synthesis/" aria-current="page">System</a><a href="/agent-market/">The Agent Market</a></nav></div>
-<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><p class="label">Strategic Synthesis</p><h1>Computational argumentation for strategy, with LLMs</h1></header>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><p class="label">Strategic Synthesis</p><h1>Computational argumentation for strategy, with LLMs</h1><p class="dek">How I got AI models to reason about a whole market, one small claim at a time</p></header>
   <div class="synth">
     <div class="intro-text">
-      <p class="lede">Deductive logic asks whether a conclusion must follow. Argumentation theory asks another question: when is a conclusion reasonable to hold, if the evidence is incomplete and someone can always object?</p>
-      <p class="lede">It goes back to Aristotle. Stephen Toulmin mapped the parts of an argument in 1958, and in 1995 Phan Minh Dung showed how a machine could work out which arguments stand.</p>
-      <p class="lede">Strategy is that kind of question: you can't prove it, and someone can always object. Language models can now write the arguments and attack them, but left alone they summarise instead of strategising. So I worked out how a strategic argument is built, and taught them to build one for a whole market: <a href="/agent-market/">the market for AI agents</a>.</p>
+      <div class="intro-words">
+      <p class="lede">De&shy;duc&shy;tive logic asks whether a con&shy;clu&shy;sion must follow. Ar&shy;gu&shy;men&shy;ta&shy;tion theory asks an&shy;other ques&shy;tion: when is a con&shy;clu&shy;sion rea&shy;son&shy;able to hold, if the evi&shy;dence is in&shy;com&shy;plete and some&shy;one can always object?</p>
+      <p class="lede">It goes back to Aristotle. Stephen Toulmin mapped the parts of an ar&shy;gu&shy;ment in 1958, and in 1995 Phan Minh Dung showed how a machine could work out which ar&shy;gu&shy;ments stand.</p>
+      <p class="lede">Strat&shy;egy is that kind of ques&shy;tion: you can't prove it, and some&shy;one can always object. Lan&shy;guage models can now write the ar&shy;gu&shy;ments and attack them, but left alone they sum&shy;marise in&shy;stead of strat&shy;e&shy;gis&shy;ing. So I worked out how a stra&shy;te&shy;gic ar&shy;gu&shy;ment is built, and taught them to build one for a whole market: <a href="/agent-market/">the market for AI agents</a>.</p>
+      </div>
+      <figure class="open-pic" id="open-pic">
+        <svg viewBox="-2 8 404 264" role="img" aria-label="A conclusion rests on two pieces of evidence, with a third missing. An objection points at it, and a reply strikes the objection out.">
+          <g class="held"><path class="ln" d="M30 190 76 84M100 190V84"/><path class="ln gap" d="M170 190 124 84"/><rect class="k" x="0" y="20" width="200" height="64"/><text class="t w" x="100" y="58">The conclusion</text></g>
+          <rect class="k" x="0" y="190" width="60" height="44"/><rect class="k" x="70" y="190" width="60" height="44"/><rect class="ol" x="141.5" y="191.5" width="57" height="41"/>
+          <text class="t l" x="0" y="258">Evidence</text><text class="t" x="170" y="258">Missing</text>
+          <g class="against"><path class="hit" d="M268 52H214"/><path class="tip" d="M204 52l14-8v16z"/><rect class="box" x="271.5" y="21.5" width="127" height="61"/><text class="t r" x="335" y="58">An objection</text></g>
+          <g class="reply"><path class="ln" d="M335 190V100"/><path class="tipk" d="M335 89l8 14h-16z"/><rect class="k" x="270" y="190" width="130" height="44"/><text class="t w" x="335" y="218">A reply</text></g>
+          <path class="strike" d="M272 82 398 22"/>
+        </svg>
+        <figcaption>A conclusion stands while every objection to it has a reply.</figcaption>
+      </figure>
+    </div>
+    <div class="pin">
+      <nav class="chapters" aria-label="Sections of this page"><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#claims">Claims</a><a href="#strategy">Strategy</a><a href="#judging">Judging</a><a href="#does-it-work">Results</a></nav>
+      <p class="label now" id="now" aria-hidden="true"></p>
     </div>
     <div class="build" id="build">
       <figure class="board">
@@ -89,64 +106,64 @@
         <figcaption><b id="board-n">6,814</b> <span id="board-what">checked facts about one market</span><span class="note" id="board-note">Two rival model families check the facts against their sources, to catch hallucinations.</span></figcaption>
       </figure>
       <ol class="steps">
-        <li data-n="6,814" data-what="checked facts about one market">
+        <li id="problem" data-ch="0" data-n="6,814" data-what="checked facts about one market">
           <p class="label">Problem</p>
           <h2 class="say">There's too much here for AI to reason about well in one go.</h2>
-          <p>Each dot is one checked fact about the AI agent market, sorted by who it's about and what it tells you. Ask a model for a strategy and it has to weigh all of them at once.</p>
+          <p>Each dot is one checked fact about the AI agent market, sorted by who it's about and what it tells you. Ask a model for a strat&shy;egy and it has to weigh all of them at once.</p>
           <p class="point">It's trickier than it looks.</p>
-          <p>The costliest mistake is a fact nobody looked for. Miss a whole area, like the service firms that set agents up, and you'd only find out after the claims were built, when all that work is moot.</p>
-          <p>So before building any, I ran blind-spot passes, then a blind-spot pass on those. Two rival models imagined the finished analysis had missed something big, and traced back how it could have happened. By the end, the analysis had gone from 17 main questions to 28.</p>
+          <p>The cost&shy;li&shy;est mis&shy;take is a fact nobody looked for. Miss a whole area, like the ser&shy;vice firms that set agents up, and you'd only find out after the claims were built, when all that work is moot.</p>
+          <p>So before build&shy;ing any, I ran blind-spot passes, then a blind-spot pass on those. Two rival models imag&shy;ined the fin&shy;ished analy&shy;sis had missed some&shy;thing big, and traced back how it could have hap&shy;pened. By the end, the analy&shy;sis had gone from 17 main ques&shy;tions to 28.</p>
         </li>
-        <li data-n="" data-what="How one argument is built, from the facts up">
+        <li id="approach" data-ch="1" data-n="" data-what="How one argument is built, from the facts up">
           <p class="label">My approach</p>
           <h2 class="say">Build the argument out of solid blocks.</h2>
-          <p>A model can't weigh everything in one go, so I use local reasoning: it works on one small claim at a time, with only the facts that claim needs.</p>
-          <p>The compute goes into making each block solid. One model builds it, and a rival tries to break it. Only then are the blocks joined into bigger arguments, so no model ever has to weigh all 6,814 facts at once.</p>
+          <p>A model can't weigh every&shy;thing in one go, so I use local rea&shy;son&shy;ing: it works on one small claim at a time, with only the facts that claim needs.</p>
+          <p>The com&shy;pute goes into making each block solid. One model builds it, and a rival tries to break it. Only then are the blocks joined into bigger ar&shy;gu&shy;ments, so no model ever has to weigh all 6,814 facts at once.</p>
         </li>
-        <li data-n="1" data-what="small claim, and facts it rests on">
+        <li id="claims" data-ch="2" data-n="1" data-what="small claim, and facts it rests on">
           <p class="label">Start small</p>
           <h2 class="say">Here's one small claim.</h2>
-          <p>A founder might say: we connect to everyone's software, so we have an edge. This claim tests that. One model built it from a handful of facts, which is little enough to think hard about.</p>
+          <p>A found&shy;er might say: we con&shy;nect to every&shy;one's soft&shy;ware, so we have an edge. This claim tests that. One model built it from a hand&shy;ful of facts, which is little enough to think hard about.</p>
         </li>
-        <li data-n="3" data-what="facts the writer hadn't used">
+        <li data-ch="2" data-n="3" data-what="facts the writer hadn't used">
           <p class="label">Attack it</p>
           <h2 class="say">Then a rival model tries to break it.</h2>
-          <p>The rival was handed 86 facts the writer hadn't used. Three of them showed the terms aren't the same for everyone.</p>
-          <p>So the claim held, but for a better reason. <a href="/agent-market/trees/the-pure-agent-companys-position/">Read the full argument</a></p>
+          <p>The rival was handed 86 facts the writer hadn't used. Three of them showed the terms aren't the same for every&shy;one.</p>
+          <p>So the claim held, but for a better reason. <a href="/agent-market/trees/the-pure-agent-companys-position/">Read the full ar&shy;gu&shy;ment</a></p>
         </li>
-        <li data-n="402" data-what="small claims, built and attacked">
+        <li data-ch="2" data-n="402" data-what="small claims, built and attacked">
           <p class="label">Then do it again</p>
           <h2 class="say">Every claim has to survive an attack.</h2>
-          <p>A claim with a hole in it is narrowed or dropped before anything is built on it. What's left is solid enough to build with.</p>
+          <p>A claim with a hole in it is nar&shy;rowed or dropped before any&shy;thing is built on it. What's left is solid enough to build with.</p>
         </li>
-        <li data-n="" data-what="Solid claims, and an empty summary">
+        <li id="strategy" data-ch="3" data-n="" data-what="Solid claims, and an empty summary">
           <p class="label">The hard part</p>
           <h2 class="say">Solid claims don't join themselves.</h2>
-          <p>Ask a model to join two claims and it tends to summarise them. That gives you a longer list, not a strategy. Mine also thought too small, and reasoned about price while forgetting the people who decide.</p>
+          <p>Ask a model to join two claims and it tends to sum&shy;marise them. That gives you a longer list, not a strat&shy;egy. Mine also thought too small, and rea&shy;soned about price while for&shy;get&shy;ting the people who decide.</p>
         </li>
-        <li data-n="" data-what="The questions that join the claims">
+        <li data-ch="3" data-n="" data-what="The questions that join the claims">
           <p class="label">Teaching strategy</p>
           <h2 class="say">So I taught them to think strategically.</h2>
-          <p>I gave them the questions a strategist asks. What does each side gain and lose? Who can walk away, and when? Who really decides, and what's in it for them? How will everyone else respond?</p>
-          <p>Then a test for each join: take one claim away. If the conclusion still stands, it was only a summary.</p>
+          <p>I gave them the ques&shy;tions a strat&shy;e&shy;gist asks. What does each side gain and lose? Who can walk away, and when? Who really de&shy;cides, and what's in it for them? How will every&shy;one else re&shy;spond?</p>
+          <p>Then a test for each join: take one claim away. If the con&shy;clu&shy;sion still stands, it was only a sum&shy;mary.</p>
         </li>
-        <li data-n="" data-what="One real argument, built from the facts up">
+        <li data-ch="3" data-n="" data-what="One real argument, built from the facts up">
           <p class="label">Then build up</p>
           <h2 class="say">Claims become blocks for bigger arguments.</h2>
-          <p>Joined properly, the claim you saw earlier helps hold up a bigger argument, and the bigger arguments hold up the conclusion.</p>
-          <p>A solid block can be used again, so the same claim can help hold up several arguments. <a href="/strategic-synthesis/i-pictured-a-tree/">The idea: I pictured a tree</a></p>
+          <p>Joined prop&shy;erly, the claim you saw ear&shy;lier helps hold up a bigger ar&shy;gu&shy;ment, and the bigger ar&shy;gu&shy;ments hold up the con&shy;clu&shy;sion.</p>
+          <p>A solid block can be used again, so the same claim can help hold up sev&shy;eral ar&shy;gu&shy;ments. <a href="/strategic-synthesis/i-pictured-a-tree/">The idea: Ar&shy;gu&shy;ments all the way down</a></p>
         </li>
-        <li data-n="1" data-what="bad claim, in 9 of the 48 arguments">
+        <li id="judging" data-ch="4" data-n="1" data-what="bad claim, in 9 of the 48 arguments">
           <p class="label">Why it's complex</p>
           <h2 class="say">One bad block weakens everything built on it.</h2>
-          <p>One claim said a buyer's cheapest good-enough option caps what you can charge. It passed every check and was copied into eight more arguments.</p>
-          <p>Then I asked what it rested on. People pay more for what they trust, and no model had raised that. A search for gaps like it turned up 81 major faults across 23 arguments.</p>
+          <p>One claim said a buyer's cheapest good-enough option caps what you can charge. It passed every check and was copied into eight more ar&shy;gu&shy;ments.</p>
+          <p>Then I asked what it rested on. People pay more for what they trust, and no model had raised that. A search for gaps like it turned up 81 major faults across 23 ar&shy;gu&shy;ments.</p>
         </li>
-        <li data-n="" data-what="What fails a claim, and what doesn't">
+        <li data-ch="4" data-n="" data-what="What fails a claim, and what doesn't">
           <p class="label">How I judged them</p>
           <h2 class="say">Strategy has no answer key.</h2>
-          <p>You can't mark a strategy right or wrong the way you can a sum. Left to themselves, the judges failed claims for any missing evidence.</p>
-          <p>So I wrote the standard down and gave the writer and the judge the same words: only a major hole fails a claim.</p>
+          <p>You can't mark a strat&shy;egy right or wrong the way you can a sum. Left to them&shy;selves, the judges failed claims for any miss&shy;ing evi&shy;dence.</p>
+          <p>So I wrote the stan&shy;dard down and gave the writer and the judge the same words: only a major hole fails a claim.</p>
         </li>
       </ol>
     </div>
@@ -154,35 +171,35 @@
       <p class="label">The results</p>
       <h2 class="say" id="does-it-work">Did it work?</h2>
       <p class="yes">Yes.</p>
-      <p class="setup">One strong model answered ten questions about the market twice: once from the facts alone, and once with the checked claims as well. It got the same strategist's questions both times. Rival models then compared the answers without knowing which was which.</p>
+      <p class="setup">One strong model an&shy;swered ten ques&shy;tions about the market twice: once from the facts alone, and once with the checked claims as well. It got the same strat&shy;e&shy;gist's ques&shy;tions both times. Rival models then com&shy;pared the an&shy;swers with&shy;out know&shy;ing which was which.</p>
       <div class="tallies">
         <div class="tally">
           <p class="big">8 of 10</p>
-          <p>questions won by the answers that had the checked claims. The other two were ties.</p>
+          <p>ques&shy;tions won by the an&shy;swers that had the checked claims. The other two were ties.</p>
           <div class="marks marks--ten" role="img" aria-label="Ten questions: eight won, two tied, none lost"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m tie"></i><i class="m tie"></i></div>
           <p class="key"><span><i class="m on"></i>Won</span><span><i class="m tie"></i>Tied</span></p>
         </div>
         <div class="tally">
           <p class="big">1 in 20</p>
-          <p>answers with the claims broke under attack. Without them, 8&nbsp;in&nbsp;20 did.</p>
+          <p>an&shy;swers with the claims broke under attack. With&shy;out them, 8&nbsp;in&nbsp;20 did.</p>
           <div class="versus">
             <p>With claims</p><div class="marks marks--twenty" role="img" aria-label="With the claims, 1 answer in 20 broke"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m broke"></i></div>
-            <p>Without</p><div class="marks marks--twenty" role="img" aria-label="Without the claims, 8 answers in 20 broke"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i></div>
+            <p>With&shy;out</p><div class="marks marks--twenty" role="img" aria-label="Without the claims, 8 answers in 20 broke"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i></div>
           </div>
           <p class="key"><span><i class="m on"></i>Held</span><span><i class="m broke"></i>Broke</span></p>
         </div>
       </div>
       <div class="fine">
-        <div><p>In the first round the checked claims won 6 of the 10 questions and lost 3. In the second, every writer also got my reasoning techniques. The claims then won 8 and lost none, and the techniques on their own added nothing.</p><p><a href="/strategic-synthesis/claims-help/">How it was tested</a></p></div>
-        <p>Models judged that, not people. Nobody who works in this market has reviewed the claims yet. The checks show that a source said something, which doesn't make it true, and about six in ten of the facts are a seller talking about itself. The essays in Algernon's series are newer than the rest, and no rival model has attacked the finished essays.</p>
+        <div><p>In the first round the checked claims won 6 of the 10 ques&shy;tions and lost 3. In the second, every writer also got my rea&shy;son&shy;ing tech&shy;niques. The claims then won 8 and lost none, and the tech&shy;niques on their own added noth&shy;ing.</p><p><a href="/strategic-synthesis/claims-help/">How it was tested</a></p></div>
+        <p>Models judged that, not people. Nobody who works in this market has re&shy;viewed the claims yet. The checks show that a source said some&shy;thing, which doesn't make it true, and about six in ten of the facts are a seller talk&shy;ing about itself. The essays in Algernon's series are newer than the rest, and no rival model has at&shy;tacked the fin&shy;ished essays.</p>
       </div>
     </section>
     <p class="open"><a href="/agent-market/trees/">Open an argument →</a></p>
   </div>
 <nav class="more" aria-label="Go further">
-<div><h2>How I get models to reason</h2><ul><li><a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a></li><li><a href="/strategic-synthesis/how-a-brief-is-built/">How a brief is built and run</a></li><li><a href="/strategic-synthesis/instincts/">Twelve instincts about models</a></li><li><a href="/strategic-synthesis/the-ideas/">The ideas behind the system</a></li></ul></div>
+<div><h2>How I get models to reason</h2><ul><li><a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a></li><li><a href="/strategic-synthesis/how-a-brief-is-built/">How a brief is built and run</a></li><li><a href="/strategic-synthesis/instincts/">Twelve instincts about models</a></li><li><a href="/strategic-synthesis/the-ideas/">Ten ideas about reasoning, and how they held up</a></li></ul></div>
 <div><h2>The evidence and its limits</h2><ul><li><a href="/strategic-synthesis/arguments-you-can-open/">Arguments you can open</a></li><li><a href="/open-data/">The open data</a></li><li><a href="/strategic-synthesis/the-standards/">The standards behind it</a></li><li><a href="/strategic-synthesis/limits/">What this work doesn't show yet</a></li></ul></div>
-<div><h2>Explore it yourself</h2><ul><li><a href="/strategic-synthesis/method-kit/">The method kit</a></li><li><a href="/strategic-synthesis/for-your-ai/">Files for your AI</a></li><li><a href="/strategic-synthesis/city/tour/">The City of Agentic Enterprise</a></li><li><a href="/strategic-synthesis/all-the-work/">All the work</a></li></ul></div>
+<div><h2>Explore it yourself</h2><ul><li><a href="/strategic-synthesis/method-kit/">The method kit</a></li><li><a href="/strategic-synthesis/for-your-ai/">Files for your AI</a></li><li><a href="/strategic-synthesis/all-the-work/">All the work</a></li></ul></div>
 </nav>
 </article></main>
 <footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>

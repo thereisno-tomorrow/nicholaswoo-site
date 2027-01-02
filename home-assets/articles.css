@@ -28,3 +28,5 @@
 .article .prose>.intro{max-width:none}
 .article .intro>*+*{margin-top:1.15em}
 .article .intro+*{margin-top:3.9rem}
+.article .take .copy-text>*+*{margin-top:.9em}
+.article .copy-text li+li{margin-top:.4em}
