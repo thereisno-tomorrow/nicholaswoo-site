@@ -21,8 +21,10 @@
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home-assets/site.css">
 <link rel="stylesheet" href="/home-assets/home.css">
+<link rel="stylesheet" href="/home-assets/city/city.css">
 <script type="importmap">{"imports":{"three":"/home-assets/vendor/three.module.js","three/addons/":"/home-assets/vendor/addons/"}}</script>
 <script type="module" src="/home-assets/home.js"></script>
+<script type="module" src="/home-assets/city/city.js"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -135,7 +137,19 @@
       </div>
     </div>
     </div>
-    <p class="open"><a href="/strategic-synthesis/">See how it works →</a></p>
+    <section class="city" aria-labelledby="s-city">
+      <div class="city-view">
+        <picture>
+          <source media="(max-width:44rem)" srcset="/home-assets/city/city-800.webp" width="668" height="500">
+          <img src="/home-assets/city/city-1600.webp" width="1600" height="800" loading="lazy" decoding="async" alt="A city of glass towers and jewelled trees at night, standing on a dark glass floor, with beams of light falling on it from aircraft above.">
+        </picture>
+      </div>
+      <div class="city-words">
+        <h4 id="s-city">The City of Agentic Enterprise</h4>
+        <p>Here’s how the system works, drawn as a city. Each building is a claim about the agent market, standing on checked facts that light the ground. The trees are arguments built from those claims, and the aircraft are the ideas they support.</p>
+        <p class="open"><a href="/strategic-synthesis/city/tour/">Tour the city →</a></p>
+      </div>
+    </section>
   </article>
 </section>
 
