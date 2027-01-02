@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two founders, seven arguments — Nicholas Woo</title>
-<meta name="description" content="A narrative-design exercise for an RL-environment platform. A map of what its two founders have said in public, laid over the arguments their category is having on X, and the five-step narrative and deck it led to.">
+<title>Designing the narrative for an RL environment platform — Nicholas Woo</title>
+<meta name="description" content="A narrative design case study: what an AI category argues about on X, where a company’s CEO and CTO already stand in those arguments, and the five-step story that followed.">
 <link rel="canonical" href="https://nicholaswoo.xyz/work/two-founders-seven-arguments/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nicholas Woo">
-<meta property="og:title" content="Two founders, seven arguments — Nicholas Woo">
-<meta property="og:description" content="A narrative-design exercise for an RL-environment platform. A map of what its two founders have said in public, laid over the arguments their category is having on X, and the five-step narrative and deck it led to.">
+<meta property="og:title" content="Designing the narrative for an RL environment platform — Nicholas Woo">
+<meta property="og:description" content="A narrative design case study: what an AI category argues about on X, where a company’s CEO and CTO already stand in those arguments, and the five-step story that followed.">
 <meta property="og:url" content="https://nicholaswoo.xyz/work/two-founders-seven-arguments/">
 <meta property="og:image" content="https://nicholaswoo.xyz/portrait.png">
 <meta property="og:image:width" content="400">
@@ -18,163 +18,388 @@
 <meta property="og:image:alt" content="Portrait of Nicholas Woo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@kaiiijju">
-<meta name="twitter:title" content="Two founders, seven arguments — Nicholas Woo">
-<meta name="twitter:description" content="A narrative-design exercise for an RL-environment platform. A map of what its two founders have said in public, laid over the arguments their category is having on X, and the five-step narrative and deck it led to.">
+<meta name="twitter:title" content="Designing the narrative for an RL environment platform — Nicholas Woo">
+<meta name="twitter:description" content="A narrative design case study: what an AI category argues about on X, where a company’s CEO and CTO already stand in those arguments, and the five-step story that followed.">
 <meta name="twitter:image" content="https://nicholaswoo.xyz/portrait.png">
 <meta name="twitter:image:alt" content="Portrait of Nicholas Woo">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home-assets/site.css">
 <link rel="stylesheet" href="/home-assets/pages.css">
-<link rel="stylesheet" href="/home-assets/cases.css">
+<link rel="stylesheet" href="/home-assets/narrative-case.css">
 </head>
-<body class="inner case" id="top">
+<body class="inner case narrative-case" id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="/">Nicholas Woo</a>
   <nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/#talk">Let's talk</a></nav>
 </header>
 <main id="main">
-<article class="wrap">
+<article class="wrap nd">
 <header class="page-head">
-<h1 class="title">Two founders, seven arguments</h1>
-<p class="dek">A narrative-design exercise for an RL-environment platform. A map of what its two founders have said in public, laid over the arguments their category is having on X, and the five-step narrative and deck it led to.</p>
-<div class="tags"><span>Case study</span><span>Narrative-design exercise</span><span>Narrative design</span><span>Positioning</span></div>
-
-</header>
-<div class="bar">
-<div class="prose"><p>A narrative-design exercise for a company that sells a platform for building reinforcement-learning environments, the practice worlds AI labs use to train and test agents. It is built from public sources, as they stood in July 2026.</p>
-<p>Founder-led companies have a reader who has already argued in public. Before writing a word of narrative for them, I wanted to know two things: what the category is arguing about, and where each founder already stands in those arguments. Anything I wrote had to sit inside the founders’ own record, not against it.</p>
-<h2 id="mapping-the-conversation">Mapping the conversation</h2>
-<p>I swept X with 33 searches across five lanes: the company’s account, both founders’ timelines, everyone who mentioned them, competitors, and the wider conversation about RL environments and post-training data. That returned 1,024 posts. A relevance filter kept 685. A second pass resolved what every founder post was replying to or quoting, so a two-word reply reads as the argument it is part of, and cut the posts that carried no claim. That left 458, each with its link, date and engagement.</p>
-<p>The category conversation alone was 231 posts. Instead of summarising them, I wrote down the arguments the category is having, who holds each side and what would settle it. There are seven.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>The argument</th>
-<th>What is contested</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Do the environments actually work?</td>
-<td>Whether a purchased environment measures what it says it measures</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Benchmark capture</td>
-<td>Whether building an environment for a benchmark is training or cheating</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Reward hacking</td>
-<td>Whether a model gaming its grader is an engineering defect or an early look at an alignment problem</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Is the data layer a good business?</td>
-<td>Whether environments capture value or stay a low-margin input</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Craft or volume?</td>
-<td>Whether environments are curated or manufactured</td>
-</tr>
-<tr>
-<td>6</td>
-<td>The supply chain nobody can audit</td>
-<td>Whether anyone can verify what went into a model</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Evals are ending; what replaces them?</td>
-<td>What gets measured once benchmarks saturate</td>
-</tr>
-</tbody>
-</table>
-<p>Two things stood out. The first argument has only one side: no post in the corpus claims environment quality is a solved problem. And volume is winning the attention war anyway. The loudest posts count tasks shipped, not whether any of them grade correctly.</p>
-<h2 id="two-founders-two-voices">Two founders, two voices</h2>
-<p>Then I scored each founder against the seven arguments, using only their own posts: 75 of the CEO’s 146 swept posts and 24 of the CTO’s 78 carried a position.</p>
-<p>They divide the category between them. <strong>The CEO is the market voice.</strong> He argues the business case, with mechanisms: training-token arithmetic for why the data layer grows, and the limits of simulating human behaviour for where environments stop. <strong>The CTO is the measurement voice.</strong> He argues about whether benchmarks are stable objects at all, and has been the company’s expert on benchmark capture since before its Series A.</p>
-<table>
-<thead>
-<tr>
-<th>Argument</th>
-<th>CEO</th>
-<th>CTO</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Do environments work?</td>
-<td>Most bought environments don’t, and it’s solvable. Said six months before an independent researcher made the same point</td>
-<td>Public benchmarks aren’t stable objects, so scores were never comparable. Nine months before the same researcher</td>
-</tr>
-<tr>
-<td>Benchmark capture</td>
-<td>No stated position</td>
-<td>The house expert. Named the escalation loop fifteen days before the category spelled it out</td>
-</tr>
-<tr>
-<td>Reward hacking</td>
-<td>Treats grader-gaming as a quality-control failure</td>
-<td>Saw it early as a product outcome</td>
-</tr>
-<tr>
-<td>Good business?</td>
-<td>Bullish on the layer, bearish on how it’s sold today</td>
-<td>Leaves it to the CEO</td>
-</tr>
-<tr>
-<td>Craft or volume?</td>
-<td>Open distribution, quality product</td>
-<td>Open, and backs it with behaviour</td>
-</tr>
-<tr>
-<td>Auditable supply chain</td>
-<td>Agreed with it in one word</td>
-<td>Has three pieces of it, never assembled</td>
-</tr>
-<tr>
-<td>Evals, then what?</td>
-<td>Model-harness fit, months ahead of the category</td>
-<td>Harness first, the earliest original claim in the record</td>
-</tr>
-</tbody>
-</table>
-<p>The pattern is clear in the table. Where one founder is loud, the other is quiet, and on the seventh argument they were both well ahead of the category.</p>
-<h2 id="what-the-map-changed">What the map changed</h2>
-<p><strong>It overturned my own first read.</strong> The category map put the company at the craft end of the craft-or-volume argument, against the high-volume sellers. That would have been the obvious story. But both founders had sided with the open camp in public: the CEO had told a closed-source rival it was wrong, and praised the open environments hub of the competitor that ships the most tasks. His position is open on distribution and strict on quality, which is neither pole. A narrative that cast the company as the anti-volume craftsman would have contradicted both founders on the record. The map’s placement was wrong, and the founder files superseded it.</p>
-<p><strong>It found the open lane.</strong> The sixth argument, provenance, was raised by a researcher at a frontier lab as a security issue, and no vendor in the corpus had claimed it. The CEO had agreed with it in one word. The CTO already held the pieces: a contamination case found by audit, models trained on each other’s outputs, and benchmarks that can’t be compared. The route in was not “here is a problem you’ve missed”. It was “you already found the pieces”.</p>
-<p><strong>It set the register.</strong> Every position the CEO holds has a stated mechanism under it. A narrative pitched on vision or vibes would fail with this reader. Each step of the narrative below carries its mechanism.</p>
-<p><strong>It set a vocabulary rule.</strong> One of the CEO’s verbs carries his best-known claim. It appears five times across 685 posts, three of them his. Quote it in his sentence; never write it in your own voice. Borrowing a founder’s word signals that you read his timeline, not that you belong in his category.</p>
-<h2 id="the-narrative">The narrative</h2>
-<p>The narrative is aimed at one reader: the engineering lead at a supplier that builds environments for AI labs, project after project, across shell, tool, browser and desktop work. It follows five steps, each written as its own brief before any slide was drawn.</p>
-<p><strong>1. The change.</strong> AI is moving from answering questions to completing multi-step work across tools. The thing being trained and judged grows from an answer to a whole attempt at a task. This is true without the company or its product.</p>
-<p><strong>2. The impact.</strong> For that supplier, the environment is no longer the whole deliverable. The runtime, tasks, trajectories, graders and quality evidence around it have to hold together across projects and survive the buyer’s review.</p>
-<p><strong>3. The adaptation.</strong> Stop rebuilding the surrounding stack for each buyer. Run one maintained lifecycle instead: design, bind the interfaces, build and version, run, trace and grade, investigate, deliver and learn. I called it the Environment Production Lifecycle.</p>
-<p><strong>4. Why it’s hard.</strong> The lifecycle breaks at five seams: every project looks unique, interfaces fragment, judgment gets buried in graders, an aggregate score hides what went wrong, and the buyer’s runtime has its own rules. The question underneath all five: which version ran, what happened, and why did it score that way?</p>
-<p><strong>5. The role.</strong> Only here does the product enter. The supplier keeps the scenarios, the domain expertise and the grading judgment. The platform connects the production and quality-investigation work that would otherwise be rebuilt for every delivery.</p>
-<p>The call to action is diagnostic, not a sale: pilot one repeated task family, and continue only if the technical fit holds.</p>
-<h2 id="the-deck">The deck</h2>
-<p>The five steps compress into five slides.</p>
-<div class="gallery"><figure><img src="/images/two-founders-seven-arguments/slide-01.png" alt="Slide 1, the change: AI is moving from answering prompts to completing multi-step work. Judge the output becomes judge the attempt." width="1920" height="1080" loading="lazy"></figure><figure><img src="/images/two-founders-seven-arguments/slide-02.png" alt="Slide 2, the impact: the environment is no longer the whole deliverable. Runtime, tasks, trajectory, grader and evidence travel with every build across three kinds of project." width="1920" height="1080" loading="lazy"></figure></div>
-<div class="gallery"><figure><img src="/images/two-founders-seven-arguments/slide-03.png" alt="Slide 3, the adaptation: stop rebuilding the stack, operate one lifecycle. Seven stages in a loop around the principle: specialise the work." width="1920" height="1080" loading="lazy"></figure><figure><img src="/images/two-founders-seven-arguments/slide-04.png" alt="Slide 4, the difficulty: the lifecycle breaks at five seams. Project uniqueness, interface fragmentation, encoded judgment, scalar blindness and the buyer boundary." width="1920" height="1080" loading="lazy"></figure></div>
-<figure><img src="/images/two-founders-seven-arguments/slide-05.png" alt="Slide 5, the solution: the platform connects production and quality investigation. The supplier keeps control of scenarios, tasks, grading and acceptance; the call to action is to pilot one repeated task family." width="1920" height="1080" loading="lazy"></figure>
-<h2 id="how-the-evidence-was-kept-straight">How the evidence was kept straight</h2>
-<p>A founder map is only useful if it doesn’t put words in anyone’s mouth. Four rules held it to the record.</p>
-<ul>
-<li><strong>Every position is a post.</strong> Each line in the founder files links to the post it came from, with the date and engagement at the time of the sweep.</li>
-<li><strong>A founder’s estimate stays his estimate.</strong> The CEO’s figure for how many bought environments work was his own hedged guess. It is cited as what he said in public, never as a finding.</li>
-<li><strong>No post is not the same as no view.</strong> Where a founder has no stated position, the map says so and nothing more. He may hold views he has never posted.</li>
-<li><strong>Compare like with like.</strong> The founders’ posts and the category’s loudest month cover different windows, so the map makes no claim that a founder is out of step with his audience.</li>
-</ul>
-<p><em>All of it comes from public posts. The company and its founders aren’t named, and the slides are redrawn without the company’s name or wordmark.</em></p></div>
+<p class="label">A narrative-design exercise</p>
+<h1 class="title">Designing the narrative for an RL environment platform</h1>
+<p class="dek">A narrative design case study: what the category argues about, where the founders stand, and the story that followed</p>
+<div class="open">
+<div class="open-words">
+<p class="open-line">In a new category, whoever explains what's changing sets the terms for everyone else.</p>
+<p>RL environments are the practice worlds where AI agents are trained and tested. People kept saying that many of them don't work. No seller I found had built its story on proving that its own do.</p>
+<p>The company in this exercise sells a platform for building them, so that story was there to take. But its CEO and CTO argue about their market on X, and a story that contradicts them is dead on arrival. I had to start with what they'd already said.</p>
 </div>
-<nav class="after" aria-label="More content"><a href="/work/">All work</a></nav>
+<figure class="open-pic">
+<svg viewBox="8 0 386 268" aria-hidden="true"><text class="t" x="8" y="24">The problem</text><text class="t" x="262" y="24">The answer</text><g transform="translate(8,44)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h40M10 24h24"/></g><g transform="translate(80,44)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h32M10 24h38"/></g><g transform="translate(152,44)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h42M10 24h20"/></g><g transform="translate(8,102)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h32M10 24h20"/></g><g transform="translate(80,102)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h42M10 24h34"/></g><g transform="translate(152,102)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h28M10 24h24"/></g><g transform="translate(8,160)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h42M10 24h24"/></g><g transform="translate(80,160)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h28M10 24h38"/></g><g transform="translate(152,160)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h40M10 24h20"/></g><g transform="translate(8,218)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h28M10 24h20"/></g><g transform="translate(80,218)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h40M10 24h34"/></g><g transform="translate(152,218)"><path class="gh" d="M6 0h50a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H22l-9 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z"/><path class="ln" d="M10 13h32M10 24h24"/></g><rect class="gap" x="264" y="46" width="128" height="220" rx="8"/></svg>
+<figcaption>Plenty of posts about the problem. No seller's story answered it.</figcaption>
+</figure>
+</div>
+</header>
+
+<div class="bar story">
+<div class="pin">
+<nav class="chapters" aria-label="Sections of this case study"><a href="#search">Search</a><a href="#read">Read</a><a href="#map">Map</a><a href="#test">Test</a><a href="#position">Position</a><a href="#write">Write</a></nav>
+<p class="label now" id="tale-now" aria-hidden="true"></p>
+</div>
+
+<!-- 1. The search: every post as a square -->
+<section class="tale" id="posts">
+<figure class="board" aria-hidden="true">
+<div class="stage field">
+<canvas></canvas>
+<div class="names"><span data-g="company">The company<i></i></span><span data-g="ceo">The CEO<i></i></span><span data-g="cto">The CTO<i></i></span><span data-g="mentions">People mentioning them<i></i></span><span data-g="rivals">Rivals<i></i></span><span data-g="wider">The wider category<i></i></span></div>
+</div>
+<figcaption><b class="n"></b> <span class="what"></span></figcaption>
+</figure>
+<ol class="steps">
+
+<li id="search" data-ch="0" data-field="all" data-n="1,024" data-what="posts, from 33 searches">
+<p class="label">Understanding the debate&nbsp;// My thought process</p>
+<h2 class="say">I searched X 33 times.</h2>
+<p>The searches fell into five groups: the company's own account, the CEO and the CTO, people mentioning them, rivals, and the wider conversation about RL environments.</p>
+<p>That came to 1,024 posts<span class="pic">. Each square is one</span>.</p>
+</li>
+
+<li data-ch="0" data-field="groups" data-n="685" data-what="posts, in their five groups">
+<h2 class="say">A third of them were about something else.</h2>
+<p>Search on keywords and you catch a lot that has nothing to do with the subject. Taking out the off-topic posts left 685, still in their five groups.</p>
+</li>
+
+<li id="read" data-ch="1" data-field="replies" data-n="146" data-what="posts by the CEO. The hollow squares are replies.">
+<p class="label">Reading the replies</p>
+<h2 class="say">But the CEO's posts stopped making sense to me.</h2>
+<p>About three quarters of them were replies, and a reply gets saved without the post it answers.</p>
+<p>Read as a list, most of them told me nothing. One of them just said “wrong”.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- 2. One word, then the pair -->
+<section class="tale" id="one-word">
+<figure class="board" aria-hidden="true">
+<div class="stage">
+
+<div class="scene pair" data-on="0-2">
+<div class="thread"><svg class="x" viewBox="0 0 24 24"><path d="M18.200 2.300h3.300l-7.200 8.200 8.500 11.200h-6.700l-5.200-6.800-6 6.800H1.700l7.700-8.800L1.300 2.300h6.800l4.700 6.200zm-1.200 17.500h1.800L7.100 4.100h-2z"/></svg>
+<div class="fold" data-on="1"><div>
+<div class="tweet up"><i class="face firm"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M11 33V8h18v25h-6v-6h-6v6zM15 12v3h3v-3zm7 0v3h3v-3zm-7 6v3h3v-3zm7 0v3h3v-3z"/></svg></i><div><p class="who">A rival company <span>paraphrased</span></p><p class="body">Building these in the open falls apart once you need a lot of them. Closed companies will win.</p><p class="acts"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 8.5 3.200 8.500 7.300 0 4.700-4.500 6.700-8.500 9.200v-2.800C6.800 17.700 3.500 15 3.500 11.300 3.500 7.200 7 4 12 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3.500 8.500 7 5l3.500 3.500M7 5v11a2 2 0 0 0 2 2h4M20.500 15.500 17 19l-3.500-3.500M17 19V8a2 2 0 0 0-2-2h-4"/></svg><svg viewBox="0 0 24 24"><path d="M12 20C6 16 3.500 12.800 3.500 9.400A4.400 4.400 0 0 1 12 7.600a4.400 4.400 0 0 1 8.500 1.800C20.500 12.800 18 16 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 4l4 3.500M4.500 14v4a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg></p></div></div>
+</div></div>
+<div class="tweet"><i class="face"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z"/></svg></i><div><p class="who">The CEO</p><p class="to">Replying to <b>a rival company</b></p><p class="body word">wrong</p><p class="acts"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 8.5 3.200 8.500 7.300 0 4.700-4.500 6.700-8.500 9.200v-2.800C6.800 17.700 3.500 15 3.500 11.300 3.500 7.200 7 4 12 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3.500 8.500 7 5l3.500 3.500M7 5v11a2 2 0 0 0 2 2h4M20.500 15.500 17 19l-3.500-3.500M17 19V8a2 2 0 0 0-2-2h-4"/></svg><svg viewBox="0 0 24 24"><path d="M12 20C6 16 3.500 12.800 3.500 9.400A4.400 4.400 0 0 1 12 7.600a4.400 4.400 0 0 1 8.500 1.800C20.500 12.800 18 16 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 4l4 3.500M4.500 14v4a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg></p></div></div>
+</div>
+<div class="fold" data-on="2"><div><p class="verdict">One position: build environments in the open</p></div></div>
+</div>
+
+<div class="scene rule" data-on="3">
+<div class="case">
+<div class="thread">
+<div class="tweet up"><i class="face firm"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M11 33V8h18v25h-6v-6h-6v6zM15 12v3h3v-3zm7 0v3h3v-3zm-7 6v3h3v-3zm7 0v3h3v-3z"/></svg></i><div><p class="body">A real claim about the market</p></div></div>
+<div class="tweet"><i class="face"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z"/></svg></i><div><p class="body">One word of agreement</p></div></div>
+</div>
+<p class="call"><i class="mk f"></i>Kept. It commits them.</p>
+</div>
+<div class="case">
+<div class="thread">
+<div class="tweet up"><i class="face firm"><svg viewBox="0 0 40 40"><path fill-rule="evenodd" d="M11 33V8h18v25h-6v-6h-6v6zM15 12v3h3v-3zm7 0v3h3v-3zm-7 6v3h3v-3zm7 0v3h3v-3z"/></svg></i><div><p class="body">The same claim</p></div></div>
+<div class="tweet"><i class="face"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z"/></svg></i><div><p class="body">A shrug</p></div></div>
+</div>
+<p class="call"><i class="mk x"></i>Cut. It commits to nothing.</p>
+</div>
+</div>
+
+</div>
+<figcaption><span class="what"></span></figcaption>
+</figure>
+<ol class="steps">
+
+<li data-ch="1" data-what="One post, as it was saved">
+<p class="label">Reading the replies: one word</p>
+<h2 class="say">That's the whole post.</h2>
+<p>One word, sent to another company. In a list of 146 you'd skip it, or cut it as noise.</p>
+</li>
+
+<li data-ch="1" data-what="The same post, under the one it answered (paraphrased)">
+<h2 class="say">Here's what it was answering.</h2>
+<p>A rival had argued that building environments in the open falls apart once you need a lot of them, and that closed companies would win. Put the reply back under that claim and it reads differently.</p>
+</li>
+
+<li data-ch="1" data-what="Read together, the two posts take a side">
+<h2 class="say">Together, they're a position.</h2>
+<p>The CEO had taken a side, in public, in the biggest fight in the category: whether environments get built in the open or behind closed doors. It ended up overturning my first read of the company.</p>
+</li>
+
+<li data-ch="1" data-what="The test: does the pair take a position?">
+<p class="label">Reading the replies: the rule</p>
+<h2 class="say">So I judged every reply as a pair.</h2>
+<p>For the CEO's posts, the CTO's, and the posts mentioning them, I found what each reply was answering and asked one question: does the pair take a position?</p>
+<p>A one-word agreement under a real claim does, because it commits whoever wrote it. A shrug under the same claim doesn't, however interesting the claim is. Thanks, congratulations and banter went too.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- 3. The posts become seven arguments, and two people take their places in them -->
+<section class="tale" id="arguments" data-before="before">
+<figure class="board" aria-hidden="true">
+<div class="stage field">
+<canvas></canvas>
+<div class="names"><span data-g="company">The company<i></i></span><span data-g="ceo">The CEO<i></i></span><span data-g="cto">The CTO<i></i></span><span data-g="mentions">People mentioning them<i></i></span><span data-g="rivals">Rivals<i></i></span><span data-g="wider">The wider category<i></i></span></div>
+<div class="args" data-on="1">
+<p class="cols" data-on="2"><span>The CEO</span><span>The CTO</span></p>
+<ol>
+<li><span class="name">Do the environments work?<em data-on="3">One side only</em></span><i class="mk f" data-on="2"></i><i class="mk f" data-on="2"></i></li>
+<li><span class="name">Training, or cheating?</span><i class="mk e" data-on="2"></i><i class="mk f" data-on="2"></i></li>
+<li><span class="name">When a model games its grader</span><i class="mk h" data-on="2"></i><i class="mk h" data-on="2"></i></li>
+<li><span class="name">Is this a good business?</span><i class="mk f" data-on="2"></i><i class="mk e" data-on="2"></i></li>
+<li><span class="name">Craft or volume?</span><i class="mk f" data-on="2"></i><i class="mk h" data-on="2"></i></li>
+<li><span class="name">Can anyone check what went in?<em data-on="3">Open ground</em></span><i class="mk h" data-on="2"></i><i class="mk h" data-on="2"></i></li>
+<li><span class="name">What to measure next?</span><i class="mk f" data-on="2"></i><i class="mk f" data-on="2"></i></li>
+</ol>
+<p class="key" data-on="2"><span><i class="mk f"></i>Argues it</span><span><i class="mk h"></i>Touches it</span><span><i class="mk e"></i>Nothing found</span></p>
+</div>
+</div>
+<figcaption><b class="n"></b> <span class="what"></span></figcaption>
+</figure>
+<ol class="steps">
+
+<li data-ch="1" data-field="paired" data-n="458" data-what="posts at the end">
+<p class="label">Reading the replies: what's left</p>
+<h2 class="say">The CEO's 146 posts came down to 75.</h2>
+<p>The CTO's 78 came down to 24. The CTO posts mostly about life outside work, with a small, sharp part about how AI gets measured, so I judged each cut against its own source and not against the other one.</p>
+<p>By the end, 1,024 posts were 458.</p>
+</li>
+
+<li id="map" data-ch="2" data-field="rows" data-n="7" data-what="arguments, from 231 posts">
+<p class="label">Mapping the arguments</p>
+<h2 class="say">Then I turned the posts into arguments.</h2>
+<p>231 of the 458 were the wider category talking: researchers, rivals and commentators. I could have summarised them. I wrote down what they were arguing about, who was on each side, and what would settle it. There were seven arguments.</p>
+<p>You can't find open ground in a list of posts. You can in a list of arguments.</p>
+<details><summary>The seven arguments</summary>
+<ol class="plain">
+<li><b>Do the environments work?</b> Whether an environment a lab buys measures what it claims to.</li>
+<li><b>Training, or cheating?</b> Whether building an environment for a benchmark teaches a skill or games the test.</li>
+<li><b>When a model games its grader.</b> Whether that's an engineering fault or an early warning about AI.</li>
+<li><b>Is this a good business?</b> Whether environments capture value or stay a cheap input.</li>
+<li><b>Craft or volume?</b> Whether environments are made with care, a few at a time, or in bulk.</li>
+<li><b>Can anyone check what went in?</b> Whether anyone can verify what a model was trained on, and who made it.</li>
+<li><b>What to measure next?</b> What replaces a benchmark once every model passes it.</li>
+</ol>
+</details>
+</li>
+
+<li data-ch="2" data-field="rows" data-what="Seven arguments, and who argues each">
+<p class="label">Mapping the arguments: who stands where</p>
+<h2 class="say">Then the CEO and the CTO took their places.</h2>
+<p>Using only their own posts, I placed each of them in each argument. The CEO argues the market: whether this is a good business, and how environments should be made and shared. The CTO argues measurement: whether benchmark scores can even be compared, and what building for a benchmark does to it.</p>
+<p>Mostly, where one is loud the other is quiet. Where I found nothing, I said so<span class="pic"> with an empty square</span>. No post isn't the same as no view.</p>
+<details><summary>Where each of them stands</summary>
+<ol class="plain">
+<li><b>Do the environments work?</b> The CEO argues it: they've guessed that only a small share of the environments sold to labs are usable, and said the cause is fixable. The CTO argues it from another angle: two labs' scores on the same public benchmark can't be compared.</li>
+<li><b>Training, or cheating?</b> Nothing found from the CEO. The CTO argues it, and has mocked building for the benchmark for months.</li>
+<li><b>When a model games its grader.</b> Both touch it. The CEO treats it as a quality-control failure. The CTO spotted it early, in a product already on sale.</li>
+<li><b>Is this a good business?</b> The CEO argues it: bullish on the market, hard on how environments are sold today. The CTO leaves it to the CEO.</li>
+<li><b>Craft or volume?</b> The CEO argues it. The CTO touches it, on the open side.</li>
+<li><b>Can anyone check what went in?</b> Both touch it. The CEO agreed with the idea in a word. The CTO has posted pieces of it without joining them up.</li>
+<li><b>What to measure next?</b> Both argue it: what matters is how well a model fits the tools around it. The CTO said it first.</li>
+</ol>
+</details>
+</li>
+
+<li data-ch="2" data-field="rows" data-what="One argument with no other side, and one no seller has claimed">
+<h2 class="say">Two rows stood out.</h2>
+<p>The first argument has only one side. Nobody in 231 posts claimed that environment quality is a solved problem, and no seller had built its story on proving it.</p>
+<p>The sixth was open ground. A researcher had raised it as a security problem, and no seller in the posts had claimed it.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- 4. First turning point: the first read, overturned -->
+<section class="tale" id="first-read">
+<figure class="board" aria-hidden="true">
+<div class="stage">
+<div class="scene axes">
+<div class="plane">
+<i class="ax x"></i><i class="ax y"></i>
+<span class="end left">Craft</span><span class="end right">Volume</span>
+<span class="end top" data-on="2">Open</span><span class="end bottom" data-on="2">Closed</span>
+<span class="camp crafts">The craftsmen</span>
+<span class="camp sellers">The volume sellers</span>
+<span class="ghost" data-on="3"><i class="mk x"></i>My first read</span>
+<span class="co">The company</span>
+<ul class="said" data-on="1-1">
+<li><b>The CEO</b> told the rival arguing for closed that it was wrong</li>
+<li><b>The CEO</b> praised the volume seller's open library</li>
+<li><b>The CTO</b> floated giving some of their own work away</li>
+</ul>
+</div>
+</div>
+</div>
+<figcaption><span class="what"></span></figcaption>
+</figure>
+<ol class="steps">
+
+<li id="test" data-ch="3" data-what="The first read: the company with the craftsmen">
+<p class="label">Testing the obvious story</p>
+<h2 class="say">The map handed me an obvious story.</h2>
+<p>The fifth argument is craft against volume. One rival argues that good environments are handmade, not mass-produced. Another publishes them in bulk, and gets the category's biggest numbers for it.</p>
+<p>Quality sits at the centre of the company's pitch, so my map put it with the craftsmen, against the volume sellers. It was a clean story.</p>
+</li>
+
+<li data-ch="3" data-what="What the CEO and the CTO had posted">
+<h2 class="say">Then I checked it against what they'd posted.</h2>
+<p>The CEO's one-word reply was aimed at the craftsmen. The rival arguing for craft was the same one arguing for closed development, and the CEO had told it that it was wrong.</p>
+<p>There was more. The CEO had praised the open library launched by the volume seller. The CTO had said they wanted to see far more open models, and had floated giving some of their own work away.</p>
+</li>
+
+<li data-ch="3" data-what="Two questions: how it's made, and how it's shared">
+<h2 class="say">My map had fused two questions.</h2>
+<p>How an environment is made is one question: with care, or in bulk. How it's shared is another: in the open, or closed.</p>
+<p>The loudest voice for craft was also the loudest for closed, and the biggest volume seller was open. So in the posts, two questions looked like one line.</p>
+</li>
+
+<li data-ch="3" data-what="Open on sharing, strict on quality: neither camp">
+<h2 class="say">Pull them apart and the CEO is on neither side.</h2>
+<p>They're open about how environments are shared, and strict about whether they work. They're scathing about newcomers who rush out environments to sell, and they sided with the open camp each time it came up.</p>
+<p>That's neither camp.</p>
+</li>
+
+<li data-ch="3" data-what="Open on sharing, strict on quality: neither camp">
+<p class="label">Testing the obvious story: the call</p>
+<h2 class="say">Their own words beat my map.</h2>
+<p>A story that cast the company as the craftsman against the volume sellers would have contradicted both of them, on the record. So I corrected the map and wrote down a rule: when my map and their posts disagree about where the company stands, the posts win.</p>
+<p>One thing survived the correction. Quality is losing the fight for attention, because a count of tasks is easier to share than proof that they grade correctly. Whoever argues quality has to out-argue a very large number.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- 5. Two inputs -->
+<section class="tale" id="two-inputs">
+<figure class="board" aria-hidden="true">
+<div class="stage">
+<div class="scene inputs">
+<div class="two">
+<div class="in"><p class="h">The map</p><p>What the company can credibly say</p><span class="mini bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="in" data-on="1"><p class="h">The positioning</p><p>Who the story is for, and what it has to prove</p><span class="mini one"><i></i></span></div>
+</div>
+<div class="joins" data-on="2"><i></i><i></i></div>
+<p class="out" data-on="2">The story</p>
+</div>
+</div>
+<figcaption><span class="what"></span></figcaption>
+</figure>
+<ol class="steps">
+
+<li id="position" data-ch="4" data-what="One input: the map">
+<p class="label">Positioning the story</p>
+<h2 class="say">A map isn't a story.</h2>
+<p>The map told me what the company could credibly say: which arguments the CEO and the CTO had already made, which they'd left alone, and which story would contradict them.</p>
+<p>It couldn't tell me who the story was for.</p>
+</li>
+
+<li data-ch="4" data-what="The other input: the positioning">
+<h2 class="say">The positioning chose the reader.</h2>
+<p>I'd worked out the positioning separately: what a customer would do without this product, what it has that those options don't, and who cares most about the difference.</p>
+<p>The answer was narrow. The reader is the engineering lead at a supplier that builds environments for AI labs, project after project. The story has to prove one thing to them: that building environments again and again, and showing a buyer they're sound, goes better on one system than rebuilt each time.</p>
+</li>
+
+<li data-ch="4" data-what="Two inputs, one story">
+<h2 class="say">The story had to pass both.</h2>
+<p>The map ruled things out. The craftsman story was gone. So was any pitch built on vision alone: every position the CEO holds has a mechanism under it, so each step of the story had to carry its own.</p>
+<p>I also kept the verb the CEO is best known for out of my own sentences. Borrowing a founder's word shows you read their timeline. It doesn't show you belong in their category.</p>
+<p>The open ground stayed on the map. Nobody had claimed it, but the engineering lead has a nearer problem, and the story is theirs.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- 6. Second turning point: the narrative, rewritten -->
+<section class="tale" id="rewrite">
+<figure class="board" aria-hidden="true">
+<div class="stage">
+<div class="scene rewrite">
+<div class="track">
+<ol class="work"><li>Build the environment</li><li>Prove it's good</li><li>Find a buyer</li><li>Sell it</li></ol>
+<div class="run v1"><p>First version</p><span><i class="in"></i><i class="over"></i></span></div>
+<div class="run v2" data-on="3"><p>The rewrite</p><span><i class="in"></i></span></div>
+<p class="edge" data-on="1"><span>The product stops here</span></p>
+</div>
+<div class="five" data-on="2">
+<ol><li class="kept">1</li><li class="mid">2</li><li class="mid">3</li><li class="mid">4</li><li class="last">5</li></ol>
+<p class="under"><span>Kept</span><span class="was">Thrown out</span><span class="now">Rewritten</span><span>Written last</span></p>
+</div>
+</div>
+</div>
+<figcaption><span class="what"></span></figcaption>
+</figure>
+<ol class="steps">
+
+<li id="write" data-ch="5" data-what="The first version followed the supplier all the way to the sale">
+<p class="label">Writing the story</p>
+<h2 class="say">My first version was a good story about the wrong thing.</h2>
+<p>It followed the supplier the whole way: build the environment, prove it's good, find a lab that wants it, sell it. The hardest part of that journey is commercial. A supplier has to invest before it can see who's buying.</p>
+<p>Four of the five steps were written, the fifth was planned, and it all held together.</p>
+</li>
+
+<li data-ch="5" data-what="Half the story was about work this product doesn't do">
+<h2 class="say">I caught it at the last step.</h2>
+<p>The fifth step is where the product enters. Before writing it, I checked the role it would give the product against the positioning, and the two didn't match. The positioning was plain about what this product doesn't do: it doesn't find buyers, signal demand, set prices or handle the sale.</p>
+<p>My middle three steps had built up a problem the product can't solve.</p>
+</li>
+
+<li data-ch="5" data-what="The five steps: what stayed and what went">
+<h2 class="say">Patching the last step wouldn't have fixed it.</h2>
+<p>Stretch the product to fit the problem, and the story claims more than the product does. Keep the problem, and the story ends on a product that only half answers it. A last step has to be earned by the ones before it.</p>
+<p>So I kept the first step, which is true with or without the company, and threw out the middle.</p>
+</li>
+
+<li data-ch="5" data-what="The rewrite stays inside what the product does">
+<h2 class="say">The new middle is about building repeatedly and proving quality.</h2>
+<p>Each rewritten step had to pass one test: does it lead somewhere this product actually goes? Finding buyers, pricing and selling came out of the story altogether.</p>
+<p>What replaced them is the problem the engineering lead already has: delivering environments again and again, each one under a buyer's review.</p>
+</li>
+
+</ol>
+</section>
+
+<!-- 7. The story itself -->
+<section class="told" aria-labelledby="the-story">
+<p class="label">The narrative</p>
+<h2 class="say" id="the-story">The story, in five steps</h2>
+<p class="lede">It's written for that engineering lead, and the product waits until the fifth.</p>
+<ol class="five-steps">
+<li><p class="label">Change</p><div><h3>AI is moving from answering questions to completing multi-step work.</h3><p>What gets trained and judged is no longer one answer. It's a whole attempt at a task: the tools the agent used, the steps it took, and whether the job got done.</p></div></li>
+<li><p class="label">Impact</p><div><h3>The environment is no longer the whole delivery.</h3><p>The supplier now hands over everything around it too: the tasks, the record of each run, the graders, and the evidence that they're fair. All of it has to survive the buyer's review.</p></div></li>
+<li><p class="label">Adaptation</p><div><h3>Stop rebuilding that for each buyer, and run one lifecycle.</h3><p>Design, connect, build, run, grade, investigate, deliver, then round again. The scenario changes with every project. The system around it shouldn't.</p></div></li>
+<li><p class="label">Difficulty</p><div><h3>It breaks in five places.</h3><p>Every project looks unique. Command lines, tools, browsers and desktops all behave differently. Expert judgment gets buried inside graders. A single score hides what went wrong. And the buyer's own setup has its own rules.</p><p>Underneath all five is one question: which version ran, what happened, and why did it score that way?</p></div></li>
+<li class="role"><p class="label">Role</p><div><h3>The supplier keeps its scenarios, its expertise and its judgment. The platform connects the rest.</h3><p>This is the first time the product appears. The ask is small: a pilot on one family of tasks the supplier already builds repeatedly.</p></div></li>
+</ol>
+<p class="close">None of it started from a blank page. It started from what the CEO and the CTO had already said in public, and one of those things was a single word.</p>
+<p class="made">AI agents did much of the research and drafting, under my direction. The calls were mine.</p>
+</section>
+</div>
+<nav class="after" aria-label="More content"><a href="/work/dont-gate-the-proof/">Next case study: Taking industrial robot programming software to market</a><a href="/work/">All work</a></nav>
 </article>
+
 </main>
 <footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>
+<script type="module" src="/home-assets/narrative-case.js"></script>
 </body>
 </html>
