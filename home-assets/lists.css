@@ -9,3 +9,25 @@
 .back{margin-top:1.75rem;font-weight:760;font-stretch:90%;font-size:clamp(1.25rem,1.7vw,1.5rem);letter-spacing:-.018em}
 .back a{display:inline-flex;align-items:center;min-height:2.75rem}
 .back a:hover{text-decoration-thickness:.17em}
+
+.group{scroll-margin-top:var(--bar)}
+.group+.group{margin-top:var(--space)}
+.group>h2{font-weight:850;font-stretch:110%;font-size:clamp(2rem,4vw,3.25rem);line-height:1;letter-spacing:-.03em}
+.leads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem clamp(1.5rem,3vw,2.5rem);margin-top:clamp(1.75rem,3vw,2.5rem)}
+.piece{position:relative}
+.piece img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.1rem}
+.piece .label{margin-bottom:.5rem}
+.piece h3{font-weight:760;font-stretch:90%;font-size:clamp(1.5rem,2.1vw,1.875rem);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+.piece h3 a{text-decoration:none}
+.piece h3 a::after{content:"";position:absolute;inset:0}      
+.piece:hover h3 a{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.13em}
+.piece h3 a:focus-visible{outline:0}
+.piece:has(a:focus-visible){outline:2px solid var(--ink);outline-offset:5px}
+.piece .line{margin-top:.7rem}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,2.5rem);margin-top:clamp(2rem,3.5vw,3rem)}
+.rows .piece{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.25rem;align-items:baseline;align-content:start;padding-block:1.1rem 1.25rem;border-top:.0625rem solid var(--ink)}
+.rows .label{grid-area:1/2;margin:0}
+.rows h3{grid-area:1/1;font-size:1.25rem;letter-spacing:-.015em}
+.rows .line{grid-area:2/1;margin-top:.35rem}
+@media (max-width:60rem) and (min-width:44.01rem){.piece h3{font-size:1.375rem}.rows h3{font-size:1.1875rem}}
+@media (max-width:44rem){.leads,.rows{grid-template-columns:minmax(0,1fr)}.leads{gap:2.25rem}}
