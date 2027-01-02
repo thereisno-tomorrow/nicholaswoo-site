@@ -1,0 +1,30 @@
+
+.article .take{margin-top:1.75em;padding:1.1rem 1.25rem 1.2rem;border:.125rem solid var(--ink)}
+.article .take p{margin:0}
+.article .copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem 1rem}
+.article .copy .copy-text{grid-column:1/-1}
+.article .copy button{min-height:2.75rem;min-width:5.5rem;padding:0 1rem;border:0;border-radius:0;background:var(--ink);color:var(--paper);font:700 1rem/1 var(--sans);font-stretch:88%;cursor:pointer}
+.article .copy button:hover{text-decoration:underline;text-underline-offset:.2em}
+.article .copy button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.article .more{margin-top:clamp(3rem,6vw,4.5rem);padding-top:clamp(1.5rem,2.6vw,2.25rem);border-top:.375rem solid var(--ink)}
+.article .more h2{font-weight:800;font-stretch:90%;font-size:clamp(1.25rem,1.7vw,1.5rem);letter-spacing:-.018em}
+.article .more ul{margin:1rem 0 0;padding:0;list-style:none}
+.article .more a{display:inline-block;padding-block:.55rem;font-weight:650;font-size:1.1875rem;line-height:1.3}
+.article .more a:hover{text-decoration-thickness:.15em}
+
+
+.article .prose{max-width:none}
+.article .prose>.part{max-width:none;margin-top:3.9rem}
+.article .part h2{margin-top:0}
+.article .part-text{max-width:40rem}
+.article .part-text>*+*{margin-top:1.15em}
+.article .part-text>h2+*{margin-top:.8em}
+@media (min-width:60rem){
+  .article .part{display:grid;grid-template-columns:minmax(0,40rem) minmax(17rem,1fr);column-gap:clamp(2rem,4vw,4rem);align-items:center}
+  .article .part>.take{margin-top:0;max-width:26rem;font-size:1rem;line-height:1.5}
+}
+
+
+.article .prose>.intro{max-width:none}
+.article .intro>*+*{margin-top:1.15em}
+.article .intro+*{margin-top:3.9rem}

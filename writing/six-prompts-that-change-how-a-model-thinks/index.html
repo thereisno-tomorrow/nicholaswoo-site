@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six prompts that change how a model thinks — Nicholas Woo</title>
+<meta name="description" content="For when the answer is correct, tidy and completely lukewarm, and more context isn’t helping.">
+<link rel="canonical" href="https://nicholaswoo.xyz/writing/six-prompts-that-change-how-a-model-thinks/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Woo">
+<meta property="og:title" content="Six prompts that change how a model thinks — Nicholas Woo">
+<meta property="og:description" content="For when the answer is correct, tidy and completely lukewarm, and more context isn’t helping.">
+<meta property="og:url" content="https://nicholaswoo.xyz/writing/six-prompts-that-change-how-a-model-thinks/">
+<meta property="og:image" content="https://nicholaswoo.xyz/portrait.png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Portrait of Nicholas Woo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@kaiiijju">
+<meta name="twitter:title" content="Six prompts that change how a model thinks — Nicholas Woo">
+<meta name="twitter:description" content="For when the answer is correct, tidy and completely lukewarm, and more context isn’t helping.">
+<meta name="twitter:image" content="https://nicholaswoo.xyz/portrait.png">
+<meta name="twitter:image:alt" content="Portrait of Nicholas Woo">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home-assets/site.css">
+<link rel="stylesheet" href="/home-assets/pages.css">
+<link rel="stylesheet" href="/home-assets/cases.css">
+<link rel="stylesheet" href="/home-assets/articles.css">
+</head>
+<body class="inner case article" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="/">Nicholas Woo</a>
+  <nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/#talk">Let's talk</a></nav>
+</header>
+<main id="main">
+<article class="wrap">
+<header class="page-head">
+<h1 class="title">Six prompts that change how a model thinks</h1>
+<p class="dek">For when the answer is correct, tidy and completely lukewarm, and more context isn’t helping.</p>
+<div class="tags"><span>Guide</span><span>Using AI</span></div>
+
+</header>
+<div class="bar">
+<div class="prose"><div class="intro"> <p>“Just give it more context!”</p>
+<p>That’s most of the advice on getting better answers from AI. Better files, longer briefs, more examples. And it’s right, up to a point. But sometimes the model has everything it needs, and it still hands you something correct, tidy and completely lukewarm.</p>
+<p>When that happens, I stop adding context. The model picked a way of thinking about your problem without telling you, and it’ll keep using it until you hand it another one.</p>
+<p>Here are the six prompts I use to do that.</p>
+</div><section class="part"><div class="part-text"><h2 id="1-search-around-the-thing-thats-costing-you">1. Search around the thing that’s costing you</h2>
+<p>I had about 1,300 facts about a market. I wanted to find every pair that says something together which neither fact says alone.</p>
+<p>The obvious way is to compare everything with everything. That’s roughly 840,000 pairs, and the model priced the full search at 356 million tokens. Its idea for saving money was to score the likeliest pairs and only check those. But that’s the same approach with a shorter list.</p>
+<p>Every fact was being checked against every other fact, so the cost grows with the square of the number of facts. Squaring was the thing costing me, and that’s what I pointed the model at:</p>
+<blockquote>
+<p>look at the problem from a mathematician’s lens. Explore concepts related, adjacent, orthogonal, or in opposition to squaring.</p>
+</blockquote>
+<p>It came back with “The opposite of squaring is factoring.” Read each fact once, write down what it supplies and what it needs, then let a script match them up. Until then, every idea had been about ranking pairs.</p>
+<p>We tested two of the methods from that reply the same day. They missed too many connections for what I needed, so I didn’t use them on that job. But look at what the prompt did in one reply: the model stopped trimming the old approach and started proposing new ones.</p>
+<p>The part that matters is naming the exact thing that hurts. “Think like a mathematician” doesn’t tell the model what to look for. “In opposition to squaring” does.</p>
+</div><div class="take when"><p><strong>When to use it:</strong> the model keeps offering cheaper versions of the same idea, and you can see what’s driving the cost. Name that thing yourself, as I did with squaring, then ask for its opposite.</p></div></section><section class="part"><div class="part-text"><h2 id="2-define-the-word-think-in-the-abstract-then-converge">2. Define the word, think in the abstract, then converge</h2>
+<p>What makes a good thesis? I was building a process for finding strong arguments, and we needed a rule for exactly that.</p>
+<p>The model had already written four tests. They were all reasonable, but none of them told you what to aim for. Words like “good”, “important” and “strategic” carry half the decisions in any project, and a model will happily use them for weeks without ever saying what they mean.</p>
+<p>I made it start from the dictionary. Take the definition of a thesis, think about it in the abstract, and only then converge on a test.</p>
+<p>The dictionary says that a thesis is something put forward “to be maintained or proved”. The model stopped on “maintained”. You only have to maintain something if somebody is pushing against it, which means that a thesis needs an opponent. And from there it got to this:</p>
+<blockquote>
+<p>A good thesis is the boldest position that survives its strongest opponent.</p>
+</blockquote>
+<p>All four tests folded into that one sentence, and it went into the project’s rules the same day.</p>
+<p>Two days later we found its limit. If a document is only meant to explain something, the writer starts stretching the facts. So we kept it for theses.</p>
+<p>If you just ask a model what makes a good thesis, you’ll get the average of everything ever written about it. Start it from the definition and it has to work the answer out.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Take the dictionary definition of [word]. Apply abstract thinking to it. When that’s done, apply convergent thinking to give me one test for [the decision]. Then try to break your own test.</p></div></section><section class="part"><div class="part-text"><h2 id="3-hand-over-a-menu-of-ways-to-think">3. Hand over a menu of ways to think</h2>
+<p>I once asked for a round of digging. I wanted interesting questions, second-order effects, assumptions pulled apart. What I got was ten claims, steadily cut down by fact-checking.</p>
+<p>I pushed back, and the model diagnosed itself: “That’s a good truth process. It is not the digging process you asked for.”</p>
+<p>Fair. But if it knew that, why didn’t it dig? Because checking claims is a perfectly respectable way to spend a round, and it had no reason to stop and reach for anything else.</p>
+<p>This time I gave it a menu: divergent thinking, distillation, asking why, first principles, drawing links between ideas, and a few more. The model had to propose the order, tell me which ones to cut, and tell me what I’d missed. It also had to work out my goal from the questions I’d been asking.</p>
+<p>It got the goal right. I was trying to understand the system, not prove anything about it. Then it added seven techniques of its own, like asking what we’d expect to see if the opposite were true. It knew all of them before I typed a word.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Before you start, work out my goal from the questions I’ve asked and check it with me. Then apply these in whatever order you think is best: divergent thinking, distillation, abstraction, asking why, second-order effects, first principles, drawing links between ideas. Tell me which to cut and what I’ve left out.</p></div></section><section class="part"><div class="part-text"><h2 id="4-ask-for-pieces-that-combine-not-a-top-ten">4. Ask for pieces that combine, not a top ten</h2>
+<p>Give a model a long list of ideas and it’ll want to rank them. It feels productive, but every idea that loses takes its useful parts down with it.</p>
+<p>I had 102 product ideas, and I didn’t want a top ten. I asked for “a set of primitives which can be powerfully combined together with other primitives to become valuable data.”</p>
+<p>In other words, work out what the ideas are made of. The 102 came down to 11 pieces, with rules for joining them and a table of what each combination gives you. Once you have the pieces, you can build the idea that wasn’t on the list.</p>
+<p>I loved it. And then I archived it within a day.</p>
+<p>It turned out that the data design we already had covered every one of the 11, just under other names. Keeping both meant having two vocabularies for the same thing. So run the prompt, but check whether you already own the pieces.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Don’t rank these. Work out what each idea is made of, and derive a small set of pieces that can be combined to rebuild the good ideas and make new ones. Show me the most valuable combinations. Then tell me which pieces we already have under another name.</p></div></section><section class="part"><div class="part-text"><h2 id="5-start-the-message-with-experiment">5. Start the message with “Experiment:”</h2>
+<p>This is the most basic one here, and I’ve used it at least 15 times.</p>
+<p>Models treat what you say as an instruction. Say you float a half-formed idea. You’re not sure about it, you just want to see where it goes. Three messages later, it’s built into the plan and being defended as if you’d insisted on it.</p>
+<p>Putting “Experiment:” or “thought experiment:” in front tells the model which kind of remark it’s reading.</p>
+<p>I used it to ask whether simple claims really needed the same heavy checking we gave to complex ones. The model looked at what the process had actually caught, and said that a full cycle was “probably more than needed” for the simple ones. It also pointed out that one case wasn’t enough to settle it. Then it said it would note the question for later, and left the process alone.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Experiment: [your idea]. Stay uncommitted to it, and tell me where it breaks.</p></div></section><section class="part"><div class="part-text"><h2 id="6-drop-everything-thats-settled">6. Drop everything that’s settled</h2>
+<p>Long projects pile up decisions, and every new answer has to fit around all of them. Give it a few weeks, and everything you get is a small variation on what you decided at the start.</p>
+<p>When that happens, I clear the table:</p>
+<blockquote>
+<p>drop all assumptions, question what we have settled as truth (apart from hard facts that cannot possibly be misinterpreted or argued with)</p>
+</blockquote>
+<p>The model separated out the hard facts first. Then it found five things that we’d been treating as true, and they didn’t hold up.</p>
+<p>With only the facts left to reason from, it opened with this line about software that’s priced per user: “The seat was never a price for software. It was a price for human presence, and AI is removing the human.” The argument had gone stale by then, and this was a new way into it.</p>
+<p>Don’t drop the bracket when you use this. Without that exception for hard facts, the model throws out your evidence along with your assumptions.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Drop all assumptions. Question everything we’ve settled as true, apart from hard facts that can’t be misread or argued with. List what doesn’t survive. Then reason from what’s left.</p></div></section><h2 id="how-to-tell-which-one-you-need">How to tell which one you need</h2>
+<p>Look at the dull answer and ask what kind of thinking produced it.</p>
+<ul>
+<li><strong>It’s been ranking:</strong> ask for pieces.</li>
+<li><strong>It’s been checking:</strong> hand it the menu.</li>
+<li><strong>It’s been making an expensive thing cheaper:</strong> send it looking for the opposite.</li>
+<li><strong>It’s been leaning on a vague word:</strong> define the word.</li>
+<li><strong>Everything sounds like last week:</strong> clear the table.</li>
+</ul>
+<p>Parts of this are well-trodden. Researchers have published on <a href="https://arxiv.org/abs/2310.06117">getting a model to step back to the general question first</a> and on <a href="https://arxiv.org/abs/2402.03620">letting it choose its own reasoning steps</a>. The skill is in noticing which way of thinking has got stuck, and building a different one for the problem in front of you.</p>
+ </div>
+</div>
+<section class="more" aria-labelledby="more"><h2 id="more">More on using AI</h2><ul><li><a href="/writing/going-meta/">Going meta: seven ways to improve how you work with AI</a></li><li><a href="/writing/eight-things-you-can-feel-about-models/">Eight things you can feel once you’ve used models enough</a></li><li><a href="/writing/seven-rules-for-directing-agents/">Seven rules for directing agents</a></li><li><a href="/writing/six-ways-to-manage-yourself-while-agents-run/">Six ways to manage yourself while the agents run</a></li></ul></section>
+<nav class="after" aria-label="More content"><a href="/writing/">All writing</a></nav>
+</article>
+</main>
+<footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>
+<script src="/home-assets/copy.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven rules for directing agents — Nicholas Woo</title>
+<meta name="description" content="Getting ten agents to beat one comes down to what each of them knows, and what you keep from them.">
+<link rel="canonical" href="https://nicholaswoo.xyz/writing/seven-rules-for-directing-agents/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Woo">
+<meta property="og:title" content="Seven rules for directing agents — Nicholas Woo">
+<meta property="og:description" content="Getting ten agents to beat one comes down to what each of them knows, and what you keep from them.">
+<meta property="og:url" content="https://nicholaswoo.xyz/writing/seven-rules-for-directing-agents/">
+<meta property="og:image" content="https://nicholaswoo.xyz/portrait.png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Portrait of Nicholas Woo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@kaiiijju">
+<meta name="twitter:title" content="Seven rules for directing agents — Nicholas Woo">
+<meta name="twitter:description" content="Getting ten agents to beat one comes down to what each of them knows, and what you keep from them.">
+<meta name="twitter:image" content="https://nicholaswoo.xyz/portrait.png">
+<meta name="twitter:image:alt" content="Portrait of Nicholas Woo">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home-assets/site.css">
+<link rel="stylesheet" href="/home-assets/pages.css">
+<link rel="stylesheet" href="/home-assets/cases.css">
+<link rel="stylesheet" href="/home-assets/articles.css">
+</head>
+<body class="inner case article" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="/">Nicholas Woo</a>
+  <nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/#talk">Let's talk</a></nav>
+</header>
+<main id="main">
+<article class="wrap">
+<header class="page-head">
+<h1 class="title">Seven rules for directing agents</h1>
+<p class="dek">Getting ten agents to beat one comes down to what each of them knows, and what you keep from them.</p>
+<div class="tags"><span>Guide</span><span>Using AI</span></div>
+
+</header>
+<div class="bar">
+<div class="prose"><div class="intro"> <p>Starting ten agents is easy now. Getting ten agents to give you something better than one would is a lot harder.</p>
+<p>You’d think that comes down to how clever they are. Most of it doesn’t. It comes down to what each agent knows, whose work it’s checking, and what it thinks its job is.</p>
+<p>These are the rules I’ve ended up with. Most of them came from getting it wrong first.</p>
+</div><section class="part"><div class="part-text"><h2 id="1-choose-what-each-agent-doesnt-see">1. Choose what each agent doesn’t see</h2>
+<p>Everyone thinks about what to give an agent. What you leave out matters just as much.</p>
+<p>Say you want a judge to compare two drafts, and it finds out that one of them took six rounds of work. Now it’ll look for reasons to prefer that one. So I tell it “do not look up the process where by they were created”. All it has is two drafts, and it has to read them.</p>
+<p>Reruns work the same way. When I change a tool and want to know whether the change helped, the new run gets the original brief and nothing from the old one. If it can see the earlier draft, it’ll just edit that draft instead of writing its own.</p>
+<p>But you can take this too far. I’ve had strict separation between agents written into a project as a rule, and then had to undo it. Hide whatever would bias the answer, and give them everything else.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Compare these two drafts. Don’t look up how they were made, who made them or which came first. If you come across that information, tell me, because your judgment won’t count.</p></div></section><section class="part"><div class="part-text"><h2 id="2-get-a-different-model-family-to-check">2. Get a different model family to check</h2>
+<p>Asking Claude to check Claude feels like a second opinion. It’s closer to proofreading your own email.</p>
+<p>I have a number for this from one of my own tests. Models were checking claims for faults, and we already knew which faults were real, because a full process had confirmed them. Checkers from the same family as the writer missed 16% of them. Checkers from the other family missed 1.6%.</p>
+<p>That settled it for me. In my main project, where one family writes, the other one checks.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">This was written by another model. Find what’s wrong with it. For each problem, quote the line, say what’s wrong, and say what would happen if nobody fixed it.</p></div></section><section class="part"><div class="part-text"><h2 id="3-pass-on-your-context-not-the-models-plan">3. Pass on your context, not the model’s plan</h2>
+<p>Sooner or later a session gets too long, and you have to move the work to a new one. So you ask the old session for a handoff.</p>
+<p>What it writes you is its own plan. What it thinks the goal is, what it was about to do, and its theories about why. The new agent can’t tell any of that apart from what you said, so it reads the last model’s guesses as your orders and carries on building.</p>
+<p>That’s why I ask for something narrower: “capture all the context i gave you. not your plan, purely the context i provided you.” Now the new session starts from what I said, and it’s free to come up with a better plan than the last one had.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">I’m moving to a new session. Write down everything I told you: my goal, my constraints, my corrections, in my words where you can. Leave out your plan and your opinions. If something was your idea and I agreed to it, mark it that way.</p></div></section><section class="part"><div class="part-text"><h2 id="4-make-simulated-people-as-difficult-as-real-ones">4. Make simulated people as difficult as real ones</h2>
+<p>Having agents play your customers is a great trick, with one big flaw: they’re far too nice. They read everything, give you the benefit of the doubt, and find your idea interesting.</p>
+<p>I was testing a publication for people who trade crypto collectibles. The first set of simulated readers came back as confused beginners, who needed help with their wallets and protection from scams.</p>
+<p>The readers I wanted were nothing like that. They know the risks, they’ve been burned before, and they assume that everyone is selling them something.</p>
+<p>So I had the model go and read what real people in that scene were posting, then rebuild the readers: “ground yourself in nft and crypto jadedness and watchfulness, then check subagent personas”.</p>
+<p>The new ones turned the product down. That’s a lot more useful than being told it’s interesting.</p>
+<p>It’s still a simulation, though. Use it to find problems, not as proof that anybody wants the thing.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Before you play this person, find out how people like them actually talk: what they complain about, what they’ve been burned by, what they’d ignore. Then react as someone busy who owes me nothing. Tell me the moment you’d stop reading.</p></div></section><section class="part"><div class="part-text"><h2 id="5-split-finding-problems-from-fixing-them">5. Split finding problems from fixing them</h2>
+<p>Ask for a critique, and the model hands you the problems with the fixes already attached. Very convenient. Twelve problems arrive with twelve small patches, you accept them one by one, and you never notice that five of them were the same problem.</p>
+<p>I had reviews from two models on a set of definitions. Instead of applying them, I had a third agent merge the two into a single list and “Leave out the fixes”, so that we’d “avoid the mistake of accepting proposed small fixes to problems that need more thinking through”.</p>
+<p>The merged list ended with a section for problems that looked like one deeper problem. Then I asked for another agent to take that list and fix the whole thing at once.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">List every problem you find, and don’t suggest any fixes. For each one, say what’s wrong, where, and what it would cause. At the end, group the ones that could share a single cause.</p></div></section><section class="part"><div class="part-text"><h2 id="6-decide-what-good-looks-like-before-anyone-judges">6. Decide what good looks like before anyone judges</h2>
+<p>Send five agents off to find “the strongest idea”, and each one brings its own definition of strong. Usually that means the one that’s easiest to defend. So you get five safe answers and a feeling of agreement.</p>
+<p>Before one round like that, I stopped and wrote: “I want to define what a strong and compelling argument means, so that we can avoid coming back with safe but boring and dull statements”. It takes a few minutes, and it’s the cheapest step in the whole process.</p>
+<p>It works on vague names too. Before using a “storytelling check”, I had the model propose exactly what it was. It proposed checking whether the reader wants to read the next part, and that’s something an agent can actually look for.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Before anyone starts, propose what “good” means for this task. Give me one example that passes and one that looks good and should fail. We’ll agree on it first, then every agent gets the same definition.</p></div></section><section class="part"><div class="part-text"><h2 id="7-measure-what-delegating-costs-you">7. Measure what delegating costs you</h2>
+<p>Splitting work across cheaper agents is supposed to save money. I believed that too, until I asked “why not measure tokens?”</p>
+<p>We ran one small job both ways. Done directly, it took about 129,000 tokens. Delegated, it took about 948,000, roughly seven times as many. On other runs, delegating used between two and five times as many.</p>
+<p>Where does it all go? Every agent has to be briefed, read its files, and report back. Then somebody has to read the report.</p>
+<p>To be fair, tokens aren’t the same as money. Cheaper models cost less for each one, and some text gets reused at a discount. But it was enough to change my rule. If one short script can finish the job, it stays in the main session. Agents are for work that splits cleanly, or for when I need a judgment from something that hasn’t seen what I’ve seen.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Before you split this up, tell me what each agent would do, what it has to read first, and why one session can’t do it. If the briefing is longer than the work, do it yourself.</p></div></section><h2 id="the-pattern-behind-all-seven">The pattern behind all seven</h2>
+<p>Agents tend to believe what they’re handed. So directing them is mostly deciding what reaches whom: what the judge can’t see, what the new session inherits, what the critic has to keep to itself.</p>
+<p>If you only take one of these, take the second and get another model family to check, because you can try it this afternoon with two browser tabs.</p>
+ </div>
+</div>
+<section class="more" aria-labelledby="more"><h2 id="more">More on using AI</h2><ul><li><a href="/writing/six-prompts-that-change-how-a-model-thinks/">Six prompts that change how a model thinks</a></li><li><a href="/writing/going-meta/">Going meta: seven ways to improve how you work with AI</a></li><li><a href="/writing/eight-things-you-can-feel-about-models/">Eight things you can feel once you’ve used models enough</a></li><li><a href="/writing/six-ways-to-manage-yourself-while-agents-run/">Six ways to manage yourself while the agents run</a></li></ul></section>
+<nav class="after" aria-label="More content"><a href="/writing/">All writing</a></nav>
+</article>
+</main>
+<footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>
+<script src="/home-assets/copy.js" defer></script>
+</body>
+</html>

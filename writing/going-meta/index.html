@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going meta: seven ways to improve how you work with AI — Nicholas Woo</title>
+<meta name="description" content="Going meta means improving whatever produces the result: the prompt, the rules, the tools or the process.">
+<link rel="canonical" href="https://nicholaswoo.xyz/writing/going-meta/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Woo">
+<meta property="og:title" content="Going meta: seven ways to improve how you work with AI — Nicholas Woo">
+<meta property="og:description" content="Going meta means improving whatever produces the result: the prompt, the rules, the tools or the process.">
+<meta property="og:url" content="https://nicholaswoo.xyz/writing/going-meta/">
+<meta property="og:image" content="https://nicholaswoo.xyz/portrait.png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Portrait of Nicholas Woo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@kaiiijju">
+<meta name="twitter:title" content="Going meta: seven ways to improve how you work with AI — Nicholas Woo">
+<meta name="twitter:description" content="Going meta means improving whatever produces the result: the prompt, the rules, the tools or the process.">
+<meta name="twitter:image" content="https://nicholaswoo.xyz/portrait.png">
+<meta name="twitter:image:alt" content="Portrait of Nicholas Woo">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home-assets/site.css">
+<link rel="stylesheet" href="/home-assets/pages.css">
+<link rel="stylesheet" href="/home-assets/cases.css">
+<link rel="stylesheet" href="/home-assets/articles.css">
+</head>
+<body class="inner case article" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="/">Nicholas Woo</a>
+  <nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/#talk">Let's talk</a></nav>
+</header>
+<main id="main">
+<article class="wrap">
+<header class="page-head">
+<h1 class="title">Going meta: seven ways to improve how you work with AI</h1>
+<p class="dek">Going meta means improving whatever produces the result: the prompt, the rules, the tools or the process.</p>
+<div class="tags"><span>Guide</span><span>Using AI</span></div>
+
+</header>
+<div class="bar">
+<div class="prose"><div class="intro"> <p>Say a model gives you a bad draft. You can fix the draft. Or you can fix the instructions that wrote it, and every draft after that gets better too.</p>
+<p>That second move is what I call going meta. You go up a level, from the task to whatever is producing the result, and you work on that. It might be the prompt, a rule, a tool, or the way the model was told to think about the problem.</p>
+<p>Then you can go up again. If an agent can do research, it can research how to do better research. If you have a check that finds problems, you can check the check.</p>
+<p>If I have a philosophy for working with AI, this is it, and the reason is leverage. Fix one output and you have one better output. Fix what produces it and you’ve improved everything that comes after.</p>
+<p>People have always known this. It just used to cost too much. Nobody rebuilds their whole process over one bad paragraph when rebuilding takes a week. With AI, the process is mostly text, and the thing that wrote it can rewrite it. Going up a level often takes me one sentence.</p>
+<p>It also matters more now. Agents run the same instructions over and over, so a flaw in them turns up everywhere, and so does a fix.</p>
+<p>Here are seven ways to do it, including when to stop.</p>
+</div><section class="part"><div class="part-text"><h2 id="1-run-a-blind-spot-pass-on-your-blind-spot-pass">1. Run a blind spot pass on your blind spot pass</h2>
+<p>Asking a model “what am I missing?” is one of the best prompts there is, and plenty of people use it. But it has a catch: the question you ask decides which gaps you can find.</p>
+<p>I was building an overview of a market, where anything missed early would be expensive later. So I ran a blind spot pass over the facts we’d left out. Then I read the question that the model had written for it. It asked what those facts showed about how companies behave, and why.</p>
+<blockquote>
+<p>This is a very specific question. Are there any other blind spots which other types of questions might reveal?</p>
+</blockquote>
+<p>There were. Because it only asked for causes, it had told the models reading the facts to skip anything that was just a description. That included the money: costs, margins, customer counts, contract values.</p>
+<p>The left-out facts held 511 about money, against 87 in what the models had seen. So the pass that was meant to find our blind spots had a blind spot the size of the whole economic side.</p>
+<p>Now I ask two questions. What are we missing? And what was that question too narrow to catch?</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Here’s the question you just used to look for blind spots. What kinds of gaps could it never find, because of how it’s worded? Write the questions that would find them.</p></div></section><section class="part"><div class="part-text"><h2 id="2-put-your-guardrails-on-trial">2. Put your guardrails on trial</h2>
+<p>Something goes wrong, so you add a rule to stop it happening again. It’s the natural fix, and it’s easy to forget that rules have side effects.</p>
+<p>I had a process for working out what makes a company different from its rivals. One run was flawed, so we added guardrails. The next run came back timid, with a handful of very narrow differences.</p>
+<p>We’d just added those guardrails, so I asked: “did the guardrails play a part in this overly narrow positioning?”</p>
+<p>They were a major cause. The rules tested one feature against one competitor at a time, and only kept what could be proved in that comparison. So if a strength came from several things working together, it had no way of passing. What the evidence said was “only a few narrow differences can be stated as proven today”. The process had quietly turned that into “this company only has a few differences that matter”.</p>
+<p>Then I sent the model to check the later stages, because their guardrails could have the same problem. When the output is off, the safeguards are suspects too.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">This output is too [narrow, safe, long]. Go through the rules and checks we added, and tell me which of them could have caused it. Then check whether the later stages have the same problem.</p></div></section><section class="part"><div class="part-text"><h2 id="3-use-the-tool-to-improve-the-tool">3. Use the tool to improve the tool</h2>
+<p>I was collecting ways to scrape the web, and typed this:</p>
+<blockquote>
+<p>can do this in meta-layers. scrape the internet to get better at scraping.</p>
+</blockquote>
+<p>The model misread me at first, so I spelled it out: find the search tools and procedures that help us find better scraping tools. It ended up building something that hunts for tools, on top of the tools themselves.</p>
+<p>This works on more than scraping. Anything that does research can research how to do research, and anything that reviews can review its own instructions. Each round makes the next one better, which is why I’d do it early in a project, while there’s still a lot of work left to benefit.</p>
+<p>Just keep the goal in sight. That project later drifted into something else, and improving the tool has no natural end.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Before you start on [the task], use the same method to find better ways of doing [the task]. Show me what you’d change, then do the job with the improved version.</p></div></section><section class="part"><div class="part-text"><h2 id="4-fix-the-rule-that-caused-the-mistake">4. Fix the rule that caused the mistake</h2>
+<p>One of my projects had grown 34,000 lines of documentation about its own documentation. Goddammit.</p>
+<p>The obvious move was to delete it all. Instead, I typed “Investigate what caused this.”</p>
+<p>The answer was me. I didn’t trust the agents, so I’d set rules that every step had to leave written proof, and that nothing could be edited afterwards. The agents had done what they were told.</p>
+<p>Say I’d deleted the files and left those rules alone. They’d have started writing them all over again. So it was the rules that had to change.</p>
+<p>It works on small things too. Every reply in one project began with a line announcing its “session intent”, so I asked where that came from. It was two lines in an instructions file.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Don’t fix this yet. Trace it back: which instruction, rule or earlier step produced it? Show me the exact line. Then propose a change there, and tell me what else that change would affect.</p></div></section><section class="part"><div class="part-text"><h2 id="5-change-one-thing-and-compare">5. Change one thing and compare</h2>
+<p>Look at your setup. A style guide, a reference pack, a planning stage. You added each of them for a reason, but have you ever seen the output without it?</p>
+<p>Most setups are full of clever parts that have never been tested, so I take parts out. I’ve had two writers work from one plan, one with the writing reference pack and one without. I’ve asked for a piece to be written without my writing plugin. I’ve asked for a whole process to be rerun without its argument plan, to “see if having an argument tree really makes a difference.”</p>
+<p>Two things make this work. Everything else has to stay the same, and you have to judge the results without knowing which is which.</p>
+<p>I once compared two versions of a writing tool blind, and my note was “a looks like nothing has changed at all”. The update had done nothing I could see, and I’d never have noticed if I’d known which version was the new one.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Run this twice from the same brief. Change only [the one part]. Label the results A and B without telling me which is which, and keep the answer until I’ve picked.</p></div></section><section class="part"><div class="part-text"><h2 id="6-mine-your-own-chat-history">6. Mine your own chat history</h2>
+<p>Your old chats are the best record there is of how you work. Every correction you’ve made is in there, often the same one a dozen times. So is every prompt that worked and got forgotten.</p>
+<p>I send models through mine with specific jobs. Find the moments where I had a problem with how the AI used data. Find my best prompts, with the original wording and how it affected the result. What comes back turns into rules, skills and reference files, and they’re built from what I did, not from what I think I do.</p>
+<p>One warning: models like to take credit, and they also like to give it to you. When I did this for my own techniques, I had every find sorted by who came up with it: me, the model, or a bit of both. That way I know which habits are mine to build on, and what to credit to the model.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Go through these chats and find every time I corrected you. Quote my exact words. Group the corrections that repeat, and for each group propose one rule that would have prevented it. Mark which ideas were mine and which were yours.</p></div></section><section class="part"><div class="part-text"><h2 id="7-know-when-to-come-back-down">7. Know when to come back down</h2>
+<p>Going up a level feels like progress even when it isn’t.</p>
+<p>I once had a model design a whole layer of building blocks for a product. The next day I asked, “in the first place, is this even necessary?” The model checked, and the design underneath already did the job. The new layer was “costing more than it gives”. We archived it.</p>
+<p>So how do you know when to stop? For prompts, I have a rule. If a prompt works on any subject, it stays a prompt. It only becomes a skill, with steps and files, once a particular field makes the process specific enough to be worth writing down.</p>
+<p>For everything else, I ask whether going up a level will change what I do next. If it won’t, I stay where I am and do the work.</p>
+</div><div class="take copy"><p><strong>Copy this:</strong></p><p class="copy-text">Is this extra layer necessary? Show me what it adds that we don’t already have, and what it costs us to keep. If the answer is nothing, tell me how to remove it.</p></div></section><h2 id="start-with-the-last-thing-that-annoyed-you">Start with the last thing that annoyed you</h2>
+<p>You don’t need a system for this. Take the last output that annoyed you, and before you fix it, ask what produced it. Then work on that.</p>
+ </div>
+</div>
+<section class="more" aria-labelledby="more"><h2 id="more">More on using AI</h2><ul><li><a href="/writing/six-prompts-that-change-how-a-model-thinks/">Six prompts that change how a model thinks</a></li><li><a href="/writing/eight-things-you-can-feel-about-models/">Eight things you can feel once you’ve used models enough</a></li><li><a href="/writing/seven-rules-for-directing-agents/">Seven rules for directing agents</a></li><li><a href="/writing/six-ways-to-manage-yourself-while-agents-run/">Six ways to manage yourself while the agents run</a></li></ul></section>
+<nav class="after" aria-label="More content"><a href="/writing/">All writing</a></nav>
+</article>
+</main>
+<footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>
+<script src="/home-assets/copy.js" defer></script>
+</body>
+</html>
