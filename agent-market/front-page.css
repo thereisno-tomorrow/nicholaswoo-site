@@ -1,0 +1,42 @@
+/* What only The Agent Market's front page has (front_page.py). Loaded after series-page.css, which gives both pages their type, the --space
+   around every dividing line and the two equal columns; change those there. */
+.hero .chapter-actions { max-inline-size: none; margin: 1.6rem 0 0; color: var(--ink); font-size: 1rem; }
+.hero .chapter-actions a + a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+.chapter-words { margin-block-end: 0; }   /* no song follows the words here, so on a phone the space to the next line stays even */
+.chapter h2, .answers h2 { font-size: clamp(2.125rem, 3.4vw, 2.75rem); }
+.chapter h2 a, .answers h2 a { text-decoration: none; }
+.chapter h2 a:hover, .answers h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.door-label { color: var(--muted); font: 700 .9375rem/1.2 var(--sans); font-stretch: 88%; }
+.door-label + h2 { margin-top: .7rem; }
+
+/* a series' parts, a ruled row each: number, title, minutes */
+.parts { margin: clamp(2rem, 4vw, 2.75rem) 0 0; padding: 0; list-style: none; }
+.parts li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; column-gap: .6rem; align-items: baseline; padding-block: .55rem; border-top: 1px solid var(--rule); }
+.parts a { padding-block: .3rem; font: 700 1.0625rem/1.25 var(--sans); font-stretch: 90%; letter-spacing: -.01em; text-decoration: none; text-wrap: pretty; }
+.parts a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.part-number { color: var(--muted); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.part-time { color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.answers { max-inline-size: 57.5rem; margin-inline: auto; padding-block: var(--space); border-top: 1px solid var(--rule); }
+.answers > div + div { margin-top: 2rem; }
+.answers .parts { margin-top: .7rem; }
+.answers .parts li { display: block; }
+.answers .parts a { display: inline-block; }
+
+/* the footer keeps the page's own edges */
+.page.footer { max-inline-size: 57.5rem; }
+
+@media (min-width: 47.01rem) {
+  /* the lead essay's picture runs the full height of its words, cropped to the bill, so the lead is the largest thing below the hero */
+  #lead-essay .chapter-main { grid-template-rows: auto; grid-template-areas: "words cover"; }
+  #lead-essay .chapter-cover { position: relative; min-block-size: 100%; }
+  #lead-essay .chapter-cover img { position: absolute; inset: 0; block-size: 100%; object-fit: cover; object-position: 72% 50%; }
+  /* the hero's two columns reach the same edges as everything below */
+  .hero--courier { justify-content: space-between; }
+  .parts { display: grid; grid-template-columns: var(--halves); grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; column-gap: var(--gap); }
+  .answers { display: grid; grid-template-columns: var(--halves); column-gap: var(--gap); }
+  .answers > div + div { margin-top: 0; }
+  .answers .parts { display: block; }
+}
