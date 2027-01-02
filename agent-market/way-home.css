@@ -1,0 +1,16 @@
+/* The way back to Nic's homepage beside The Agent Market's name, and the link up from an answer page (way_home.py). */
+.brand { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
+.brand-home { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--muted); font: 500 .75rem/1.5 var(--meta, var(--mono)); letter-spacing: .03em; text-decoration: none; white-space: nowrap; }
+.brand-home::after { content: "/"; margin-inline-start: .7rem; }
+.brand-home:is(:hover, :focus-visible) { color: var(--paper, currentColor); text-decoration: underline; text-underline-offset: .3em; }
+.way-up { margin: 0 0 .75rem; }
+.way-up a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--muted); text-decoration: none; }
+.way-up a:is(:hover, :focus-visible) { color: var(--paper); text-decoration: underline; text-underline-offset: .3em; }
+.end, .footer { flex-wrap: wrap; }
+/* A phone has no room for both side by side: the way home sits above the name, inside the same bar. */
+@media (max-width: 47rem) {
+  .brand { flex-direction: column; align-items: flex-start; gap: 0; }
+  .brand-home { min-block-size: 1.5rem; font-size: .6875rem; }
+  .brand-home::after { content: none; }
+  .brand .wordmark { min-block-size: 1.5rem; display: inline-flex; align-items: center; }
+}
