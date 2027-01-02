@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Strategic synthesis · Nicholas Woo</title><meta name="description" content="This is the system behind The Agent Market, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments."><meta property="og:title" content="Strategic synthesis"><meta property="og:description" content="This is the system behind The Agent Market, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments."><link rel="icon" href="data:,"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/agent-market/reader-theme.js"></script><title>Computational argumentation for strategy, with LLMs · Nicholas Woo</title><meta name="description" content="This is the system behind The Agent Market, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments."><meta property="og:title" content="Computational argumentation for strategy, with LLMs"><meta property="og:description" content="This is the system behind The Agent Market, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments."><link rel="icon" href="data:,"><link rel="stylesheet" href="/agent-market/article.css"><link rel="stylesheet" href="/agent-market/release.css"><link rel="stylesheet" href="/agent-market/blank.css"><link rel="stylesheet" href="/agent-market/reader-layout.css"><link rel="stylesheet" href="/agent-market/reader-theme.css"><link rel="stylesheet" href="/agent-market/reference-pages.css">
 <link rel="canonical" href="https://nicholaswoo.xyz/strategic-synthesis/"><meta property="og:type" content="website"><meta property="og:url" content="https://nicholaswoo.xyz/strategic-synthesis/"><meta property="og:image" content="https://nicholaswoo.xyz/strategic-synthesis/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ink drawing of a tiger above a rocky shoreline, with Singapore&#x27;s skyline behind."><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home-assets/site.css">
 <link rel="stylesheet" href="/home-assets/pages.css">
 <link rel="stylesheet" href="/home-assets/synthesis.css">
+<link rel="stylesheet" href="/home-assets/story.css">
 </head><body class="release inner synthesis" id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="masthead">
   <a class="wordmark" href="/">Nicholas Woo</a>
   <nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/#talk">Let's talk</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -18,75 +19,172 @@
 </button></nav>
 </header>
 <div class="subbar"><nav aria-label="Section"><a href="/strategic-synthesis/" aria-current="page">System</a><a href="/agent-market/">The Agent Market</a></nav></div>
-<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><h1>Strategic synthesis</h1></header><div class="prose"><details class="contents contents-mobile" id="contents"><summary class="meta">Contents</summary><ol><li><a href="#what-i-brought-to-the-argument">What I brought to the argument</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</a></li>
-<li><a href="#does-it-work">Does it work?</a></li>
-<li><a href="#use-it-or-check-it">Use it, or check it</a></li>
-<li><a href="#footnote-label">Notes</a></li></ol></details>
-<p>This is the system behind <a href="/agent-market/">The Agent Market</a>, my analysis of the companies selling AI agents to businesses. It gathers checked facts about a market, has one AI model build arguments from them, and has a rival model attack those arguments.</p>
-<p>The pieces come from older places, among them how intelligence analysts weigh a source and how red teams attack a plan, and a note under each step says where (<a href="/strategic-synthesis/how-i-teach-my-agents/">the full account</a>). What's mine is the job I've put them to: a market argument that a rival model has tried to break, and what that showed about how models fail.</p>
-<p>I formed the big ideas in the analysis and connected them. The models did most of the reading, drafting and checking, under my direction.</p>
-<p>Since 23 November I've sent them more than 4,000 messages and made nearly 700 recorded decisions: what counts as evidence, which arguments to keep, what the essays claim, and how they should sound. <em>Billions</em> went through eight drafts. I rewrote part of it by hand, and my edits became the writing standard for the rest of the series.</p>
-<p>It's a lab, not a production line. I built it to find out how models fail and what fixes that, so cost was never what I tuned for: a full write, attack and revision of one claim ran from a few hundred thousand to about two million tokens, and the pipeline grew to nearly 300 scripts along the way. The part meant to travel is <a href="/strategic-synthesis/method-kit/">the method kit</a>: six rules, a judging standard and two small scripts.</p>
-<p>Left to themselves, the models hedged, dropped good claims and wrote essays nobody would finish. Most of my work was spotting that, finding the cause and sending it back.</p>
-
-<section class="section-chapter"><h2 id="what-i-brought-to-the-argument">What I brought to the argument</h2>
-<p><strong>Insurance becomes the price of entry.</strong> My argument was that an agent company will have to be insurable: good enough to be measured, and covered, so it can promise to pay for its agent's mistakes. Once one seller makes that promise, the others have to match it, and the ones that can't get cover drop out. That's <a href="/agent-market/saaspocalypse/">SaaSpocalypse</a>.</p>
-<p><strong>Then insurance stops protecting anyone.</strong> If every seller left is insured, a customer can swap one for another. So I asked who the customer would keep even when an insured rival turns up. I call that seller the double champ, and <a href="/agent-market/double-champ/">the last main essay</a> is about how to become one.</p>
-<p><strong>The models forgot that a person decides.</strong> They kept asking whether a company could leave its software supplier. I asked whether the executive making that call had any reason to, given what they'd risk. We traced the gap to what the models had been given: of 309 facts about who decides and what they stand to gain or lose, 262 had been left out. I had the arguments built from the whole collection instead.</p>
-</section>
-<section class="section-chapter"><h2 id="how-it-works">How it works</h2>
-<p><strong>It starts with what companies said.</strong> I set one rule for evidence: a fact is what one named source said, in its own words, with a link. If Salesforce says most of its large customers run agents, the fact is that Salesforce said it. The open data holds 6,814 checked facts, and nothing else counts as evidence. A model can't use what it remembers.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
-<p><strong>One model argues, and a rival attacks.</strong> A Claude model builds an argument as a tree: one claim at the top, and under it the points that have to hold for the claim to hold. Then a GPT model tries to break it.<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup> After three attacks in a row missed evidence the writer left out, I had a script hand the attacker facts the writer hadn't used.<sup><a href="#user-content-fn-3" id="user-content-fnref-3" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup></p>
-<p><strong>One written standard decides what fails.</strong> I ruled that only a major hole fails a claim. The writer and the judge both get that standard word for word.<sup><a href="#user-content-fn-4" id="user-content-fnref-4" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
-<p>Here's one attack that worked. A Claude model argued that an agent company gains no special access by connecting to many companies' records, because each record holder lets outsiders in on the same terms. The GPT model was handed 86 facts the writer hadn't cited. Three of them, from Slack, Procore and Veeva, showed holders treating some kinds of outsider differently from others. So the argument changed, and you can read it in <a href="/agent-market/trees/the-pure-agent-companys-position/">the tree on the pure agent company's position</a>.</p>
-<p><a href="/strategic-synthesis/arguments-you-can-open/">Arguments you can open</a> is the full account, including the idea that didn't work out as I planned.</p>
-</section>
-<section class="section-chapter"><h2 id="how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</h2>
-<p><strong>They withdrew good claims.</strong> The cause was my own brief, which praised withdrawing as a good result. Under that brief, all three claims a check sent back were withdrawn. Once the line came out, all five were kept.</p>
-<p><strong>The judges faulted everything.</strong> With no written standard, they failed claims for any evidence that was missing. The standard fixed that, and then a thesis passed that told agent companies to promise Zendesk they'd stay out of its business. No founder would do that. So the standard now also asks whether the person named would really do it.</p>
-<p><strong>They all missed the same obvious thing.</strong> An argument said a buyer's cheapest adequate option caps what an agent company can charge. It passed every check and was copied into eight other trees. I asked what it rested on, and then said that people pay more for what they trust. A model went back through 23 trees looking for forces like that, and a second model confirmed 81 major faults.</p>
-<p><a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a> pairs each way the models went wrong with the move I use against it. <a href="/strategic-synthesis/how-a-brief-is-built/">How a brief is built and run</a> is the procedure. <a href="/strategic-synthesis/the-brief/">Most of what looks like model behaviour comes from the brief</a> is the short version, with four findings and their numbers. <a href="/strategic-synthesis/a-quality-bar/">A quality bar has to name what experts catch</a> applies the method to an agent doing positioning work.</p>
-</section>
-<section class="section-chapter"><h2 id="does-it-work">Does it work?</h2>
-<p>I tested it on ten questions about the market. One strong model answered each question twice: once from the facts alone, and once from the facts plus the claims this system had built and checked. Rival models compared the answers without knowing which was which.</p>
-<p>In the first round the checked claims won 6 of the 10 questions and lost 3. In the second, every writer also got my reasoning techniques. The claims then won 8 and lost none, and the techniques on their own added nothing.</p>
-<p>Models judged that, not people. Nobody who works in this market has reviewed the claims yet. The checks show that a source said something, which doesn't make it true, and about six in ten of the facts are a seller talking about itself. The essays in Algernon's series are newer than the rest, and no rival model has attacked the finished essays.</p>
-</section>
-<section class="section-chapter"><h2 id="use-it-or-check-it">Use it, or check it</h2>
-<ul>
-<li><a href="/strategic-synthesis/instincts/">Twelve instincts about models</a>: what heavy use of Claude and GPT models taught me to notice, and the move each one led to.</li>
-<li><a href="/strategic-synthesis/the-ideas/">The ideas behind the system</a>: ten ideas about how reasoning works, what each built, and what the record shows.</li>
-<li><a href="/strategic-synthesis/claims-help/">Claims help</a>: why the kept claims made the answers better, read through the City of Agentic Enterprise. <a href="/strategic-synthesis/city/tour/">Take the tour of the city</a> or <a href="/strategic-synthesis/city/">explore it freely</a>.</li>
-<li><a href="/strategic-synthesis/all-the-work/">All the work</a>: every piece on the site, in one list.</li>
-<li><a href="/strategic-synthesis/limits/">What this work doesn't show yet</a>: the limits, in one place.</li>
-<li><a href="/strategic-synthesis/the-standards/">The standards behind it</a>: the rules, where they came from, and what I tried and dropped.</li>
-<li><a href="/strategic-synthesis/method-kit/">The method kit</a>: six rules, the judging standard, two small scripts and a worked example you can run.</li>
-<li><a href="/open-data/">The open data</a>: every fact, with its source, to download.</li>
-<li><a href="/agent-market/trees/">The argument trees</a>: the reasoning, with the points that broke still marked.</li>
-<li><a href="/strategic-synthesis/for-your-ai/">Files for your AI</a>: the long documentation, written for a model to read. Give it to yours and ask which claims are weakest.</li>
-</ul>
-</section><section data-footnotes="" class="footnotes" id="notes"><h2 id="footnote-label" class="notes-title">Notes</h2>
-<ol>
-<li id="user-content-fn-1">
-<p>Intelligence analysts already keep what a source said apart from whether it is true. Richards Heuer tells them to weigh a source's motive and opportunity to deceive (<em>Psychology of Intelligence Analysis</em>), and Intelligence Community Directive 203, issued by the US Director of National Intelligence, asks for each source's access, motive and possible bias. Here the same discipline is the storage unit: a fact is only that a named source said it, and the models may argue from nothing else. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
-</li>
-<li id="user-content-fn-2">
-<p>Rumelt argues for a red team that tries to "take it down" (<em>The Crux</em>, 2022), though he lets the same people design and attack. Here the attacker is from a different model family. No study I found tests checkers from different groups finding different faults. <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
-</li>
-<li id="user-content-fn-3">
-<p>People testing a hypothesis tend to look at the cases where it predicts a positive result (Klayman and Ha, 1987, <em>Psychological Review</em>). Here a script hands the attacker facts the writer didn't choose. No study I found tests that. <a href="#user-content-fnref-3" data-footnote-backref="" aria-label="Back to reference 3" class="data-footnote-backref">↩</a></p>
-</li>
-<li id="user-content-fn-4">
-<p>Reliability studies suggest rubrics can help raters read the same work more consistently (Reddy and Andrade, 2010), and fixed actuarial rules beat clinical judgement on prediction (Dawes, Faust and Meehl, 1989, <em>Science</em>). Here the writer and the judge get the same standard word for word, and it holds one rule. <a href="#user-content-fnref-4" data-footnote-backref="" aria-label="Back to reference 4" class="data-footnote-backref">↩</a></p>
-</li>
-</ol>
-</section></div></article><aside class="contents"><nav class="contents-inner" aria-label="Contents"><p class="toc-label meta">Contents</p><ul><li><a href="#what-i-brought-to-the-argument">What I brought to the argument</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#how-the-models-went-wrong-and-what-i-changed">How the models went wrong, and what I changed</a></li>
-<li><a href="#does-it-work">Does it work?</a></li>
-<li><a href="#use-it-or-check-it">Use it, or check it</a></li>
-<li><a href="#footnote-label">Notes</a></li></ul></nav></aside></main>
+<main class="layout plain-grid reference-page" id="main-content"><article class="article"><header class="article-head"><p class="label">Strategic Synthesis</p><h1>Computational argumentation for strategy, with LLMs</h1></header>
+  <div class="synth">
+    <div class="intro-text">
+      <p class="lede">Deductive logic asks whether a conclusion must follow. Argumentation theory asks another question: when is a conclusion reasonable to hold, if the evidence is incomplete and someone can always object?</p>
+      <p class="lede">It goes back to Aristotle. Stephen Toulmin mapped the parts of an argument in 1958, and in 1995 Phan Minh Dung showed how a machine could work out which arguments stand.</p>
+      <p class="lede">Strategy is that kind of question: you can't prove it, and someone can always object. Language models can now write the arguments and attack them, but left alone they summarise instead of strategising. So I worked out how a strategic argument is built, and taught them to build one for a whole market: <a href="/agent-market/">the market for AI agents</a>.</p>
+    </div>
+    <div class="build" id="build">
+      <figure class="board">
+        <div class="stage">
+          <canvas aria-hidden="true"></canvas>
+          <div class="one-claim" id="one-claim">
+            <p class="block">Connecting to many companies' software gives an agent company no special access, because <del>each of them lets outsiders in on the same terms.</del> <ins>each of them decides which kinds of outsider get in, and a rival of the same kind gets the same access.</ins></p>
+            <ul class="under">
+              <li><b>Workday</b> makes outside agents register, and tracks their use for billing.</li>
+              <li><b>ServiceNow</b> makes an administrator register every outside agent.</li>
+              <li><b>Microsoft</b> does the same for its Dynamics 365 software.</li>
+              <li><b>Atlassian</b> already lets ChatGPT create tasks in Jira.</li>
+            </ul>
+            <ul class="against">
+              <li><b>Slack</b> limits how fast some outside apps read messages, and exempts others.</li>
+              <li><b>Procore</b> switches partner access on one app at a time.</li>
+              <li><b>Veeva</b> sent listed competitors to a separate agreement.</li>
+            </ul>
+          </div>
+          <div class="wall" id="wall">
+            <div class="course ground" data-at="4.3"><i></i><i></i><i></i><i></i></div>
+            <div class="course small">
+              <p data-at="4.46">Anyone can build a first agent in weeks.</p>
+              <p data-at="4.34">Connecting to many companies' software gives no special access.</p>
+              <p data-at="4.52">A rival would have to redo the setup, approvals and upkeep.</p>
+              <p data-at="4.58">Better models don't make that work go away.</p>
+            </div>
+            <div class="course mortar">
+              <span data-at="5.35">Who gains, and who loses?</span>
+              <span data-at="5.45">Who can walk away?</span>
+              <span data-at="5.55">Who really decides?</span>
+              <span data-at="5.65">How will others respond?</span>
+            </div>
+            <div class="course bigger">
+              <p class="echo" data-at="4.85" data-off="5.2">Agents are easy to build, and connecting them gives no special access.</p>
+              <p data-at="5.85">Neither the agent nor its connections are an edge.</p>
+              <p data-at="6.4">The edge is the work already done at each customer.</p>
+            </div>
+            <div class="course top">
+              <p data-at="6.8">What keeps a customer is the work a rival would have to redo, not the agent.</p>
+            </div>
+          </div>
+          <div class="culprit" id="culprit">
+            <p class="block" data-at="7.2">A buyer's cheapest good-enough option caps what you can charge.</p>
+            <p class="objection" data-at="7.42">But people pay more for what they trust.</p>
+          </div>
+          <div class="judge" id="judge">
+            <div>
+              <p data-at="8.3">Some evidence is missing.</p>
+              <p data-at="8.38">Someone could disagree.</p>
+              <p data-at="8.46">It's obvious.</p>
+              <p class="verdict" data-at="8.56">The claim stands</p>
+            </div>
+            <div class="major">
+              <p data-at="8.66">It's false.</p>
+              <p data-at="8.74">It leads to the wrong choice.</p>
+              <p data-at="8.82">No sensible seller would do it.</p>
+              <p class="verdict" data-at="8.92"><span>The claim falls</span></p>
+            </div>
+          </div>
+        </div>
+        <figcaption><b id="board-n">6,814</b> <span id="board-what">checked facts about one market</span><span class="note" id="board-note">Two rival model families check the facts against their sources, to catch hallucinations.</span></figcaption>
+      </figure>
+      <ol class="steps">
+        <li data-n="6,814" data-what="checked facts about one market">
+          <p class="label">Problem</p>
+          <h2 class="say">There's too much here for AI to reason about well in one go.</h2>
+          <p>Each dot is one checked fact about the AI agent market, sorted by who it's about and what it tells you. Ask a model for a strategy and it has to weigh all of them at once.</p>
+          <p class="point">It's trickier than it looks.</p>
+          <p>The costliest mistake is a fact nobody looked for. Miss a whole area, like the service firms that set agents up, and you'd only find out after the claims were built, when all that work is moot.</p>
+          <p>So before building any, I ran blind-spot passes, then a blind-spot pass on those. Two rival models imagined the finished analysis had missed something big, and traced back how it could have happened. By the end, the analysis had gone from 17 main questions to 28.</p>
+        </li>
+        <li data-n="" data-what="How one argument is built, from the facts up">
+          <p class="label">My approach</p>
+          <h2 class="say">Build the argument out of solid blocks.</h2>
+          <p>A model can't weigh everything in one go, so I use local reasoning: it works on one small claim at a time, with only the facts that claim needs.</p>
+          <p>The compute goes into making each block solid. One model builds it, and a rival tries to break it. Only then are the blocks joined into bigger arguments, so no model ever has to weigh all 6,814 facts at once.</p>
+        </li>
+        <li data-n="1" data-what="small claim, and facts it rests on">
+          <p class="label">Start small</p>
+          <h2 class="say">Here's one small claim.</h2>
+          <p>A founder might say: we connect to everyone's software, so we have an edge. This claim tests that. One model built it from a handful of facts, which is little enough to think hard about.</p>
+        </li>
+        <li data-n="3" data-what="facts the writer hadn't used">
+          <p class="label">Attack it</p>
+          <h2 class="say">Then a rival model tries to break it.</h2>
+          <p>The rival was handed 86 facts the writer hadn't used. Three of them showed the terms aren't the same for everyone.</p>
+          <p>So the claim held, but for a better reason. <a href="/agent-market/trees/the-pure-agent-companys-position/">Read the full argument</a></p>
+        </li>
+        <li data-n="402" data-what="small claims, built and attacked">
+          <p class="label">Then do it again</p>
+          <h2 class="say">Every claim has to survive an attack.</h2>
+          <p>A claim with a hole in it is narrowed or dropped before anything is built on it. What's left is solid enough to build with.</p>
+        </li>
+        <li data-n="" data-what="Solid claims, and an empty summary">
+          <p class="label">The hard part</p>
+          <h2 class="say">Solid claims don't join themselves.</h2>
+          <p>Ask a model to join two claims and it tends to summarise them. That gives you a longer list, not a strategy. Mine also thought too small, and reasoned about price while forgetting the people who decide.</p>
+        </li>
+        <li data-n="" data-what="The questions that join the claims">
+          <p class="label">Teaching strategy</p>
+          <h2 class="say">So I taught them to think strategically.</h2>
+          <p>I gave them the questions a strategist asks. What does each side gain and lose? Who can walk away, and when? Who really decides, and what's in it for them? How will everyone else respond?</p>
+          <p>Then a test for each join: take one claim away. If the conclusion still stands, it was only a summary.</p>
+        </li>
+        <li data-n="" data-what="One real argument, built from the facts up">
+          <p class="label">Then build up</p>
+          <h2 class="say">Claims become blocks for bigger arguments.</h2>
+          <p>Joined properly, the claim you saw earlier helps hold up a bigger argument, and the bigger arguments hold up the conclusion.</p>
+          <p>A solid block can be used again, so the same claim can help hold up several arguments. <a href="/strategic-synthesis/i-pictured-a-tree/">The idea: I pictured a tree</a></p>
+        </li>
+        <li data-n="1" data-what="bad claim, in 9 of the 48 arguments">
+          <p class="label">Why it's complex</p>
+          <h2 class="say">One bad block weakens everything built on it.</h2>
+          <p>One claim said a buyer's cheapest good-enough option caps what you can charge. It passed every check and was copied into eight more arguments.</p>
+          <p>Then I asked what it rested on. People pay more for what they trust, and no model had raised that. A search for gaps like it turned up 81 major faults across 23 arguments.</p>
+        </li>
+        <li data-n="" data-what="What fails a claim, and what doesn't">
+          <p class="label">How I judged them</p>
+          <h2 class="say">Strategy has no answer key.</h2>
+          <p>You can't mark a strategy right or wrong the way you can a sum. Left to themselves, the judges failed claims for any missing evidence.</p>
+          <p>So I wrote the standard down and gave the writer and the judge the same words: only a major hole fails a claim.</p>
+        </li>
+      </ol>
+    </div>
+    <section class="results" aria-labelledby="does-it-work">
+      <p class="label">The results</p>
+      <h2 class="say" id="does-it-work">Did it work?</h2>
+      <p class="yes">Yes.</p>
+      <p class="setup">One strong model answered ten questions about the market twice: once from the facts alone, and once with the checked claims as well. It got the same strategist's questions both times. Rival models then compared the answers without knowing which was which.</p>
+      <div class="tallies">
+        <div class="tally">
+          <p class="big">8 of 10</p>
+          <p>questions won by the answers that had the checked claims. The other two were ties.</p>
+          <div class="marks marks--ten" role="img" aria-label="Ten questions: eight won, two tied, none lost"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m tie"></i><i class="m tie"></i></div>
+          <p class="key"><span><i class="m on"></i>Won</span><span><i class="m tie"></i>Tied</span></p>
+        </div>
+        <div class="tally">
+          <p class="big">1 in 20</p>
+          <p>answers with the claims broke under attack. Without them, 8&nbsp;in&nbsp;20 did.</p>
+          <div class="versus">
+            <p>With claims</p><div class="marks marks--twenty" role="img" aria-label="With the claims, 1 answer in 20 broke"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m broke"></i></div>
+            <p>Without</p><div class="marks marks--twenty" role="img" aria-label="Without the claims, 8 answers in 20 broke"><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m on"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i><i class="m broke"></i></div>
+          </div>
+          <p class="key"><span><i class="m on"></i>Held</span><span><i class="m broke"></i>Broke</span></p>
+        </div>
+      </div>
+      <div class="fine">
+        <div><p>In the first round the checked claims won 6 of the 10 questions and lost 3. In the second, every writer also got my reasoning techniques. The claims then won 8 and lost none, and the techniques on their own added nothing.</p><p><a href="/strategic-synthesis/claims-help/">How it was tested</a></p></div>
+        <p>Models judged that, not people. Nobody who works in this market has reviewed the claims yet. The checks show that a source said something, which doesn't make it true, and about six in ten of the facts are a seller talking about itself. The essays in Algernon's series are newer than the rest, and no rival model has attacked the finished essays.</p>
+      </div>
+    </section>
+    <p class="open"><a href="/agent-market/trees/">Open an argument →</a></p>
+  </div>
+<nav class="more" aria-label="Go further">
+<div><h2>How I get models to reason</h2><ul><li><a href="/strategic-synthesis/how-i-teach-my-agents/">How I teach my agents to think</a></li><li><a href="/strategic-synthesis/how-a-brief-is-built/">How a brief is built and run</a></li><li><a href="/strategic-synthesis/instincts/">Twelve instincts about models</a></li><li><a href="/strategic-synthesis/the-ideas/">The ideas behind the system</a></li></ul></div>
+<div><h2>The evidence and its limits</h2><ul><li><a href="/strategic-synthesis/arguments-you-can-open/">Arguments you can open</a></li><li><a href="/open-data/">The open data</a></li><li><a href="/strategic-synthesis/the-standards/">The standards behind it</a></li><li><a href="/strategic-synthesis/limits/">What this work doesn't show yet</a></li></ul></div>
+<div><h2>Explore it yourself</h2><ul><li><a href="/strategic-synthesis/method-kit/">The method kit</a></li><li><a href="/strategic-synthesis/for-your-ai/">Files for your AI</a></li><li><a href="/strategic-synthesis/city/tour/">The City of Agentic Enterprise</a></li><li><a href="/strategic-synthesis/all-the-work/">All the work</a></li></ul></div>
+</nav>
+</article></main>
 <footer class="footer wrap"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/strategic-synthesis/all-the-work/">Index</a><a href="/experience/">Experience</a><a href="/agent-market/">The Agent Market</a><a href="/strategic-synthesis/">Strategic synthesis</a><a href="#top">Back to top</a><span class="social"><a href="https://linkedin.com/in/nicholaswoojw">LinkedIn</a><a href="https://x.com/kaiiijju">X</a><a href="https://github.com/thereisno-tomorrow">GitHub</a><span class="place">Singapore</span></span></footer>
+<script type="module" src="/home-assets/synth.js"></script>
 </body></html>
