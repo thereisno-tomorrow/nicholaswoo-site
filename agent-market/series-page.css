@@ -1,0 +1,115 @@
+/* The series page below its hero (series_page.py). Loaded after front/styles.css, by this page only; the colours and the display face are that sheet's.
+   Everything keeps the hero's left edge. The red is the covers' own, so nothing else on the page uses it. */
+/* The type is the homepage's (2 January, Nic): Archivo, with the weights, widths and spacing of home-assets/site.css and home.css.
+   The hero's face, --display, stays for the hero title and the section headers. */
+@font-face { font-family: Archivo; src: url("/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --sans: Archivo, "Arial Narrow", Arial, sans-serif; --serif: var(--sans); --mono: var(--sans); }
+/* The space above and below every dividing line, and around the game. One value for the whole page: change it here only. */
+:root { --space: clamp(3rem, 5vw, 4rem); }
+body { font: 430 1.0625rem/1.5 var(--sans); }
+nav { font: 650 .9375rem/1.35 var(--sans); font-stretch: 88%; }
+@media (max-width: 47rem) { nav { font-size: .875rem; } }
+@media (max-width: 26rem) { nav { font-size: .8125rem; font-stretch: 80%; } }
+.footer { font: 600 .9375rem/1.35 var(--sans); font-stretch: 88%; }
+.brand { font-weight: 650; font-stretch: 88%; }
+.hero .hero-subtext { line-height: 1.45; }
+
+/* the introduction's paragraphs sit closer to each other than to the title and links */
+.hero .hero-subtext:has(+ .hero-subtext) { margin-bottom: 0; }
+.hero .hero-subtext + .hero-subtext { margin-top: .9rem; }
+.hero { padding-block: var(--space); }
+.hero .hero-copy { padding-block: 0; }
+.hero .hero-title + .hero-subtext { margin-top: 1.75rem; }
+.hero .hero-subtext:last-child { margin-bottom: 0; }
+
+.tale, .essays, .game { max-inline-size: 57.5rem; margin-inline: auto; }
+/* the story runs the full width, left-aligned, in the essay blurbs' size (2 January, Nic) */
+.tale { border-top: 1px solid var(--rule); padding-block: var(--space); }
+.tale-words { margin-top: 1.5rem; font-size: 1.1875rem; line-height: 1.5; }
+.tale-words p { text-wrap: pretty; }
+.tale-words u { text-decoration-thickness: .08em; text-underline-offset: .16em; }
+.tale-words p + p { margin-top: 1.1rem; }
+
+/* short contents, in two columns where there's room */
+.contents { display: grid; gap: 1rem; max-inline-size: 57.5rem; margin-inline: auto; border-top: 1px solid var(--rule); padding-block: var(--space) calc(var(--space) - .5rem); scroll-margin-top: 1rem; }
+.contents h2 { font-size: 1.625rem; }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents a { display: inline-flex; min-height: 2.25rem; align-items: center; gap: .6rem; font-weight: 650; font-stretch: 92%; text-decoration: none; }
+.contents a:hover span + span { text-decoration: underline; text-underline-offset: .16em; }
+.contents-number { inline-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bracket { display: inline-block; }
+.smaller-time { color: var(--muted); font: 430 .9375rem/1.5 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.play { flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; }
+.play path { fill: currentColor; stroke: none; }
+
+/* an essay: its cover with the song attached beneath, its words, then the smaller essays */
+.chapters { margin: 0; padding: 0; list-style: none; }
+.chapter { padding-block: var(--space); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.chapter img, .game img { display: block; inline-size: 100%; block-size: auto; }
+.chapter-main { display: grid; grid-template-areas: "cover" "words" "song"; }
+.chapter-cover { grid-area: cover; }
+.chapter-words { grid-area: words; margin-block: 1.5rem; }
+.chapter-song { grid-area: song; position: relative; display: flex; gap: 1rem; padding: 1.1rem 1.25rem 1.2rem; background: #000; color: #e7e7e5; font-size: 1rem; line-height: 1.5; }
+.chapter-song .play { inline-size: 2.75rem; block-size: 2.75rem; margin-top: .15rem; }
+.chapter-song a { display: block; inline-size: fit-content; font-weight: 700; text-decoration: none; }
+.chapter-song a::after { position: absolute; inset: 0; content: ""; }
+.chapter-song:hover a { text-decoration: underline; }
+.chapter-song:hover .play circle { fill: #e7e7e5; }
+.chapter-song:hover .play path { fill: #000; }
+.chapter-song a:focus-visible { outline: 0; }
+.chapter-song:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.chapter-song span { color: #bcbcb7; }
+.chapter h3 { font: 760 clamp(1.5rem, 2.3vw, 1.875rem)/1.08 var(--sans); font-stretch: 90%; letter-spacing: -.022em; text-wrap: balance; }
+.chapter h3 a { text-decoration: none; }
+.chapter h3 a:hover, .smaller h4 a:hover, .game h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.chapter-number { margin-inline-end: .12em; color: var(--muted); }
+.chapter-line { max-inline-size: 40rem; margin-top: .9rem; font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
+.chapter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.4rem; }
+.chapter-read, .game-play { display: inline-flex; min-height: 3rem; align-items: center; padding: .5rem 1.1rem; background: var(--ink); color: var(--paper); font-size: 1rem; font-weight: 700; text-decoration: none; }
+.chapter-read:hover, .game-play:hover { text-decoration: underline; }
+.chapter-proof { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--ink); font-size: 1rem; }
+
+.under { margin-top: clamp(2rem, 4vw, 2.75rem); }
+.under-label { font: 700 .875rem/1.2 var(--sans); font-stretch: 80%; }
+/* a row each, ruled: title, what it says, minutes */
+.under-list { margin: .5rem 0 0; padding: 0; list-style: none; }
+.smaller { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title time" "about about"; gap: .2rem 1.5rem; align-items: baseline; padding-block: .8rem; border-top: 1px solid var(--rule); }
+.smaller:last-child { padding-bottom: 0; }
+.smaller h4 { grid-area: title; margin: 0; font: 760 1.0625rem/1.25 var(--sans); font-stretch: 90%; letter-spacing: -.015em; text-wrap: balance; }
+.smaller h4 a { padding-block: .3rem; text-decoration: none; }
+.smaller-about { grid-area: about; font-size: 1rem; line-height: 1.5; }
+.smaller-time { grid-area: time; }
+
+/* the game's own board closes the page */
+.game { display: grid; margin-block: 0 var(--space); background: #0c0d0e; color: #e7e7e5; }
+.game-words { padding: 1.75rem 1.25rem 2rem; }
+.game h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+.game h2 a { text-decoration: none; }
+.game-words p { margin-top: 1rem; font-size: 1.0625rem; }
+.game-words p + p { margin-top: 1.4rem; }
+.game-play { background: #e7e7e5; color: #0d0d0d; }
+.game a:focus-visible { outline-color: #e7e7e5; }
+
+/* Two columns: one grid for the whole page, two halves like the homepage's, so the pictures, the summaries and
+   the game's board all start on the same centre line. Change --halves or --gap here, never one section's columns alone. */
+@media (min-width: 47.01rem) {
+  :root { --halves: repeat(2, minmax(0, 1fr)); --gap: 2rem; }
+  .contents ul { columns: 2; column-gap: var(--gap); }
+  .contents li { break-inside: avoid; }
+  .smaller { grid-template-columns: var(--halves); grid-template-areas: "title about"; column-gap: var(--gap); }
+  .smaller-about { padding-inline-end: 4.5rem; }
+  .smaller-time { grid-area: about; justify-self: end; }
+  .chapter-main { grid-template-columns: var(--halves); grid-template-rows: auto 1fr; column-gap: var(--gap); grid-template-areas: "cover words" "song words"; }
+  .chapter-song { align-self: start; }
+  .chapter-words { margin-block: -.25rem 0; }
+  /* the picture changes sides from part to part: right on the odd ones, left on the even ones, and the game carries it on */
+  .chapter:nth-child(odd) .chapter-main { grid-template-areas: "words cover" "words song"; }
+  .game { grid-template-columns: var(--halves); column-gap: var(--gap); align-items: center; }
+  .game-board { order: 1; }
+  .game-words { padding: 1.5rem 0 1.5rem 1.5rem; }
+}
+
+@media (min-width: 56.01rem) {
+  :root { --gap: 2.5rem; }
+}
